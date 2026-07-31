@@ -1,0 +1,60 @@
+@if (isLoading()) {
+	<div class="space-y-2">
+		@for (i of [1, 2, 3, 4, 5]; track i) {
+			<hlm-skeleton class="h-10 w-full" />
+		}
+	</div>
+} @else if (error()) {
+	<div class="border-destructive/50 bg-destructive/10 text-destructive rounded-md border p-4 text-sm">
+		Não foi possível carregar os clientes. Verifica se o backend está a correr em
+		<code>http://localhost:8080</code> e se o CORS está configurado para
+		<code>http://localhost:4200</code>.
+	</div>
+} @else if (clients().length === 0) {
+	<div class="text-muted-foreground p-4 text-sm">Não existem clientes para mostrar.</div>
+} @else {
+	<div class="border-border overflow-x-auto rounded-xl border">
+		<table class="w-full text-sm">
+			<thead class="bg-muted/50 text-muted-foreground">
+				<tr>
+					<th class="px-4 py-2 text-left font-medium">Nr. Contrato</th>
+					<th class="px-4 py-2 text-left font-medium">Nome</th>
+					<th class="px-4 py-2 text-left font-medium">NIF</th>
+					<th class="px-4 py-2 text-left font-medium">Cartão</th>
+					<th class="px-4 py-2 text-left font-medium"># Dep.</th>
+					<th class="px-4 py-2 text-left font-medium">Cartão Enviado</th>
+					<th class="px-4 py-2 text-left font-medium">Estado</th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (client of clients(); track client.id) {
+					<tr class="border-border hover:bg-muted/50 border-t">
+						<td class="px-4 py-2">{{ contractNumber(client.id) }}</td>
+						<td class="px-4 py-2">{{ client.userName ?? '-' }}</td>
+						<td class="px-4 py-2">{{ client.nif ?? '-' }}</td>
+						<td class="px-4 py-2">
+							@if (client.hasCard) {
+								<span class="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">Sim</span>
+							} @else {
+								<span class="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">Não</span>
+							}
+						</td>
+						<td class="px-4 py-2">{{ client.totalClients ?? 0 }}</td>
+						<td class="px-4 py-2">
+							@if (client.cardSent) {
+								<span class="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">Sim</span>
+							} @else {
+								<span class="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">Não</span>
+							}
+						</td>
+						<td class="px-4 py-2">
+							<span [class]="'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ' + statusBadgeClass(client.status_text)">
+								{{ client.status_text }}
+							</span>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+}

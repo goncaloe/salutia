@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,6 +16,7 @@ public class ClientDto {
     private Long id;
     private String type;
     private Long userId;
+    private String userName;
     private Long agentId;
     private OffsetDateTime startAt;
     private OffsetDateTime endAt;
@@ -49,4 +52,7 @@ public class ClientDto {
     private String notes;
     private OffsetDateTime createdAt;
     private Short status;
+
+    @JsonProperty("status_text")
+    private String statusText;
 }

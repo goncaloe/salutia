@@ -14,6 +14,7 @@ import org.springframework.stereotype.Component;
 
 import com.salutia.domain.Client;
 import com.salutia.domain.User;
+import com.salutia.enums.ClientStatus;
 
 import net.datafaker.Faker;
 
@@ -86,7 +87,7 @@ public class FakeClientFactory {
         client.setAutoRenew(ThreadLocalRandom.current().nextBoolean());
         client.setNotes("");
         client.setCreatedAt(createdAt);
-        client.setStatus((short) 1);
+        client.setStatus(ClientStatus.ACTIVE.getCode());
         return client;
     }
 
