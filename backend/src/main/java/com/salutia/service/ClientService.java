@@ -2,9 +2,9 @@ package com.salutia.service;
 
 import java.util.List;
 
-import com.salutia.dto.ClientDto;
+import com.salutia.dto.ClientListDto;
 
 public interface ClientService {
 
-    List<ClientDto> getClients();
+    List<ClientListDto> getClients();
 }

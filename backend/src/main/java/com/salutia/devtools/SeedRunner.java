@@ -38,7 +38,7 @@ public class SeedRunner implements CommandLineRunner {
         for (int i = 0; i < seedCount; i++) {
             OffsetDateTime createdAt = fakeClientFactory.randomTimestampWithinLastYears(3);
             User user = userRepository.save(fakeClientFactory.newUser(createdAt));
-            clientRepository.save(fakeClientFactory.newClient(user.getId(), createdAt));
+            clientRepository.save(fakeClientFactory.newClient(user.getId(), user.getName(), createdAt));
         }
         log.info("Seeded {} clientes fake (users+clients)", seedCount);
     }

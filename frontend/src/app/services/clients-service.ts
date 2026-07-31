@@ -6,6 +6,8 @@ export interface Client {
 	userName: string | null;
 	nif: string | null;
 	hasCard: boolean;
+	cardId: number | null;
+	cardName: string | null;
 	totalClients: number | null;
 	cardSent: boolean;
 	status_text: string;

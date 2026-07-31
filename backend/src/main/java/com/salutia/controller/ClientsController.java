@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.salutia.dto.ClientDto;
+import com.salutia.dto.ClientListDto;
 import com.salutia.service.ClientService;
 
 @RestController
@@ -20,7 +20,7 @@ public class ClientsController {
     }
 
     @GetMapping
-    public List<ClientDto> getClients() {
+    public List<ClientListDto> getClients() {
         return clientService.getClients();
     }
 }

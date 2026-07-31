@@ -32,13 +32,7 @@
 						<td class="px-4 py-2">{{ contractNumber(client.id) }}</td>
 						<td class="px-4 py-2">{{ client.userName ?? '-' }}</td>
 						<td class="px-4 py-2">{{ client.nif ?? '-' }}</td>
-						<td class="px-4 py-2">
-							@if (client.hasCard) {
-								<span class="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">Sim</span>
-							} @else {
-								<span class="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">Não</span>
-							}
-						</td>
+						<td class="px-4 py-2">{{ client.cardName ?? '-' }}</td>
 						<td class="px-4 py-2">{{ client.totalClients ?? 0 }}</td>
 						<td class="px-4 py-2">
 							@if (client.cardSent) {

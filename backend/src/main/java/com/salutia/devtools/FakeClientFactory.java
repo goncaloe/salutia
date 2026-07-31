@@ -51,17 +51,17 @@ public class FakeClientFactory {
         return user;
     }
 
-    public Client newClient(Long userId, OffsetDateTime createdAt) {
+    public Client newClient(Long userId, String userName, OffsetDateTime createdAt) {
         String city = faker.address().city();
 
         Client client = new Client();
         client.setType("I");
         client.setUserId(userId);
         client.setStartAt(createdAt);
-        client.setBankHolder("");
+        client.setBankHolder(userName);
         client.setBankName("Caixa Geral de Depósitos");
-        client.setBankBranch("");
-        client.setNib("");
+        client.setBankBranch("Lisboa");
+        client.setNib(randomNib());
         client.setGender(ThreadLocalRandom.current().nextBoolean() ? "M" : "F");
         client.setBirthDate(randomBirthDate());
         client.setIdentType((short) (ThreadLocalRandom.current().nextInt(3) + 1));
@@ -69,7 +69,7 @@ public class FakeClientFactory {
         client.setNif(faker.idNumber().valid());
         client.setCivilStatus((short) (ThreadLocalRandom.current().nextInt(5) + 1));
         client.setZipcode(randomZipcode());
-        client.setZipcode2("");
+        client.setZipcode2(truncate(faker.address().city(), 32));
         client.setStreet(faker.address().streetName());
         client.setHouse(String.valueOf(ThreadLocalRandom.current().nextInt(1, 250)));
         client.setLocation(city);
@@ -80,10 +80,10 @@ public class FakeClientFactory {
         client.setPaymentInterval(pick(PAYMENT_INTERVALS));
         client.setTotalClients((short) 1);
         client.setTotalPaying((short) 1);
-        client.setPaying(true);
+        client.setPaying(chance(0.85));
         client.setPrice(randomPrice());
-        client.setHasCard(false);
-        client.setCardSent(false);
+        client.setHasCard(chance(0.90));
+        client.setCardSent(chance(0.80));
         client.setAutoRenew(ThreadLocalRandom.current().nextBoolean());
         client.setNotes("");
         client.setCreatedAt(createdAt);
@@ -107,6 +107,20 @@ public class FakeClientFactory {
         int prefix = ThreadLocalRandom.current().nextInt(1000, 10000);
         int suffix = ThreadLocalRandom.current().nextInt(0, 1000);
         return "%04d-%03d".formatted(prefix, suffix);
+    }
+
+    private String randomNib() {
+        // IBAN válido (checksum real) gerado pelo datafaker para PT; NIB = os 21 dígitos
+        // depois do prefixo "PT" + 2 dígitos de checksum do IBAN.
+        return faker.finance().iban("PT").substring(4);
+    }
+
+    private boolean chance(double probabilityTrue) {
+        return ThreadLocalRandom.current().nextDouble() < probabilityTrue;
+    }
+
+    private String truncate(String value, int maxLength) {
+        return value.length() > maxLength ? value.substring(0, maxLength) : value;
     }
 
     private String randomMobilePhone() {

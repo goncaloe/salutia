@@ -23,14 +23,23 @@ CREATE TABLE cards (
     id                BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name              VARCHAR(255) NOT NULL DEFAULT '',
     code              VARCHAR(3)   NOT NULL DEFAULT '',
-    contract_type     VARCHAR(1)   NOT NULL DEFAULT '',
     activation_price  NUMERIC(11, 2) NOT NULL DEFAULT 0,
-    contract_months   SMALLINT     NOT NULL,
+    -- 0 = inactivo, 1 = activo
     status            SMALLINT     NOT NULL DEFAULT 0
 );
 
 CREATE INDEX ON cards (code);
 CREATE INDEX ON cards (status);
+
+INSERT INTO cards (name, code, activation_price, status) VALUES
+    ('Cartão Essencial', 'ESS', 0.00, 1),
+    ('Cartão Família', 'FAM', 15.00, 1),
+    ('Cartão Premium', 'PRM', 25.00, 1),
+    ('Cartão Sénior', 'SEN', 10.00, 1),
+    ('Cartão Saúde Total', 'TOT', 35.00, 1),
+    ('Cartão Estudante', 'EST', 0.00, 1),
+    ('Cartão Empresarial', 'EMP', 20.00, 1),
+    ('Cartão Clássico', 'CLA', 12.50, 0);
 
 CREATE TABLE clients (
     id                     BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
