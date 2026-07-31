@@ -17,6 +17,7 @@ target/
 *.log
 logs/
 
+/docs
 .vscode
 .playwright-cli
 .claude
