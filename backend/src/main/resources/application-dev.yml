@@ -1,0 +1,4 @@
+logging:
+  level:
+    com.salutia: DEBUG
+    org.hibernate.SQL: DEBUG

@@ -1,0 +1,22 @@
+
+# Environment & Secrets (AIOX)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Dependencies (AIOX)
+node_modules/
+node_modules
+
+# Build & Logs (AIOX)
+dist/
+build/
+target/
+*.log
+logs/
+
+.vscode
+.playwright-cli
+.claude

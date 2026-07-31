@@ -1,0 +1,13 @@
+<hlm-sidebar-group>
+	<div hlmSidebarGroupLabel>Plataforma</div>
+	<ul hlmSidebarMenu>
+		@for (item of items(); track $index) {
+			<li hlmSidebarMenuItem>
+				<a hlmSidebarMenuButton [routerLink]="item.url" routerLinkActive #rla="routerLinkActive" [isActive]="rla.isActive">
+					<ng-icon [name]="item.icon" />
+					{{ item.title }}
+				</a>
+			</li>
+		}
+	</ul>
+</hlm-sidebar-group>
