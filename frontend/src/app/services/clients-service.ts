@@ -10,7 +10,7 @@ export interface Client {
 	cardName: string | null;
 	totalClients: number | null;
 	cardSent: boolean;
-	status_text: string;
+	status: string | null;
 }
 
 // TODO: mover para environment.ts quando essa infra existir no projeto

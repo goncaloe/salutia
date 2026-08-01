@@ -1,7 +1,5 @@
 package com.salutia.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 import com.salutia.enums.ClientStatus;
 
 import lombok.Getter;
@@ -17,12 +15,10 @@ public class ClientListDto {
     private final String cardName;
     private final Short totalClients;
     private final boolean cardSent;
-
-    @JsonProperty("status_text")
-    private final String statusText;
+    private final String status;
 
     public ClientListDto(Long id, String userName, String nif, boolean hasCard, Long cardId, String cardName,
-            Short totalClients, boolean cardSent, Short status) {
+            Short totalClients, boolean cardSent, Short statusCode) {
         this.id = id;
         this.userName = userName;
         this.nif = nif;
@@ -31,7 +27,7 @@ public class ClientListDto {
         this.cardName = cardName;
         this.totalClients = totalClients;
         this.cardSent = cardSent;
-        ClientStatus resolved = ClientStatus.fromCode(status);
-        this.statusText = resolved == null ? "-" : resolved.getLabel();
+        ClientStatus resolved = ClientStatus.fromCode(statusCode);
+        this.status = resolved == null ? null : resolved.name();
     }
 }

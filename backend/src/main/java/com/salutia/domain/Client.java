@@ -13,8 +13,6 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
-import com.salutia.enums.ClientStatus;
-
 @Entity
 @Table(name = "clients")
 @Getter
@@ -136,11 +134,4 @@ public class Client {
 
     @Column(name = "status")
     private Short status;
-
-    // campo só de leitura que é inferido a partir do status
-    // se não teria de usar um converter, o que vai complicar mais
-    public String getStatusText() {
-        ClientStatus resolved = ClientStatus.fromCode(status);
-        return resolved == null ? "-" : resolved.getLabel();
-    }
 }

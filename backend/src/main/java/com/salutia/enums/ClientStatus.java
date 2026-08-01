@@ -5,25 +5,19 @@ package com.salutia.enums;
 public enum ClientStatus {
 
     // O code está mapeado na tabela da bd como short
-    CANCELED((short) 0, "Cancelado"),
-    ACTIVE((short) 1, "Activo"),
-    WAIT_VALIDATION((short) 2, "Espera Validação"),
-    UNKNOWN((short) -1, "Desconhecido");
+    CANCELED((short) 0),
+    ACTIVE((short) 1),
+    WAIT_VALIDATION((short) 2),
+    UNKNOWN((short) -1);
 
     private final short code;
-    private final String label;
 
-    ClientStatus(short code, String label) {
+    ClientStatus(short code) {
         this.code = code;
-        this.label = label;
     }
 
     public short getCode() {
         return code;
-    }
-
-    public String getLabel() {
-        return label;
     }
 
     public static ClientStatus fromCode(Short code) {

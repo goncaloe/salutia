@@ -42,8 +42,8 @@
 							}
 						</td>
 						<td class="px-4 py-2">
-							<span [class]="'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ' + statusBadgeClass(client.status_text)">
-								{{ client.status_text }}
+							<span [class]="'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ' + (client.status | clientStatusBadgeClass)">
+								{{ client.status | clientStatusLabel }}
 							</span>
 						</td>
 					</tr>
