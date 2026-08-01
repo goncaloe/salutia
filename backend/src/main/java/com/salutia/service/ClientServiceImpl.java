@@ -1,7 +1,7 @@
 package com.salutia.service;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.salutia.dto.ClientListDto;
@@ -17,7 +17,7 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public List<ClientListDto> getClients() {
-        return clientRepository.findClientList();
+    public Page<ClientListDto> getClients(Pageable pageable) {
+        return clientRepository.findClientList(pageable);
     }
 }

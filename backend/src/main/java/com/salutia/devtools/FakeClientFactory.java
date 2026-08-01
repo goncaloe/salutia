@@ -87,7 +87,9 @@ public class FakeClientFactory {
         client.setAutoRenew(ThreadLocalRandom.current().nextBoolean());
         client.setNotes("");
         client.setCreatedAt(createdAt);
-        client.setStatus(ClientStatus.ACTIVE.getCode());
+        client.setStatus(chance(0.60) ? 
+            ClientStatus.ACTIVE.getCode() : 
+            chance(0.50) ? ClientStatus.PENDING.getCode() : ClientStatus.CANCELED.getCode());
         return client;
     }
 

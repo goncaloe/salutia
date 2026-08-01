@@ -13,7 +13,7 @@ export const routes: Routes = [
       },
       {
         path: 'clients',
-        loadComponent: () => import('./features/clients/clients-page').then((m) => m.ClientsPage),
+        loadComponent: () => import('./features/clients/clients-list').then((m) => m.ClientsList),
         data: { breadcrumb: 'Clientes' },
       },
       {

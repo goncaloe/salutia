@@ -15,6 +15,7 @@ import { filter, map, startWith } from 'rxjs';
 	providers: [provideIcons({ lucideSearch })],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './site-header.html',
+	host: { class: 'sticky top-0 z-50 block' },
 })
 export class SiteHeader {
 	private readonly _router = inject(Router);

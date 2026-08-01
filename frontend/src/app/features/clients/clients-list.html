@@ -51,4 +51,10 @@
 			</tbody>
 		</table>
 	</div>
+	<hlm-numbered-pagination
+		class="mt-2 block"
+		[(currentPage)]="currentPage"
+		[(itemsPerPage)]="pageSize"
+		[totalItems]="totalItems()"
+	/>
 }
