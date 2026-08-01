@@ -1,13 +1,34 @@
-<div hlmInputGroup class="mb-4 max-w-sm">
-	<input
-		hlmInputGroupInput
-		placeholder="Nome, NIF, e-mail ou ID…"
-		[value]="searchTerm()"
-		(input)="onSearchInput($event)"
-	/>
-	<div hlmInputGroupAddon>
-		<ng-icon name="lucideSearch" />
+<div class="mb-4 flex items-center gap-2">
+	<div hlmInputGroup class="max-w-sm">
+		<input
+			hlmInputGroupInput
+			placeholder="Nome, NIF, e-mail ou ID…"
+			[value]="searchTerm()"
+			(input)="onSearchInput($event)"
+		/>
+		<div hlmInputGroupAddon>
+			<ng-icon name="lucideSearch" />
+		</div>
 	</div>
+
+	<button hlmBtn variant="outline" [hlmDropdownMenuTrigger]="statusMenu">
+		@if (statusFilter().length > 0) {
+			Estado ({{ statusFilter().length }})
+		} @else {
+			Estado
+		}
+		<ng-icon name="lucideChevronDown" />
+	</button>
+	<ng-template #statusMenu>
+		<hlm-dropdown-menu class="w-40">
+			@for (code of statusFilterOptions; track code) {
+				<button hlmDropdownMenuCheckbox [checked]="isStatusSelected(code)" (triggered)="toggleStatus(code)">
+					{{ code | clientStatusLabel }}
+					<hlm-dropdown-menu-checkbox-indicator />
+				</button>
+			}
+		</hlm-dropdown-menu>
+	</ng-template>
 </div>
 
 @if (isLoading()) {

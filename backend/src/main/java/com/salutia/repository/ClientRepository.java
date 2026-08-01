@@ -1,5 +1,7 @@
 package com.salutia.repository;
 
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,22 +18,25 @@ public interface ClientRepository extends JpaRepository<Client, Long> {
             FROM Client c
             JOIN User u ON c.userId = u.id
             LEFT JOIN Card k ON c.cardId = k.id
-            WHERE :search IS NULL OR :search = ''
+            WHERE (:search IS NULL OR :search = ''
                 OR LOWER(u.name) LIKE LOWER(CONCAT('%', :search, '%'))
                 OR LOWER(c.nif) LIKE LOWER(CONCAT('%', :search, '%'))
                 OR LOWER(u.email) LIKE LOWER(CONCAT('%', :search, '%'))
-                OR CAST(c.id AS string) LIKE CONCAT('%', :search, '%')
+                OR CAST(c.id AS string) LIKE CONCAT('%', :search, '%'))
+              AND (:statusCodes IS NULL OR c.status IN :statusCodes)
             ORDER BY c.id
             """,
             countQuery = """
             SELECT count(c)
             FROM Client c
             JOIN User u ON c.userId = u.id
-            WHERE :search IS NULL OR :search = ''
+            WHERE (:search IS NULL OR :search = ''
                 OR LOWER(u.name) LIKE LOWER(CONCAT('%', :search, '%'))
                 OR LOWER(c.nif) LIKE LOWER(CONCAT('%', :search, '%'))
                 OR LOWER(u.email) LIKE LOWER(CONCAT('%', :search, '%'))
-                OR CAST(c.id AS string) LIKE CONCAT('%', :search, '%')
+                OR CAST(c.id AS string) LIKE CONCAT('%', :search, '%'))
+              AND (:statusCodes IS NULL OR c.status IN :statusCodes)
             """)
-    Page<ClientListDto> findClientList(Pageable pageable, @Param("search") String search);
+    Page<ClientListDto> findClientList(Pageable pageable, @Param("search") String search,
+            @Param("statusCodes") List<Short> statusCodes);
 }

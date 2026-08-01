@@ -12,7 +12,7 @@ export interface Client {
 	cardName: string | null;
 	totalClients: number | null;
 	cardSent: boolean;
-	status: string | null;
+	status: number | null;
 }
 
 interface ClientsPageResponse {
@@ -28,6 +28,7 @@ export class ClientsService {
 	readonly currentPage = signal(1);
 	readonly pageSize = signal(10);
 	readonly searchTerm = signal('');
+	readonly statusFilter = signal<number[]>([]);
 
 	private readonly debouncedSearchTerm = toSignal(
 		toObservable(this.searchTerm).pipe(debounceTime(300), distinctUntilChanged()),
@@ -44,6 +45,9 @@ export class ClientsService {
 			if (search) {
 				params.set('search', search);
 			}
+			for (const code of this.statusFilter()) {
+				params.append('statusCodes', String(code));
+			}
 			return `${CLIENTS_API_URL}?${params}`;
 		},
 		{ defaultValue: { content: [], totalElements: 0 } },
@@ -57,6 +61,7 @@ export class ClientsService {
 	constructor() {
 		effect(() => {
 			this.debouncedSearchTerm();
+			this.statusFilter();
 			this.currentPage.set(1);
 		});
 	}
