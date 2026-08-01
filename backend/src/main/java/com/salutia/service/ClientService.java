@@ -7,5 +7,5 @@ import com.salutia.dto.ClientListDto;
 
 public interface ClientService {
 
-    Page<ClientListDto> getClients(Pageable pageable);
+    Page<ClientListDto> getClients(Pageable pageable, String search);
 }

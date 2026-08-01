@@ -1,3 +1,15 @@
+<div hlmInputGroup class="mb-4 max-w-sm">
+	<input
+		hlmInputGroupInput
+		placeholder="Nome, NIF, e-mail ou ID…"
+		[value]="searchTerm()"
+		(input)="onSearchInput($event)"
+	/>
+	<div hlmInputGroupAddon>
+		<ng-icon name="lucideSearch" />
+	</div>
+</div>
+
 @if (isLoading()) {
 	<div class="space-y-2">
 		@for (i of [1, 2, 3, 4, 5]; track i) {

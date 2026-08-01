@@ -1,5 +1,7 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, effect, signal } from '@angular/core';
 import { httpResource } from '@angular/common/http';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 export interface Client {
 	id: number;
@@ -25,9 +27,25 @@ const CLIENTS_API_URL = 'http://localhost:8080/api/clients';
 export class ClientsService {
 	readonly currentPage = signal(1);
 	readonly pageSize = signal(10);
+	readonly searchTerm = signal('');
+
+	private readonly debouncedSearchTerm = toSignal(
+		toObservable(this.searchTerm).pipe(debounceTime(300), distinctUntilChanged()),
+		{ initialValue: '' },
+	);
 
 	private readonly clientsPage = httpResource<ClientsPageResponse>(
-		() => `${CLIENTS_API_URL}?page=${this.currentPage() - 1}&size=${this.pageSize()}`,
+		() => {
+			const params = new URLSearchParams({
+				page: String(this.currentPage() - 1),
+				size: String(this.pageSize()),
+			});
+			const search = this.debouncedSearchTerm().trim();
+			if (search) {
+				params.set('search', search);
+			}
+			return `${CLIENTS_API_URL}?${params}`;
+		},
 		{ defaultValue: { content: [], totalElements: 0 } },
 	);
 
@@ -35,4 +53,11 @@ export class ClientsService {
 	readonly totalItems = computed(() => this.clientsPage.value().totalElements);
 	readonly isLoading = this.clientsPage.isLoading;
 	readonly error = this.clientsPage.error;
+
+	constructor() {
+		effect(() => {
+			this.debouncedSearchTerm();
+			this.currentPage.set(1);
+		});
+	}
 }

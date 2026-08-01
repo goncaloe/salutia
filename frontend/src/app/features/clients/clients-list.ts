@@ -1,4 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideSearch } from '@ng-icons/lucide';
+import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
 import { HlmPaginationImports } from '@spartan-ng/helm/pagination';
 import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 
@@ -8,7 +11,15 @@ import { ClientStatusBadgeClassPipe, ClientStatusLabelPipe } from '../../shared/
 @Component({
 	selector: 'app-clients-list',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [HlmSkeletonImports, HlmPaginationImports, ClientStatusLabelPipe, ClientStatusBadgeClassPipe],
+	imports: [
+		HlmSkeletonImports,
+		HlmPaginationImports,
+		HlmInputGroupImports,
+		NgIcon,
+		ClientStatusLabelPipe,
+		ClientStatusBadgeClassPipe,
+	],
+	providers: [provideIcons({ lucideSearch })],
 	templateUrl: './clients-list.html',
 })
 export class ClientsList {
@@ -20,8 +31,13 @@ export class ClientsList {
 	protected readonly totalItems = this.clientsService.totalItems;
 	protected readonly currentPage = this.clientsService.currentPage;
 	protected readonly pageSize = this.clientsService.pageSize;
+	protected readonly searchTerm = this.clientsService.searchTerm;
 
 	protected contractNumber(id: number): string {
 		return `N-${id}`;
+	}
+
+	protected onSearchInput(event: Event): void {
+		this.clientsService.searchTerm.set((event.target as HTMLInputElement).value);
 	}
 }

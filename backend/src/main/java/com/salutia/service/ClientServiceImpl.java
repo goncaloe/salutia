@@ -17,7 +17,7 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public Page<ClientListDto> getClients(Pageable pageable) {
-        return clientRepository.findClientList(pageable);
+    public Page<ClientListDto> getClients(Pageable pageable, String search) {
+        return clientRepository.findClientList(pageable, search);
     }
 }

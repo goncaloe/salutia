@@ -23,7 +23,8 @@ public class ClientsController {
     @GetMapping
     public Page<ClientListDto> getClients(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        return clientService.getClients(PageRequest.of(page, size));
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(required = false) String search) {
+        return clientService.getClients(PageRequest.of(page, size), search);
     }
 }
