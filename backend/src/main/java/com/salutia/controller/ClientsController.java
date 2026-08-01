@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -28,6 +29,6 @@ public class ClientsController {
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String search,
             @RequestParam(required = false) List<Short> statusCodes) {
-        return clientService.getClients(PageRequest.of(page, size), search, statusCodes);
+        return clientService.getClients(PageRequest.of(page, size, Sort.by("id")), search, statusCodes);
     }
 }
