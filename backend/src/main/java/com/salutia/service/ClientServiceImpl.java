@@ -17,6 +17,7 @@ import com.salutia.dto.ClientCardDto;
 import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
+import com.salutia.dto.ClientNotesDto;
 import com.salutia.dto.ClientUserDto;
 import com.salutia.repository.ClientRepository;
 import com.salutia.repository.specification.ClientSpecifications;
@@ -101,6 +102,18 @@ public class ClientServiceImpl implements ClientService {
         client.setEndAt(dto.getEndAt());
         client.setAutoRenew(dto.isAutoRenew());
         client.setStatus(dto.getStatus());
+
+        Client saved = clientRepository.save(client);
+        return toDetailDto(saved);
+    }
+
+    @Override
+    @Transactional
+    public ClientDetailDto updateNotes(Long id, ClientNotesDto dto) {
+        Client client = clientRepository.findByIdWithUserAndCard(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
+
+        client.setNotes(dto.getNotes());
 
         Client saved = clientRepository.save(client);
         return toDetailDto(saved);

@@ -147,6 +147,12 @@ export class ClientsService {
 			.pipe(tap((updated) => this.clientDetail.set(updated)));
 	}
 
+	updateNotes(id: number, notes: string | null): Observable<ClientDetail> {
+		return this.http
+			.put<ClientDetail>(`${CLIENTS_API_URL}/${id}/notes`, { notes })
+			.pipe(tap((updated) => this.clientDetail.set(updated)));
+	}
+
 	constructor() {
 		effect(() => {
 			this.debouncedSearchTerm();
