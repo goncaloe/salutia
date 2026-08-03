@@ -1,0 +1,30 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
+import { ClientsService } from '../../services/clients-service';
+
+@Component({
+	selector: 'app-client-view',
+	imports: [RouterLink, RouterLinkActive, RouterOutlet],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	templateUrl: './client-view.html',
+})
+export class ClientView {
+	private readonly route = inject(ActivatedRoute);
+	private readonly clientsService = inject(ClientsService);
+
+	protected readonly clientId = Number(this.route.snapshot.paramMap.get('id'));
+	protected readonly client = this.clientsService.client;
+	protected readonly isLoading = this.clientsService.isClientLoading;
+
+	protected readonly tabs = [
+		{ path: 'details', label: 'Detalhes' },
+		{ path: 'recurrents', label: 'Recorrentes' },
+		{ path: 'documents', label: 'Documentos' },
+		{ path: 'history', label: 'Histórico' },
+	];
+
+	constructor() {
+		this.clientsService.selectedClientId.set(this.clientId);
+	}
+}

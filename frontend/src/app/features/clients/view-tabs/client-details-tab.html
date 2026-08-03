@@ -1,0 +1,105 @@
+@if (isLoading()) {
+	<div class="space-y-2">
+		@for (i of [1, 2, 3, 4, 5]; track i) {
+			<hlm-skeleton class="h-10 w-full" />
+		}
+	</div>
+} @else if (error()) {
+	<div class="border-destructive/50 bg-destructive/10 text-destructive rounded-md border p-4 text-sm">
+		Não foi possível carregar os dados do cliente.
+	</div>
+} @else if (client(); as c) {
+	<div class="grid grid-cols-[7fr_3fr] gap-6">
+		<div class="flex flex-col gap-6">
+			<section hlmCard>
+				<div hlmCardHeader class="border-b">
+					<h3 hlmCardTitle>Contrato</h3>
+					<button hlmCardAction hlmBtn variant="ghost" size="sm">Editar</button>
+				</div>
+				<div hlmCardContent class="p-0">
+					<div class="divide-y divide-border">
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Nr Contrato</span>
+							<span class="font-medium">N-{{ c.id }}</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Tipo</span>
+							<span class="font-medium">{{ c.type ?? '-' }}</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Agente (ID)</span>
+							<span class="font-medium">{{ c.agentId ?? '-' }}</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Preço / Intervalo</span>
+							<span class="font-medium">{{ c.price ?? 0 | currency: 'EUR' }} ({{ c.paymentInterval ?? '-' }})</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Total Clientes / Pagantes</span>
+							<span class="font-medium">{{ c.totalClients ?? 0 }} / {{ c.totalPaying ?? 0 }}</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Cartão</span>
+							<span class="font-medium">{{ c.card?.name ?? '-' }} {{ c.cardNumber ? '(' + c.cardNumber + ')' : '' }}</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Cartão Enviado</span>
+							<span class="font-medium">{{ c.cardSent ? 'Sim' : 'Não' }}</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Data do contrato</span>
+							<span class="font-medium">
+								{{ c.startAt | date: 'dd/MM/yyyy' }} - {{ c.endAt | date: 'dd/MM/yyyy' }}
+								{{ c.autoRenew ? '(renovável)' : '' }}
+							</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Estado</span>
+							<span [class]="'inline-flex w-fit items-center rounded-full px-2 py-0.5 text-xs font-medium ' + (c.status | clientStatusBadgeClass)">
+								{{ c.status | clientStatusLabel }}
+							</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section hlmCard>
+				<div hlmCardHeader class="border-b">
+					<h3 hlmCardTitle>Titular</h3>
+				</div>
+				<div hlmCardContent class="p-0">
+					<div class="divide-y divide-border">
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Nome</span>
+							<span class="font-medium">{{ c.user?.name ?? '-' }}</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Email</span>
+							<span class="font-medium">{{ c.user?.email ?? '-' }}</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Telefone</span>
+							<span class="font-medium">{{ c.phone ?? '-' }}</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">NIF</span>
+							<span class="font-medium">{{ c.nif ?? '-' }}</span>
+						</div>
+						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
+							<span class="text-muted-foreground">Morada</span>
+							<span class="font-medium">{{ c.street ?? '-' }} {{ c.house ?? '' }}, {{ c.city ?? '-' }}</span>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		<section hlmCard>
+			<div hlmCardHeader class="border-b">
+				<h3 hlmCardTitle>Notas</h3>
+				<button hlmCardAction hlmBtn variant="ghost" size="sm">Editar</button>
+			</div>
+			<div hlmCardContent class="text-sm">{{ c.notes ?? '-' }}</div>
+		</section>
+	</div>
+}

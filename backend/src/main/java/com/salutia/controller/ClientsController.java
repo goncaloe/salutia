@@ -6,10 +6,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
 import com.salutia.service.ClientService;
 
@@ -30,5 +32,10 @@ public class ClientsController {
             @RequestParam(required = false) String search,
             @RequestParam(required = false) List<Short> statusCodes) {
         return clientService.getClients(PageRequest.of(page, size, Sort.by("id")), search, statusCodes);
+    }
+
+    @GetMapping("/{id}")
+    public ClientDetailDto getClient(@PathVariable Long id) {
+        return clientService.getClient(id);
     }
 }

@@ -5,9 +5,12 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
 
 public interface ClientService {
 
     Page<ClientListDto> getClients(Pageable pageable, String search, List<Short> statusCodes);
+
+    ClientDetailDto getClient(Long id);
 }

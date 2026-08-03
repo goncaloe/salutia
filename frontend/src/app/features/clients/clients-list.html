@@ -1,3 +1,9 @@
+<div class="flex items-center justify-between space-y-2 mb-4">
+    <div class="flex flex-col">
+        <h2 class="text-2xl font-bold tracking-tight">Lista de Clientes</h2>
+    </div>
+</div>
+
 <div class="mb-4 flex items-center gap-2">
 	<div hlmInputGroup class="max-w-sm">
 		<input
@@ -62,7 +68,11 @@
 			<tbody>
 				@for (client of clients(); track client.id) {
 					<tr class="border-border hover:bg-muted/50 border-t">
-						<td class="px-4 py-2">{{ contractNumber(client.id) }}</td>
+						<td class="px-4 py-2">
+							<a [routerLink]="['/clients', client.id]" class="text-primary hover:underline">{{
+								contractNumber(client.id)
+							}}</a>
+						</td>
 						<td class="px-4 py-2">{{ client.userName ?? '-' }}</td>
 						<td class="px-4 py-2">{{ client.nif ?? '-' }}</td>
 						<td class="px-4 py-2">{{ client.cardName ?? '-' }}</td>

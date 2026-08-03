@@ -31,9 +31,11 @@ export class SiteHeader {
 
 	private _activeRouteBreadcrumb(): string {
 		let route = this._router.routerState.snapshot.root;
+		let breadcrumb = route.data['breadcrumb'] ?? '';
 		while (route.firstChild) {
 			route = route.firstChild;
+			breadcrumb = route.data['breadcrumb'] ?? breadcrumb;
 		}
-		return route.data['breadcrumb'] ?? '';
+		return breadcrumb;
 	}
 }

@@ -20,6 +20,65 @@ interface ClientsPageResponse {
 	totalElements: number;
 }
 
+export interface ClientDetailUser {
+	id: number;
+	username: string | null;
+	email: string | null;
+	name: string | null;
+	createdAt: string | null;
+	updatedAt: string | null;
+	status: number | null;
+}
+
+export interface ClientDetailCard {
+	id: number;
+	name: string | null;
+	code: string | null;
+	activationPrice: number | null;
+	status: number | null;
+}
+
+export interface ClientDetail {
+	id: number;
+	type: string | null;
+	agentId: number | null;
+	startAt: string | null;
+	endAt: string | null;
+	bankHolder: string | null;
+	bankName: string | null;
+	bankBranch: string | null;
+	nib: string | null;
+	gender: string | null;
+	birthDate: string | null;
+	identType: number | null;
+	identNumber: string | null;
+	nif: string | null;
+	civilStatus: number | null;
+	zipcode: string | null;
+	zipcode2: string | null;
+	street: string | null;
+	house: string | null;
+	location: string | null;
+	city: string | null;
+	district: string | null;
+	phone: string | null;
+	job: string | null;
+	paymentInterval: string | null;
+	totalClients: number | null;
+	totalPaying: number | null;
+	paying: boolean;
+	price: number | null;
+	hasCard: boolean;
+	cardNumber: string | null;
+	cardSent: boolean;
+	autoRenew: boolean;
+	notes: string | null;
+	createdAt: string | null;
+	status: number | null;
+	user: ClientDetailUser | null;
+	card: ClientDetailCard | null;
+}
+
 // TODO: mover para environment.ts quando essa infra existir no projeto
 const CLIENTS_API_URL = 'http://localhost:8080/api/clients';
 
@@ -57,6 +116,17 @@ export class ClientsService {
 	readonly totalItems = computed(() => this.clientsPage.value().totalElements);
 	readonly isLoading = this.clientsPage.isLoading;
 	readonly error = this.clientsPage.error;
+
+	readonly selectedClientId = signal<number | null>(null);
+
+	private readonly clientDetail = httpResource<ClientDetail | undefined>(() => {
+		const id = this.selectedClientId();
+		return id != null ? `${CLIENTS_API_URL}/${id}` : undefined;
+	});
+
+	readonly client = computed(() => this.clientDetail.value() ?? null);
+	readonly isClientLoading = this.clientDetail.isLoading;
+	readonly clientError = this.clientDetail.error;
 
 	constructor() {
 		effect(() => {

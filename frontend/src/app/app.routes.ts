@@ -17,6 +17,34 @@ export const routes: Routes = [
         data: { breadcrumb: 'Clientes' },
       },
       {
+        path: 'clients/:id',
+        loadComponent: () => import('./features/clients/client-view').then((m) => m.ClientView),
+        data: { breadcrumb: 'Cliente' },
+        children: [
+          { path: '', redirectTo: 'details', pathMatch: 'full' },
+          {
+            path: 'details',
+            loadComponent: () =>
+              import('./features/clients/view-tabs/client-details-tab').then((m) => m.ClientDetailsTab),
+          },
+          {
+            path: 'recurrents',
+            loadComponent: () =>
+              import('./features/clients/view-tabs/client-recurrents-tab').then((m) => m.ClientRecurrentsTab),
+          },
+          {
+            path: 'documents',
+            loadComponent: () =>
+              import('./features/clients/view-tabs/client-documents-tab').then((m) => m.ClientDocumentsTab),
+          },
+          {
+            path: 'history',
+            loadComponent: () =>
+              import('./features/clients/view-tabs/client-history-tab').then((m) => m.ClientHistoryTab),
+          },
+        ],
+      },
+      {
         path: 'users',
         loadComponent: () => import('./features/users/users-page').then((m) => m.UsersPage),
         data: { breadcrumb: 'Utilizadores' },

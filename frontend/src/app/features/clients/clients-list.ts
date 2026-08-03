@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideChevronDown, lucideSearch } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -18,6 +19,7 @@ import {
 	selector: 'app-clients-list',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
+		RouterLink,
 		HlmSkeletonImports,
 		HlmPaginationImports,
 		HlmInputGroupImports,
