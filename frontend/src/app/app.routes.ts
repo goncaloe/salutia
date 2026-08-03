@@ -25,22 +25,22 @@ export const routes: Routes = [
           {
             path: 'details',
             loadComponent: () =>
-              import('./features/clients/view-tabs/client-details-tab').then((m) => m.ClientDetailsTab),
+              import('./features/clients/tab-details/client-details-tab').then((m) => m.ClientDetailsTab),
           },
           {
             path: 'recurrents',
             loadComponent: () =>
-              import('./features/clients/view-tabs/client-recurrents-tab').then((m) => m.ClientRecurrentsTab),
+              import('./features/clients/tab-recurrents/client-recurrents-tab').then((m) => m.ClientRecurrentsTab),
           },
           {
             path: 'documents',
             loadComponent: () =>
-              import('./features/clients/view-tabs/client-documents-tab').then((m) => m.ClientDocumentsTab),
+              import('./features/clients/tab-documents/client-documents-tab').then((m) => m.ClientDocumentsTab),
           },
           {
             path: 'history',
             loadComponent: () =>
-              import('./features/clients/view-tabs/client-history-tab').then((m) => m.ClientHistoryTab),
+              import('./features/clients/tab-history/client-history-tab').then((m) => m.ClientHistoryTab),
           },
         ],
       },
