@@ -7,10 +7,13 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
 import com.salutia.service.ClientService;
@@ -37,5 +40,10 @@ public class ClientsController {
     @GetMapping("/{id}")
     public ClientDetailDto getClient(@PathVariable Long id) {
         return clientService.getClient(id);
+    }
+
+    @PutMapping("/{id}/contract")
+    public ClientDetailDto updateContract(@PathVariable Long id, @RequestBody ClientContractDto dto) {
+        return clientService.updateContract(id, dto);
     }
 }

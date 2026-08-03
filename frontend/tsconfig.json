@@ -28,7 +28,12 @@
       "@spartan-ng/helm/input-group": ["./src/app/libs/ui/input-group/src/index.ts"],
       "@spartan-ng/helm/textarea": ["./src/app/libs/ui/textarea/src/index.ts"],
       "@spartan-ng/helm/pagination": ["./src/app/libs/ui/pagination/src/index.ts"],
-      "@spartan-ng/helm/select": ["./src/app/libs/ui/select/src/index.ts"]
+      "@spartan-ng/helm/select": ["./src/app/libs/ui/select/src/index.ts"],
+      "@spartan-ng/helm/card": ["./src/app/libs/ui/card/src/index.ts"],
+      "@spartan-ng/helm/label": ["./src/app/libs/ui/label/src/index.ts"],
+      "@spartan-ng/helm/dialog": ["./src/app/libs/ui/dialog/src/index.ts"],
+      "@spartan-ng/helm/field": ["./src/app/libs/ui/field/src/index.ts"],
+      "@spartan-ng/helm/checkbox": ["./src/app/libs/ui/checkbox/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

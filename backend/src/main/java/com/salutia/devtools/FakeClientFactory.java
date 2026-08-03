@@ -55,7 +55,6 @@ public class FakeClientFactory {
         String city = faker.address().city();
 
         Client client = new Client();
-        client.setType("I");
         client.setUserId(userId);
         client.setStartAt(createdAt);
         client.setBankHolder(userName);

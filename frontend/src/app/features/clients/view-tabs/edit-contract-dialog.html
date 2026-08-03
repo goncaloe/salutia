@@ -1,0 +1,95 @@
+<hlm-dialog #dialog="hlmDialog" class="contents">
+	<span hlmCardAction>
+		<button hlmDialogTrigger hlmBtn variant="ghost" size="sm" (click)="onOpen()">Editar</button>
+	</span>
+
+	<hlm-dialog-content *hlmDialogPortal class="sm:max-w-lg">
+		<hlm-dialog-header>
+			<h3 hlmDialogTitle>Editar Contrato</h3>
+		</hlm-dialog-header>
+
+		<form [formGroup]="form" (ngSubmit)="saveContract()" class="grid grid-cols-2 gap-4">
+			<div hlmField>
+				<label hlmFieldLabel for="contract-agentId">Agente (ID)</label>
+				<input hlmInput id="contract-agentId" type="number" formControlName="agentId" />
+			</div>
+
+			<div hlmField>
+				<label hlmFieldLabel for="contract-price">Preço</label>
+				<input hlmInput id="contract-price" type="number" step="0.01" formControlName="price" />
+			</div>
+
+			<div hlmField>
+				<label hlmFieldLabel for="contract-paymentInterval">Intervalo</label>
+				<hlm-select
+					id="contract-paymentInterval"
+					formControlName="paymentInterval"
+					[itemToString]="paymentIntervalItemToString"
+				>
+					<hlm-select-trigger class="w-full">
+						<hlm-select-value />
+					</hlm-select-trigger>
+					<hlm-select-content *hlmSelectPortal>
+						@for (option of paymentIntervalOptions; track option.value) {
+							<hlm-select-item [value]="option.value">{{ option.label }}</hlm-select-item>
+						}
+					</hlm-select-content>
+				</hlm-select>
+			</div>
+
+			<div hlmField>
+				<label hlmFieldLabel for="contract-status">Estado</label>
+				<hlm-select id="contract-status" formControlName="status" [itemToString]="statusItemToString">
+					<hlm-select-trigger class="w-full">
+						<hlm-select-value />
+					</hlm-select-trigger>
+					<hlm-select-content *hlmSelectPortal>
+						@for (option of statusOptions; track option.value) {
+							<hlm-select-item [value]="option.value">{{ option.label }}</hlm-select-item>
+						}
+					</hlm-select-content>
+				</hlm-select>
+			</div>
+
+			<div hlmField>
+				<label hlmFieldLabel for="contract-cardNumber">Cartão (Nº)</label>
+				<input hlmInput id="contract-cardNumber" formControlName="cardNumber" />
+			</div>
+
+			<div hlmField orientation="horizontal">
+				<hlm-checkbox id="contract-cardSent" formControlName="cardSent" />
+				<label hlmFieldLabel for="contract-cardSent">Cartão enviado</label>
+			</div>
+
+			<div hlmField>
+				<label hlmFieldLabel for="contract-startAt">Início do contrato</label>
+				<input hlmInput id="contract-startAt" type="date" formControlName="startAt" />
+			</div>
+
+			<div hlmField>
+				<label hlmFieldLabel for="contract-endAt">Fim do contrato</label>
+				<input hlmInput id="contract-endAt" type="date" formControlName="endAt" />
+			</div>
+
+			<div hlmField orientation="horizontal" class="col-span-2">
+				<hlm-checkbox id="contract-autoRenew" formControlName="autoRenew" />
+				<label hlmFieldLabel for="contract-autoRenew">Renovação automática</label>
+			</div>
+
+			@if (saveError(); as err) {
+				<p class="text-destructive col-span-2 text-sm">{{ err }}</p>
+			}
+
+			<div hlmDialogFooter class="col-span-2">
+				<button type="button" hlmBtn variant="ghost" hlmDialogClose>Cancelar</button>
+				<button type="submit" hlmBtn [disabled]="saving()">
+					@if (saving()) {
+						A gravar...
+					} @else {
+						Guardar
+					}
+				</button>
+			</div>
+		</form>
+	</hlm-dialog-content>
+</hlm-dialog>

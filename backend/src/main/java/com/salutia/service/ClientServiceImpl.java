@@ -7,12 +7,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.salutia.domain.Card;
 import com.salutia.domain.Client;
 import com.salutia.domain.User;
 import com.salutia.dto.ClientCardDto;
+import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
 import com.salutia.dto.ClientUserDto;
@@ -46,7 +48,6 @@ public class ClientServiceImpl implements ClientService {
         Card card = client.getCard();
         return new ClientDetailDto(
                 client.getId(),
-                client.getType(),
                 client.getAgentId(),
                 client.getStartAt(),
                 client.getEndAt(),
@@ -83,6 +84,26 @@ public class ClientServiceImpl implements ClientService {
                 client.getStatus(),
                 toUserDto(user),
                 toCardDto(card));
+    }
+
+    @Override
+    @Transactional
+    public ClientDetailDto updateContract(Long id, ClientContractDto dto) {
+        Client client = clientRepository.findByIdWithUserAndCard(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
+
+        client.setAgentId(dto.getAgentId());
+        client.setPrice(dto.getPrice());
+        client.setPaymentInterval(dto.getPaymentInterval());
+        client.setCardNumber(dto.getCardNumber());
+        client.setCardSent(dto.isCardSent());
+        client.setStartAt(dto.getStartAt());
+        client.setEndAt(dto.getEndAt());
+        client.setAutoRenew(dto.isAutoRenew());
+        client.setStatus(dto.getStatus());
+
+        Client saved = clientRepository.save(client);
+        return toDetailDto(saved);
     }
 
     private ClientUserDto toUserDto(User user) {

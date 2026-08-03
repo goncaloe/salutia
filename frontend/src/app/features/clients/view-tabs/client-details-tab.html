@@ -14,17 +14,13 @@
 			<section hlmCard>
 				<div hlmCardHeader class="border-b">
 					<h3 hlmCardTitle>Contrato</h3>
-					<button hlmCardAction hlmBtn variant="ghost" size="sm">Editar</button>
+					<app-edit-contract-dialog [client]="c" />
 				</div>
 				<div hlmCardContent class="p-0">
 					<div class="divide-y divide-border">
 						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
 							<span class="text-muted-foreground">Nr Contrato</span>
 							<span class="font-medium">N-{{ c.id }}</span>
-						</div>
-						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
-							<span class="text-muted-foreground">Tipo</span>
-							<span class="font-medium">{{ c.type ?? '-' }}</span>
 						</div>
 						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
 							<span class="text-muted-foreground">Agente (ID)</span>
@@ -66,6 +62,7 @@
 			<section hlmCard>
 				<div hlmCardHeader class="border-b">
 					<h3 hlmCardTitle>Titular</h3>
+					<button hlmCardAction hlmBtn variant="ghost" size="sm">Editar</button>
 				</div>
 				<div hlmCardContent class="p-0">
 					<div class="divide-y divide-border">

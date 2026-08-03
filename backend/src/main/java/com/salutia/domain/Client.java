@@ -27,9 +27,6 @@ public class Client {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "type")
-    private String type;
-
     @Column(name = "user_id")
     private Long userId;
 

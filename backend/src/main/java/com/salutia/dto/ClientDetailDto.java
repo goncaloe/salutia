@@ -10,7 +10,6 @@ import lombok.Getter;
 public class ClientDetailDto {
 
     private final Long id;
-    private final String type;
     private final Long agentId;
     private final OffsetDateTime startAt;
     private final OffsetDateTime endAt;
@@ -48,7 +47,7 @@ public class ClientDetailDto {
     private final ClientUserDto user;
     private final ClientCardDto card;
 
-    public ClientDetailDto(Long id, String type, Long agentId, OffsetDateTime startAt, OffsetDateTime endAt,
+    public ClientDetailDto(Long id, Long agentId, OffsetDateTime startAt, OffsetDateTime endAt,
             String bankHolder, String bankName, String bankBranch, String nib, String gender, LocalDate birthDate,
             Short identType, String identNumber, String nif, Short civilStatus, String zipcode, String zipcode2,
             String street, String house, String location, String city, String district, String phone, String job,
@@ -56,7 +55,6 @@ public class ClientDetailDto {
             boolean hasCard, String cardNumber, boolean cardSent, boolean autoRenew, String notes,
             OffsetDateTime createdAt, Short status, ClientUserDto user, ClientCardDto card) {
         this.id = id;
-        this.type = type;
         this.agentId = agentId;
         this.startAt = startAt;
         this.endAt = endAt;

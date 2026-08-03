@@ -1,7 +1,7 @@
-import { Injectable, computed, effect, signal } from '@angular/core';
-import { httpResource } from '@angular/common/http';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { Observable, debounceTime, distinctUntilChanged, tap } from 'rxjs';
 
 export interface Client {
 	id: number;
@@ -40,7 +40,6 @@ export interface ClientDetailCard {
 
 export interface ClientDetail {
 	id: number;
-	type: string | null;
 	agentId: number | null;
 	startAt: string | null;
 	endAt: string | null;
@@ -79,11 +78,25 @@ export interface ClientDetail {
 	card: ClientDetailCard | null;
 }
 
+export interface ClientContractUpdate {
+	agentId: number | null;
+	price: number | null;
+	paymentInterval: string | null;
+	cardNumber: string | null;
+	cardSent: boolean;
+	startAt: string | null;
+	endAt: string | null;
+	autoRenew: boolean;
+	status: number | null;
+}
+
 // TODO: mover para environment.ts quando essa infra existir no projeto
 const CLIENTS_API_URL = 'http://localhost:8080/api/clients';
 
 @Injectable({ providedIn: 'root' })
 export class ClientsService {
+	private readonly http = inject(HttpClient);
+
 	readonly currentPage = signal(1);
 	readonly pageSize = signal(10);
 	readonly searchTerm = signal('');
@@ -127,6 +140,12 @@ export class ClientsService {
 	readonly client = computed(() => this.clientDetail.value() ?? null);
 	readonly isClientLoading = this.clientDetail.isLoading;
 	readonly clientError = this.clientDetail.error;
+
+	updateContract(id: number, payload: ClientContractUpdate): Observable<ClientDetail> {
+		return this.http
+			.put<ClientDetail>(`${CLIENTS_API_URL}/${id}/contract`, payload)
+			.pipe(tap((updated) => this.clientDetail.set(updated)));
+	}
 
 	constructor() {
 		effect(() => {

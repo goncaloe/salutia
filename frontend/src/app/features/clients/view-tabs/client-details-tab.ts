@@ -6,6 +6,7 @@ import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 
 import { ClientsService } from '../../../services/clients-service';
 import { ClientStatusBadgeClassPipe, ClientStatusLabelPipe } from '../../../shared/client-status';
+import { EditContractDialog } from './edit-contract-dialog';
 
 @Component({
 	selector: 'app-client-details-tab',
@@ -17,6 +18,7 @@ import { ClientStatusBadgeClassPipe, ClientStatusLabelPipe } from '../../../shar
 		CurrencyPipe,
 		ClientStatusLabelPipe,
 		ClientStatusBadgeClassPipe,
+		EditContractDialog,
 	],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './client-details-tab.html',
