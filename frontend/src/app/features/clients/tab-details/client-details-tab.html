@@ -61,31 +61,178 @@
 
 			<section hlmCard>
 				<div hlmCardHeader class="border-b">
-					<h3 hlmCardTitle>Titular</h3>
-					<button hlmCardAction hlmBtn variant="ghost" size="sm">Editar</button>
+					<h3 hlmCardTitle class="flex items-baseline gap-2">
+						Beneficiários
+						<span class="text-muted-foreground text-sm font-normal">3 activos</span>
+					</h3>
+					<span hlmCardAction>
+						<button hlmBtn variant="outline" size="sm">
+							<ng-icon name="lucidePlus" />
+							Adicionar beneficiário
+						</button>
+					</span>
 				</div>
 				<div hlmCardContent class="p-0">
-					<div class="divide-y divide-border">
-						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
-							<span class="text-muted-foreground">Nome</span>
-							<span class="font-medium">{{ c.user?.name ?? '-' }}</span>
+					<div class="divide-border divide-y">
+						<div class="flex items-start gap-4 px-4 py-4">
+							<hlm-avatar size="lg" class="mt-0.5 shrink-0">
+								<span hlmAvatarFallback class="bg-blue-100 text-blue-700">MS</span>
+							</hlm-avatar>
+
+							<div class="min-w-0 flex-1">
+								<div class="flex flex-wrap items-center gap-2">
+									<span class="font-semibold">Marina Serviços</span>
+									<span class="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">
+										Tomador
+									</span>
+									<span class="text-muted-foreground text-xs">Nº 28746354</span>
+								</div>
+								<p class="text-muted-foreground mt-0.5 text-sm">Feminino · 18/03/1979 (47 anos) · Limpeza e manutenção</p>
+
+								<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+									<span class="flex items-center gap-1.5">
+										<ng-icon name="lucideMail" class="text-muted-foreground" />
+										<a href="mailto:geral@marinaservicos.pt" class="text-primary hover:underline">geral@marinaservicos.pt</a>
+									</span>
+									<span class="flex items-center gap-1.5">
+										<ng-icon name="lucidePhone" class="text-muted-foreground" />
+										+351 21 943 2280
+									</span>
+									<span class="flex items-center gap-1.5">
+										<ng-icon name="lucideIdCard" class="text-muted-foreground" />
+										CC 11204863
+									</span>
+								</div>
+								<div class="mt-1 flex items-center gap-1.5 text-sm">
+									<ng-icon name="lucideFileText" class="text-muted-foreground" />
+									NIF 503 214 876
+								</div>
+								<div class="mt-1 flex items-center gap-1.5 text-sm">
+									<ng-icon name="lucideMapPin" class="text-muted-foreground" />
+									Rua de Santa Catarina, 112 · 3.º, 4000-447 Porto
+								</div>
+							</div>
+
+							<div class="flex shrink-0 items-center gap-2">
+								<span
+									class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"
+								>
+									<ng-icon name="lucideCircleCheck" />
+									Activo
+								</span>
+								<button hlmBtn variant="outline" size="sm">
+									<ng-icon name="lucidePencil" />
+									Editar
+								</button>
+							</div>
 						</div>
-						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
-							<span class="text-muted-foreground">Email</span>
-							<span class="font-medium">{{ c.user?.email ?? '-' }}</span>
+
+						<div class="flex items-start gap-4 px-4 py-4">
+							<hlm-avatar size="lg" class="mt-0.5 shrink-0">
+								<span hlmAvatarFallback class="bg-purple-100 text-purple-700">CM</span>
+							</hlm-avatar>
+
+							<div class="min-w-0 flex-1">
+								<div class="flex flex-wrap items-center gap-2">
+									<span class="font-semibold">Cláudia Meireles</span>
+									<span class="bg-muted text-muted-foreground inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium">
+										Esposa
+									</span>
+									<span class="text-muted-foreground text-xs">Nº 28746355</span>
+								</div>
+								<p class="text-muted-foreground mt-0.5 text-sm">Feminino · 12/07/1983 (43 anos) · Técnica administrativa</p>
+
+								<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+									<span class="flex items-center gap-1.5">
+										<ng-icon name="lucideMail" class="text-muted-foreground" />
+										<a href="mailto:claudia.meireles@gmail.com" class="text-primary hover:underline">claudia.meireles@gmail.com</a>
+									</span>
+									<span class="flex items-center gap-1.5">
+										<ng-icon name="lucidePhone" class="text-muted-foreground" />
+										+351 91 422 7710
+									</span>
+									<span class="flex items-center gap-1.5">
+										<ng-icon name="lucideIdCard" class="text-muted-foreground" />
+										CC 13928740
+									</span>
+								</div>
+								<div class="mt-1 flex items-center gap-1.5 text-sm">
+									<ng-icon name="lucideFileText" class="text-muted-foreground" />
+									NIF 224 583 901
+								</div>
+								<div class="mt-1 flex items-center gap-1.5 text-sm">
+									<ng-icon name="lucideMapPin" class="text-muted-foreground" />
+									Av. da Liberdade, 45 · 2.º Dto, 1250-145 Lisboa
+								</div>
+							</div>
+
+							<div class="flex shrink-0 items-center gap-2">
+								<span
+									class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"
+								>
+									<ng-icon name="lucideCircleCheck" />
+									Activo
+								</span>
+								<button hlmBtn variant="outline" size="sm">
+									<ng-icon name="lucidePencil" />
+									Editar
+								</button>
+							</div>
 						</div>
-						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
-							<span class="text-muted-foreground">Telefone</span>
-							<span class="font-medium">{{ c.phone ?? '-' }}</span>
+
+						<div class="flex items-start gap-4 px-4 py-4">
+							<hlm-avatar size="lg" class="mt-0.5 shrink-0">
+								<span hlmAvatarFallback class="bg-amber-100 text-amber-700">TM</span>
+							</hlm-avatar>
+
+							<div class="min-w-0 flex-1">
+								<div class="flex flex-wrap items-center gap-2">
+									<span class="font-semibold">Tomás Meireles</span>
+									<span class="bg-muted text-muted-foreground inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium">
+										Filho
+									</span>
+									<span class="text-muted-foreground text-xs">Nº 28746356</span>
+								</div>
+								<p class="text-muted-foreground mt-0.5 text-sm">Masculino · 03/02/2017 (9 anos) · Estudante</p>
+
+								<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+									<span class="text-muted-foreground flex items-center gap-1.5">
+										<ng-icon name="lucideMail" />
+										Sem email
+									</span>
+									<span class="flex items-center gap-1.5">
+										<ng-icon name="lucidePhone" class="text-muted-foreground" />
+										+351 96 318 5524
+									</span>
+									<span class="flex items-center gap-1.5">
+										<ng-icon name="lucideIdCard" class="text-muted-foreground" />
+										CC 25510873
+									</span>
+								</div>
+								<div class="mt-1 flex items-center gap-1.5 text-sm">
+									<ng-icon name="lucideFileText" class="text-muted-foreground" />
+									NIF 319 480 265
+								</div>
+								<div class="mt-1 flex items-center gap-1.5 text-sm">
+									<ng-icon name="lucideMapPin" class="text-muted-foreground" />
+									Av. da Liberdade, 45 · 2.º Dto, 1250-145 Lisboa
+								</div>
+							</div>
+
+							<div class="flex shrink-0 items-center gap-2">
+								<span
+									class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700"
+								>
+									<ng-icon name="lucideCircleCheck" />
+									Activo
+								</span>
+								<button hlmBtn variant="outline" size="sm">
+									<ng-icon name="lucidePencil" />
+									Editar
+								</button>
+							</div>
 						</div>
-						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
-							<span class="text-muted-foreground">NIF</span>
-							<span class="font-medium">{{ c.nif ?? '-' }}</span>
-						</div>
-						<div class="grid grid-cols-[180px_1fr] items-center px-4 py-1.5 text-sm">
-							<span class="text-muted-foreground">Morada</span>
-							<span class="font-medium">{{ c.street ?? '-' }} {{ c.house ?? '' }}, {{ c.city ?? '-' }}</span>
-						</div>
+
 					</div>
 				</div>
 			</section>
