@@ -33,7 +33,8 @@
       "@spartan-ng/helm/label": ["./src/app/libs/ui/label/src/index.ts"],
       "@spartan-ng/helm/dialog": ["./src/app/libs/ui/dialog/src/index.ts"],
       "@spartan-ng/helm/field": ["./src/app/libs/ui/field/src/index.ts"],
-      "@spartan-ng/helm/checkbox": ["./src/app/libs/ui/checkbox/src/index.ts"]
+      "@spartan-ng/helm/checkbox": ["./src/app/libs/ui/checkbox/src/index.ts"],
+      "@spartan-ng/helm/badge": ["./src/app/libs/ui/badge/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

@@ -79,13 +79,13 @@
 						<td class="px-4 py-2">{{ client.totalClients ?? 0 }}</td>
 						<td class="px-4 py-2">
 							@if (client.cardSent) {
-								<span class="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">Sim</span>
+								<span hlmBadge variant="success">Sim</span>
 							} @else {
-								<span class="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">Não</span>
+								<span hlmBadge variant="secondary">Não</span>
 							}
 						</td>
 						<td class="px-4 py-2">
-							<span [class]="'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ' + (client.status | clientStatusBadgeClass)">
+							<span hlmBadge [variant]="client.status | clientStatusBadgeVariant">
 								{{ client.status | clientStatusLabel }}
 							</span>
 						</td>

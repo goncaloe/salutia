@@ -81,3 +81,9 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .icon-row {
+    @apply flex items-center gap-1.5;
+  }
+}

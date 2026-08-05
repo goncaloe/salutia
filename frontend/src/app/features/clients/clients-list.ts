@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideChevronDown, lucideSearch } from '@ng-icons/lucide';
+import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
@@ -11,7 +12,7 @@ import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 import { ClientsService } from '../../services/clients-service';
 import {
 	CLIENT_STATUS_FILTER_OPTIONS,
-	ClientStatusBadgeClassPipe,
+	ClientStatusBadgeVariantPipe,
 	ClientStatusLabelPipe,
 } from '../../shared/client-status';
 
@@ -25,9 +26,10 @@ import {
 		HlmInputGroupImports,
 		HlmDropdownMenuImports,
 		HlmButtonImports,
+		HlmBadgeImports,
 		NgIcon,
 		ClientStatusLabelPipe,
-		ClientStatusBadgeClassPipe,
+		ClientStatusBadgeVariantPipe,
 	],
 	providers: [provideIcons({ lucideSearch, lucideChevronDown })],
 	templateUrl: './clients-list.html',

@@ -1,0 +1,61 @@
+<div class="flex items-start gap-4 px-4 py-4">
+	<hlm-avatar size="lg" class="mt-0.5 shrink-0">
+		<span hlmAvatarFallback [class]="beneficiary().avatarClass">{{ beneficiary().initials }}</span>
+	</hlm-avatar>
+
+	<div class="min-w-0 flex-1">
+		<div class="flex flex-wrap items-center gap-2">
+			<span class="font-semibold">{{ beneficiary().name }}</span>
+			<span hlmBadge [variant]="beneficiary().relationship === 'Tomador' ? 'default' : 'secondary'">
+				{{ beneficiary().relationship }}
+			</span>
+			<span class="text-muted-foreground text-xs">Nº {{ beneficiary().number }}</span>
+		</div>
+		<p class="text-muted-foreground mt-0.5 text-sm">{{ beneficiary().bio }}</p>
+
+		<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+			@if (beneficiary().email; as email) {
+				<span class="icon-row">
+					<ng-icon name="lucideMail" class="text-muted-foreground" />
+					<a [href]="'mailto:' + email" class="text-primary hover:underline">{{ email }}</a>
+				</span>
+			} @else {
+				<span class="icon-row text-muted-foreground">
+					<ng-icon name="lucideMail" />
+					Sem email
+				</span>
+			}
+			<span class="icon-row">
+				<ng-icon name="lucidePhone" class="text-muted-foreground" />
+				{{ beneficiary().phone }}
+			</span>
+			<span class="icon-row">
+				<ng-icon name="lucideIdCard" class="text-muted-foreground" />
+				CC {{ beneficiary().idCard }}
+			</span>
+		</div>
+		<div class="icon-row mt-1 text-sm">
+			<ng-icon name="lucideFileText" class="text-muted-foreground" />
+			NIF {{ beneficiary().nif }}
+		</div>
+		<div class="icon-row mt-1 text-sm">
+			<ng-icon name="lucideMapPin" class="text-muted-foreground" />
+			{{ beneficiary().address }}
+		</div>
+	</div>
+
+	<div class="flex shrink-0 items-center gap-2">
+		@if (beneficiary().active) {
+			<span hlmBadge variant="success">
+				<ng-icon name="lucideCircleCheck" data-icon="inline-start" />
+				Activo
+			</span>
+		} @else {
+			<span hlmBadge variant="secondary">Inactivo</span>
+		}
+		<button hlmBtn variant="outline" size="sm">
+			<ng-icon name="lucidePencil" />
+			Editar
+		</button>
+	</div>
+</div>
