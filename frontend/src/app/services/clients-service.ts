@@ -88,6 +88,47 @@ export interface ClientContractUpdate {
 	status: number | null;
 }
 
+export interface ClientPersonUpdate {
+	name: string | null;
+	email: string | null;
+	cardNumber: string | null;
+	zipcode: string | null;
+	zipcode2: string | null;
+	street: string | null;
+	house: string | null;
+	location: string | null;
+	city: string | null;
+	district: string | null;
+	gender: string | null;
+	birthDate: string | null;
+	identType: number | null;
+	identNumber: string | null;
+	nif: string | null;
+	phone: string | null;
+	status: number | null;
+}
+
+export interface ClientPersonCreate {
+	name: string | null;
+	email: string | null;
+	cardNumber: string | null;
+	zipcode: string | null;
+	zipcode2: string | null;
+	street: string | null;
+	house: string | null;
+	location: string | null;
+	city: string | null;
+	district: string | null;
+	gender: string | null;
+	birthDate: string | null;
+	identType: number | null;
+	identNumber: string | null;
+	nif: string | null;
+	phone: string | null;
+	paying: boolean;
+	status: number | null;
+}
+
 // TODO: mover para environment.ts quando essa infra existir no projeto
 const CLIENTS_API_URL = 'http://localhost:8080/api/clients';
 
@@ -148,6 +189,18 @@ export class ClientsService {
 	updateNotes(id: number, notes: string | null): Observable<ClientDetail> {
 		return this.http
 			.put<ClientDetail>(`${CLIENTS_API_URL}/${id}/notes`, { notes })
+			.pipe(tap((updated) => this.clientDetail.set(updated)));
+	}
+
+	updatePerson(clientId: number, personId: number, payload: ClientPersonUpdate): Observable<ClientDetail> {
+		return this.http
+			.put<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/persons/${personId}`, payload)
+			.pipe(tap((updated) => this.clientDetail.set(updated)));
+	}
+
+	createPerson(clientId: number, payload: ClientPersonCreate): Observable<ClientDetail> {
+		return this.http
+			.post<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/persons`, payload)
 			.pipe(tap((updated) => this.clientDetail.set(updated)));
 	}
 

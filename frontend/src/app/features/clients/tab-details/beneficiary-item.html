@@ -53,9 +53,6 @@
 		} @else {
 			<span hlmBadge variant="secondary">Inactivo</span>
 		}
-		<button hlmBtn variant="outline" size="sm">
-			<ng-icon name="lucidePencil" />
-			Editar
-		</button>
+		<app-edit-beneficiary-dialog [clientId]="clientId()" [person]="person()" />
 	</div>
 </div>

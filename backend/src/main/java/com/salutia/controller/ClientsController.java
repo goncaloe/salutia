@@ -7,6 +7,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -17,6 +18,8 @@ import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
 import com.salutia.dto.ClientNotesDto;
+import com.salutia.dto.PersonCreateDto;
+import com.salutia.dto.PersonUpdateDto;
 import com.salutia.service.ClientService;
 
 @RestController
@@ -51,5 +54,18 @@ public class ClientsController {
     @PutMapping("/{id}/notes")
     public ClientDetailDto updateNotes(@PathVariable Long id, @RequestBody ClientNotesDto dto) {
         return clientService.updateNotes(id, dto);
+    }
+
+    @PostMapping("/{clientId}/persons")
+    public ClientDetailDto createPerson(@PathVariable Long clientId, @RequestBody PersonCreateDto dto) {
+        return clientService.createPerson(clientId, dto);
+    }
+
+    @PutMapping("/{clientId}/persons/{personId}")
+    public ClientDetailDto updatePerson(
+            @PathVariable Long clientId,
+            @PathVariable Long personId,
+            @RequestBody PersonUpdateDto dto) {
+        return clientService.updatePerson(clientId, personId, dto);
     }
 }

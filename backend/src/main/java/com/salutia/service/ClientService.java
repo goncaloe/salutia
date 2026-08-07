@@ -9,6 +9,8 @@ import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
 import com.salutia.dto.ClientNotesDto;
+import com.salutia.dto.PersonCreateDto;
+import com.salutia.dto.PersonUpdateDto;
 
 public interface ClientService {
 
@@ -19,4 +21,8 @@ public interface ClientService {
     ClientDetailDto updateContract(Long id, ClientContractDto dto);
 
     ClientDetailDto updateNotes(Long id, ClientNotesDto dto);
+
+    ClientDetailDto createPerson(Long clientId, PersonCreateDto dto);
+
+    ClientDetailDto updatePerson(Long clientId, Long personId, PersonUpdateDto dto);
 }

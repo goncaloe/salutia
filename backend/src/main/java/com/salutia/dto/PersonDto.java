@@ -6,7 +6,7 @@ import java.time.OffsetDateTime;
 import lombok.Getter;
 
 @Getter
-public class ClientPersonDto {
+public class PersonDto {
 
     private final Long id;
     private final boolean main;
@@ -30,7 +30,7 @@ public class ClientPersonDto {
     private final Short status;
     private final OffsetDateTime createdAt;
 
-    public ClientPersonDto(Long id, boolean main, String name, String email, String cardNumber, String zipcode,
+    public PersonDto(Long id, boolean main, String name, String email, String cardNumber, String zipcode,
             String zipcode2, String street, String house, String location, String city, String district,
             String gender, LocalDate birthDate, Short identType, String identNumber, String nif, String phone,
             boolean paying, Short status, OffsetDateTime createdAt) {

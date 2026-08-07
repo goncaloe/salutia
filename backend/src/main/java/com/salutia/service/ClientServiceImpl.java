@@ -1,5 +1,6 @@
 package com.salutia.service;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -21,7 +22,9 @@ import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
 import com.salutia.dto.ClientNotesDto;
-import com.salutia.dto.ClientPersonDto;
+import com.salutia.dto.PersonCreateDto;
+import com.salutia.dto.PersonDto;
+import com.salutia.dto.PersonUpdateDto;
 import com.salutia.repository.ClientPersonRepository;
 import com.salutia.repository.ClientRepository;
 import com.salutia.repository.specification.ClientSpecifications;
@@ -118,8 +121,90 @@ public class ClientServiceImpl implements ClientService {
         return toDetailDto(saved, persons);
     }
 
-    private ClientPersonDto toPersonDto(ClientPerson person) {
-        return new ClientPersonDto(
+    @Override
+    @Transactional
+    public ClientDetailDto createPerson(Long clientId, PersonCreateDto dto) {
+        Client client = clientRepository.findByIdWithCard(clientId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
+
+        ClientPerson person = new ClientPerson();
+        person.setClientId(clientId);
+        person.setMain(false);
+        person.setCreatedAt(OffsetDateTime.now());
+        person.setName(dto.getName());
+        person.setEmail(dto.getEmail());
+        person.setCardNumber(parseCardNumber(dto.getCardNumber()));
+        person.setZipcode(dto.getZipcode());
+        person.setZipcode2(dto.getZipcode2());
+        person.setStreet(dto.getStreet());
+        person.setHouse(dto.getHouse());
+        person.setLocation(dto.getLocation());
+        person.setCity(dto.getCity());
+        person.setDistrict(dto.getDistrict());
+        person.setGender(dto.getGender());
+        person.setBirthDate(dto.getBirthDate());
+        person.setIdentType(dto.getIdentType());
+        person.setIdentNumber(dto.getIdentNumber());
+        person.setNif(dto.getNif());
+        person.setPhone(dto.getPhone());
+        person.setPaying(dto.isPaying());
+        person.setStatus(dto.getStatus());
+
+        clientPersonRepository.save(person);
+
+        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(clientId);
+        return toDetailDto(client, persons);
+    }
+
+    @Override
+    @Transactional
+    public ClientDetailDto updatePerson(Long clientId, Long personId, PersonUpdateDto dto) {
+        Client client = clientRepository.findByIdWithCard(clientId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
+
+        ClientPerson person = clientPersonRepository.findById(personId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Beneficiário não encontrado"));
+        if (!person.getClientId().equals(clientId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Beneficiário não encontrado");
+        }
+
+        person.setName(dto.getName());
+        person.setEmail(dto.getEmail());
+        person.setCardNumber(parseCardNumber(dto.getCardNumber()));
+        person.setZipcode(dto.getZipcode());
+        person.setZipcode2(dto.getZipcode2());
+        person.setStreet(dto.getStreet());
+        person.setHouse(dto.getHouse());
+        person.setLocation(dto.getLocation());
+        person.setCity(dto.getCity());
+        person.setDistrict(dto.getDistrict());
+        person.setGender(dto.getGender());
+        person.setBirthDate(dto.getBirthDate());
+        person.setIdentType(dto.getIdentType());
+        person.setIdentNumber(dto.getIdentNumber());
+        person.setNif(dto.getNif());
+        person.setPhone(dto.getPhone());
+        person.setStatus(dto.getStatus());
+
+        clientPersonRepository.save(person);
+
+        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(clientId);
+        return toDetailDto(client, persons);
+    }
+
+    private Long parseCardNumber(String cardNumber) {
+        if (cardNumber == null || cardNumber.isBlank()) {
+            return null;
+        }
+        try {
+            return Long.parseLong(cardNumber.trim());
+        } catch (NumberFormatException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Número de cartão inválido");
+        }
+    }
+
+    private PersonDto toPersonDto(ClientPerson person) {
+        return new PersonDto(
                 person.getId(),
                 person.isMain(),
                 person.getName(),

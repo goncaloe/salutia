@@ -1,7 +1,5 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucidePlus } from '@ng-icons/lucide';
 import { HlmBadgeImports } from '@spartan-ng/helm/badge';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmCardImports } from '@spartan-ng/helm/card';
@@ -10,6 +8,7 @@ import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 import { ClientPerson, ClientsService } from '../../../services/clients-service';
 import { ClientStatusBadgeVariantPipe, ClientStatusLabelPipe } from '../../../shared/client-status';
 import { DetailRow } from '../../../shared/detail-row';
+import { AddBeneficiaryDialog } from './add-beneficiary-dialog';
 import { Beneficiary, BeneficiaryItem } from './beneficiary-item';
 import { EditContractDialog } from './edit-contract-dialog';
 import { EditNotesDialog } from './edit-notes-dialog';
@@ -51,17 +50,16 @@ function toBeneficiary(p: ClientPerson): Beneficiary {
 		HlmButtonImports,
 		HlmCardImports,
 		HlmSkeletonImports,
-		NgIcon,
 		DatePipe,
 		CurrencyPipe,
 		ClientStatusLabelPipe,
 		ClientStatusBadgeVariantPipe,
 		DetailRow,
 		BeneficiaryItem,
+		AddBeneficiaryDialog,
 		EditContractDialog,
 		EditNotesDialog,
 	],
-	providers: [provideIcons({ lucidePlus })],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './client-details-tab.html',
 })
@@ -72,8 +70,10 @@ export class ClientDetailsTab {
 	protected readonly isLoading = this.clientsService.isClientLoading;
 	protected readonly error = this.clientsService.clientError;
 
-	protected readonly beneficiaries = computed(() => (this.client()?.persons ?? []).map(toBeneficiary));
+	protected readonly beneficiaryItems = computed(() =>
+		(this.client()?.persons ?? []).map((person) => ({ person, beneficiary: toBeneficiary(person) })),
+	);
 	protected readonly activeBeneficiariesCount = computed(
-		() => this.beneficiaries().filter((b) => b.active).length,
+		() => this.beneficiaryItems().filter((item) => item.beneficiary.active).length,
 	);
 }

@@ -48,16 +48,13 @@
 						<span class="text-muted-foreground text-sm font-normal">{{ activeBeneficiariesCount() }} activos</span>
 					</h3>
 					<span hlmCardAction>
-						<button hlmBtn variant="outline" size="sm">
-							<ng-icon name="lucidePlus" />
-							Adicionar beneficiário
-						</button>
+						<app-add-beneficiary-dialog [clientId]="c.id" />
 					</span>
 				</div>
 				<div hlmCardContent class="p-0">
 					<div class="divide-border divide-y">
-						@for (b of beneficiaries(); track b.id) {
-							<app-beneficiary-item [beneficiary]="b" />
+						@for (item of beneficiaryItems(); track item.person.id) {
+							<app-beneficiary-item [beneficiary]="item.beneficiary" [person]="item.person" [clientId]="c.id" />
 						}
 					</div>
 				</div>

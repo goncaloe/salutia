@@ -30,13 +30,13 @@ public class ClientDetailDto {
     private final OffsetDateTime createdAt;
     private final Short status;
     private final ClientCardDto card;
-    private final List<ClientPersonDto> persons;
+    private final List<PersonDto> persons;
 
     public ClientDetailDto(Long id, Long agentId, OffsetDateTime startAt, OffsetDateTime endAt,
             String bankHolder, String bankName, String bankBranch, String nib, Short civilStatus, String job,
             String paymentInterval, Short totalClients, Short totalPaying, BigDecimal price,
             boolean hasCard, boolean cardSent, boolean autoRenew, String notes,
-            OffsetDateTime createdAt, Short status, ClientCardDto card, List<ClientPersonDto> persons) {
+            OffsetDateTime createdAt, Short status, ClientCardDto card, List<PersonDto> persons) {
         this.id = id;
         this.agentId = agentId;
         this.startAt = startAt;

@@ -1,0 +1,125 @@
+<hlm-dialog #dialog="hlmDialog" class="contents">
+	<button hlmDialogTrigger hlmBtn variant="outline" size="sm" (click)="onOpen()">
+		<ng-icon name="lucidePencil" />
+		Editar
+	</button>
+
+	<hlm-dialog-content *hlmDialogPortal class="flex max-h-[85vh] w-[700px] max-w-[90vw] flex-col sm:max-w-[700px]">
+		<hlm-dialog-header>
+			<h3 hlmDialogTitle>Editar Beneficiário</h3>
+		</hlm-dialog-header>
+
+		<form [formGroup]="form" (ngSubmit)="saveBeneficiary()" class="flex min-h-0 flex-1 flex-col gap-4">
+			<div class="grid min-h-0 grid-cols-2 gap-4 overflow-y-auto p-1">
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-name">Nome</label>
+					<input hlmInput id="beneficiary-name" type="text" formControlName="name" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-email">Email</label>
+					<input hlmInput id="beneficiary-email" type="email" formControlName="email" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-phone">Telefone</label>
+					<input hlmInput id="beneficiary-phone" type="text" formControlName="phone" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-cardNumber">Nº Cartão</label>
+					<input hlmInput id="beneficiary-cardNumber" type="text" formControlName="cardNumber" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-gender">Género</label>
+					<hlm-select id="beneficiary-gender" formControlName="gender" [itemToString]="genderItemToString">
+						<hlm-select-trigger class="w-full">
+							<hlm-select-value />
+						</hlm-select-trigger>
+						<hlm-select-content *hlmSelectPortal>
+							@for (option of genderOptions; track option.value) {
+								<hlm-select-item [value]="option.value">{{ option.label }}</hlm-select-item>
+							}
+						</hlm-select-content>
+					</hlm-select>
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-birthDate">Data de Nascimento</label>
+					<input hlmInput id="beneficiary-birthDate" type="date" formControlName="birthDate" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-nif">NIF</label>
+					<input hlmInput id="beneficiary-nif" type="text" formControlName="nif" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-identNumber">Nº Cartão de Cidadão</label>
+					<input hlmInput id="beneficiary-identNumber" type="text" formControlName="identNumber" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-identType">Tipo de Identificação</label>
+					<input hlmInput id="beneficiary-identType" type="number" formControlName="identType" />
+				</div>
+
+				<div hlmField orientation="horizontal">
+					<hlm-checkbox inputId="beneficiary-active" formControlName="active" />
+					<label hlmFieldLabel for="beneficiary-active">Activo</label>
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-street">Morada</label>
+					<input hlmInput id="beneficiary-street" type="text" formControlName="street" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-house">Nº Porta</label>
+					<input hlmInput id="beneficiary-house" type="text" formControlName="house" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-zipcode">Código Postal</label>
+					<input hlmInput id="beneficiary-zipcode" type="text" formControlName="zipcode" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-zipcode2">Código Postal (Localidade)</label>
+					<input hlmInput id="beneficiary-zipcode2" type="text" formControlName="zipcode2" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-city">Cidade</label>
+					<input hlmInput id="beneficiary-city" type="text" formControlName="city" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-location">Localidade</label>
+					<input hlmInput id="beneficiary-location" type="text" formControlName="location" />
+				</div>
+
+				<div hlmField>
+					<label hlmFieldLabel for="beneficiary-district">Distrito</label>
+					<input hlmInput id="beneficiary-district" type="text" formControlName="district" />
+				</div>
+
+				@if (saveError(); as err) {
+					<p class="text-destructive col-span-2 text-sm">{{ err }}</p>
+				}
+			</div>
+
+			<div hlmDialogFooter>
+				<button type="button" hlmBtn variant="ghost" hlmDialogClose>Cancelar</button>
+				<button type="submit" hlmBtn [disabled]="saving()">
+					@if (saving()) {
+						A gravar...
+					} @else {
+						Guardar
+					}
+				</button>
+			</div>
+		</form>
+	</hlm-dialog-content>
+</hlm-dialog>
