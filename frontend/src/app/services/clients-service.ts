@@ -5,7 +5,7 @@ import { Observable, debounceTime, distinctUntilChanged, tap } from 'rxjs';
 
 export interface Client {
 	id: number;
-	userName: string | null;
+	mainPersonName: string | null;
 	nif: string | null;
 	hasCard: boolean;
 	cardId: number | null;
@@ -20,22 +20,36 @@ interface ClientsPageResponse {
 	totalElements: number;
 }
 
-export interface ClientDetailUser {
-	id: number;
-	username: string | null;
-	email: string | null;
-	name: string | null;
-	createdAt: string | null;
-	updatedAt: string | null;
-	status: number | null;
-}
-
 export interface ClientDetailCard {
 	id: number;
 	name: string | null;
 	code: string | null;
 	activationPrice: number | null;
 	status: number | null;
+}
+
+export interface ClientPerson {
+	id: number;
+	main: boolean;
+	name: string | null;
+	email: string | null;
+	cardNumber: string | null;
+	zipcode: string | null;
+	zipcode2: string | null;
+	street: string | null;
+	house: string | null;
+	location: string | null;
+	city: string | null;
+	district: string | null;
+	gender: string | null;
+	birthDate: string | null;
+	identType: number | null;
+	identNumber: string | null;
+	nif: string | null;
+	phone: string | null;
+	paying: boolean;
+	status: number | null;
+	createdAt: string | null;
 }
 
 export interface ClientDetail {
@@ -47,42 +61,26 @@ export interface ClientDetail {
 	bankName: string | null;
 	bankBranch: string | null;
 	nib: string | null;
-	gender: string | null;
-	birthDate: string | null;
-	identType: number | null;
-	identNumber: string | null;
-	nif: string | null;
 	civilStatus: number | null;
-	zipcode: string | null;
-	zipcode2: string | null;
-	street: string | null;
-	house: string | null;
-	location: string | null;
-	city: string | null;
-	district: string | null;
-	phone: string | null;
 	job: string | null;
 	paymentInterval: string | null;
 	totalClients: number | null;
 	totalPaying: number | null;
-	paying: boolean;
 	price: number | null;
 	hasCard: boolean;
-	cardNumber: string | null;
 	cardSent: boolean;
 	autoRenew: boolean;
 	notes: string | null;
 	createdAt: string | null;
 	status: number | null;
-	user: ClientDetailUser | null;
 	card: ClientDetailCard | null;
+	persons: ClientPerson[];
 }
 
 export interface ClientContractUpdate {
 	agentId: number | null;
 	price: number | null;
 	paymentInterval: string | null;
-	cardNumber: string | null;
 	cardSent: boolean;
 	startAt: string | null;
 	endAt: string | null;

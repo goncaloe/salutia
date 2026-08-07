@@ -6,7 +6,7 @@ import lombok.Getter;
 public class ClientListDto {
 
     private final Long id;
-    private final String userName;
+    private final String mainPersonName;
     private final String nif;
     private final boolean hasCard;
     private final Long cardId;
@@ -15,10 +15,10 @@ public class ClientListDto {
     private final boolean cardSent;
     private final Short status;
 
-    public ClientListDto(Long id, String userName, String nif, boolean hasCard, Long cardId, String cardName,
+    public ClientListDto(Long id, String mainPersonName, String nif, boolean hasCard, Long cardId, String cardName,
             Short totalClients, boolean cardSent, Short status) {
         this.id = id;
-        this.userName = userName;
+        this.mainPersonName = mainPersonName;
         this.nif = nif;
         this.hasCard = hasCard;
         this.cardId = cardId;

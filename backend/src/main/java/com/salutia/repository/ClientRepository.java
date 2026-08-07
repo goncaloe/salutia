@@ -10,6 +10,6 @@ import com.salutia.domain.Client;
 
 public interface ClientRepository extends JpaRepository<Client, Long>, JpaSpecificationExecutor<Client> {
 
-    @Query("select c from Client c left join fetch c.user left join fetch c.card where c.id = :id")
-    Optional<Client> findByIdWithUserAndCard(Long id);
+    @Query("select c from Client c left join fetch c.card where c.id = :id")
+    Optional<Client> findByIdWithCard(Long id);
 }

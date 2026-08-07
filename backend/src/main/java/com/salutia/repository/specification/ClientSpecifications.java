@@ -7,11 +7,12 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.util.StringUtils;
 
 import com.salutia.domain.Client;
-import com.salutia.domain.User;
+import com.salutia.domain.ClientPerson;
 
-import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.JoinType;
 import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.Subquery;
 
 public final class ClientSpecifications {
 
@@ -22,25 +23,28 @@ public final class ClientSpecifications {
         return (root, query, cb) -> {
             boolean isCountQuery = Long.class == query.getResultType() || long.class == query.getResultType();
 
-            Join<Client, User> user;
-            if (isCountQuery) {
-                user = root.join("user", JoinType.INNER);
-            } else {
+            if (!isCountQuery) {
                 root.fetch("card", JoinType.LEFT);
-                // Hibernate's Fetch implementation also satisfies Join, so it can be reused as a predicate path
-                @SuppressWarnings("unchecked")
-                Join<Client, User> fetchedUser = (Join<Client, User>) (Object) root.fetch("user", JoinType.INNER);
-                user = fetchedUser;
             }
 
             List<Predicate> predicates = new ArrayList<>();
 
             if (StringUtils.hasText(search)) {
                 String pattern = "%" + search.toLowerCase() + "%";
+
+                Subquery<Long> mainPersonMatch = query.subquery(Long.class);
+                Root<ClientPerson> person = mainPersonMatch.from(ClientPerson.class);
+                mainPersonMatch.select(person.get("id"));
+                mainPersonMatch.where(cb.and(
+                        cb.equal(person.get("clientId"), root.get("id")),
+                        cb.isTrue(person.get("main")),
+                        cb.or(
+                                cb.like(cb.lower(person.get("name")), pattern),
+                                cb.like(cb.lower(person.get("email")), pattern),
+                                cb.like(cb.lower(person.get("nif")), pattern))));
+
                 predicates.add(cb.or(
-                        cb.like(cb.lower(user.get("name")), pattern),
-                        cb.like(cb.lower(user.get("email")), pattern),
-                        cb.like(cb.lower(root.get("nif")), pattern),
+                        cb.exists(mainPersonMatch),
                         cb.like(root.get("id").as(String.class), "%" + search + "%")));
             }
 

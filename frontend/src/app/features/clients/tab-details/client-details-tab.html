@@ -26,9 +26,7 @@
 						<app-detail-row label="Total Clientes / Pagantes">
 							{{ c.totalClients ?? 0 }} / {{ c.totalPaying ?? 0 }}
 						</app-detail-row>
-						<app-detail-row label="Cartão">
-							{{ c.card?.name ?? '-' }} {{ c.cardNumber ? '(' + c.cardNumber + ')' : '' }}
-						</app-detail-row>
+						<app-detail-row label="Cartão">{{ c.card?.name ?? '-' }}</app-detail-row>
 						<app-detail-row label="Cartão Enviado">{{ c.cardSent ? 'Sim' : 'Não' }}</app-detail-row>
 						<app-detail-row label="Data do contrato">
 							{{ c.startAt | date: 'dd/MM/yyyy' }} - {{ c.endAt | date: 'dd/MM/yyyy' }}
@@ -47,7 +45,7 @@
 				<div hlmCardHeader class="border-b">
 					<h3 hlmCardTitle class="flex items-baseline gap-2">
 						Beneficiários
-						<span class="text-muted-foreground text-sm font-normal">3 activos</span>
+						<span class="text-muted-foreground text-sm font-normal">{{ activeBeneficiariesCount() }} activos</span>
 					</h3>
 					<span hlmCardAction>
 						<button hlmBtn variant="outline" size="sm">
@@ -58,7 +56,7 @@
 				</div>
 				<div hlmCardContent class="p-0">
 					<div class="divide-border divide-y">
-						@for (b of beneficiaries; track b.id) {
+						@for (b of beneficiaries(); track b.id) {
 							<app-beneficiary-item [beneficiary]="b" />
 						}
 					</div>

@@ -1,6 +1,9 @@
 package com.salutia.service;
 
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -12,13 +15,14 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.salutia.domain.Card;
 import com.salutia.domain.Client;
-import com.salutia.domain.User;
+import com.salutia.domain.ClientPerson;
 import com.salutia.dto.ClientCardDto;
 import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
 import com.salutia.dto.ClientNotesDto;
-import com.salutia.dto.ClientUserDto;
+import com.salutia.dto.ClientPersonDto;
+import com.salutia.repository.ClientPersonRepository;
 import com.salutia.repository.ClientRepository;
 import com.salutia.repository.specification.ClientSpecifications;
 
@@ -26,26 +30,35 @@ import com.salutia.repository.specification.ClientSpecifications;
 public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
+    private final ClientPersonRepository clientPersonRepository;
 
-    public ClientServiceImpl(ClientRepository clientRepository) {
+    public ClientServiceImpl(ClientRepository clientRepository, ClientPersonRepository clientPersonRepository) {
         this.clientRepository = clientRepository;
+        this.clientPersonRepository = clientPersonRepository;
     }
 
     @Override
     public Page<ClientListDto> getClients(Pageable pageable, String search, List<Short> statusCodes) {
         Specification<Client> spec = ClientSpecifications.withSearchAndStatus(search, statusCodes);
-        return clientRepository.findAll(spec, pageable).map(this::toDto);
+        Page<Client> page = clientRepository.findAll(spec, pageable);
+
+        List<Long> clientIds = page.getContent().stream().map(Client::getId).toList();
+        Map<Long, ClientPerson> mainPersonByClientId = clientPersonRepository
+                .findByClientIdInAndMainTrue(clientIds).stream()
+                .collect(Collectors.toMap(ClientPerson::getClientId, Function.identity()));
+
+        return page.map(client -> toDto(client, mainPersonByClientId.get(client.getId())));
     }
 
     @Override
     public ClientDetailDto getClient(Long id) {
-        Client client = clientRepository.findByIdWithUserAndCard(id)
+        Client client = clientRepository.findByIdWithCard(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
-        return toDetailDto(client);
+        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(id);
+        return toDetailDto(client, persons);
     }
 
-    private ClientDetailDto toDetailDto(Client client) {
-        User user = client.getUser();
+    private ClientDetailDto toDetailDto(Client client, List<ClientPerson> persons) {
         Card card = client.getCard();
         return new ClientDetailDto(
                 client.getId(),
@@ -56,47 +69,31 @@ public class ClientServiceImpl implements ClientService {
                 client.getBankName(),
                 client.getBankBranch(),
                 client.getNib(),
-                client.getGender(),
-                client.getBirthDate(),
-                client.getIdentType(),
-                client.getIdentNumber(),
-                client.getNif(),
                 client.getCivilStatus(),
-                client.getZipcode(),
-                client.getZipcode2(),
-                client.getStreet(),
-                client.getHouse(),
-                client.getLocation(),
-                client.getCity(),
-                client.getDistrict(),
-                client.getPhone(),
                 client.getJob(),
                 client.getPaymentInterval(),
                 client.getTotalClients(),
                 client.getTotalPaying(),
-                client.isPaying(),
                 client.getPrice(),
                 client.isHasCard(),
-                client.getCardNumber(),
                 client.isCardSent(),
                 client.isAutoRenew(),
                 client.getNotes(),
                 client.getCreatedAt(),
                 client.getStatus(),
-                toUserDto(user),
-                toCardDto(card));
+                toCardDto(card),
+                persons.stream().map(this::toPersonDto).toList());
     }
 
     @Override
     @Transactional
     public ClientDetailDto updateContract(Long id, ClientContractDto dto) {
-        Client client = clientRepository.findByIdWithUserAndCard(id)
+        Client client = clientRepository.findByIdWithCard(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
 
         client.setAgentId(dto.getAgentId());
         client.setPrice(dto.getPrice());
         client.setPaymentInterval(dto.getPaymentInterval());
-        client.setCardNumber(dto.getCardNumber());
         client.setCardSent(dto.isCardSent());
         client.setStartAt(dto.getStartAt());
         client.setEndAt(dto.getEndAt());
@@ -104,33 +101,46 @@ public class ClientServiceImpl implements ClientService {
         client.setStatus(dto.getStatus());
 
         Client saved = clientRepository.save(client);
-        return toDetailDto(saved);
+        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(id);
+        return toDetailDto(saved, persons);
     }
 
     @Override
     @Transactional
     public ClientDetailDto updateNotes(Long id, ClientNotesDto dto) {
-        Client client = clientRepository.findByIdWithUserAndCard(id)
+        Client client = clientRepository.findByIdWithCard(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
 
         client.setNotes(dto.getNotes());
 
         Client saved = clientRepository.save(client);
-        return toDetailDto(saved);
+        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(id);
+        return toDetailDto(saved, persons);
     }
 
-    private ClientUserDto toUserDto(User user) {
-        if (user == null) {
-            return null;
-        }
-        return new ClientUserDto(
-                user.getId(),
-                user.getUsername(),
-                user.getEmail(),
-                user.getName(),
-                user.getCreatedAt(),
-                user.getUpdatedAt(),
-                user.getStatus());
+    private ClientPersonDto toPersonDto(ClientPerson person) {
+        return new ClientPersonDto(
+                person.getId(),
+                person.isMain(),
+                person.getName(),
+                person.getEmail(),
+                person.getCardNumber() != null ? person.getCardNumber().toString() : null,
+                person.getZipcode(),
+                person.getZipcode2(),
+                person.getStreet(),
+                person.getHouse(),
+                person.getLocation(),
+                person.getCity(),
+                person.getDistrict(),
+                person.getGender(),
+                person.getBirthDate(),
+                person.getIdentType(),
+                person.getIdentNumber(),
+                person.getNif(),
+                person.getPhone(),
+                person.isPaying(),
+                person.getStatus(),
+                person.getCreatedAt());
     }
 
     private ClientCardDto toCardDto(Card card) {
@@ -145,13 +155,12 @@ public class ClientServiceImpl implements ClientService {
                 card.getStatus());
     }
 
-    private ClientListDto toDto(Client client) {
-        User user = client.getUser();
+    private ClientListDto toDto(Client client, ClientPerson mainPerson) {
         Card card = client.getCard();
         return new ClientListDto(
                 client.getId(),
-                user != null ? user.getName() : null,
-                client.getNif(),
+                mainPerson != null ? mainPerson.getName() : null,
+                mainPerson != null ? mainPerson.getNif() : null,
                 client.isHasCard(),
                 client.getCardId(),
                 card != null ? card.getName() : null,

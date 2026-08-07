@@ -1,4 +1,4 @@
-<div class="flex items-start gap-4 px-4 py-4">
+<div class="flex items-start gap-4 px-4 py-2">
 	<hlm-avatar size="lg" class="mt-0.5 shrink-0">
 		<span hlmAvatarFallback [class]="beneficiary().avatarClass">{{ beneficiary().initials }}</span>
 	</hlm-avatar>
@@ -6,12 +6,14 @@
 	<div class="min-w-0 flex-1">
 		<div class="flex flex-wrap items-center gap-2">
 			<span class="font-semibold">{{ beneficiary().name }}</span>
-			<span hlmBadge [variant]="beneficiary().relationship === 'Tomador' ? 'default' : 'secondary'">
+			<span hlmBadge [variant]="beneficiary().relationship === 'Titular' ? 'default' : 'secondary'">
 				{{ beneficiary().relationship }}
 			</span>
-			<span class="text-muted-foreground text-xs">Nº {{ beneficiary().number }}</span>
+			<span class="text-muted-foreground text-xs">Nº Cartão: {{ beneficiary().cardNumber }}</span>
 		</div>
-		<p class="text-muted-foreground mt-0.5 text-sm">{{ beneficiary().bio }}</p>
+		<p class="text-muted-foreground mt-0.5 text-sm">
+			{{ beneficiary().gender | genderLabel }} · {{ beneficiary().birthDate | date: 'dd/MM/yyyy' }}
+		</p>
 
 		<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
 			@if (beneficiary().email; as email) {
@@ -29,18 +31,16 @@
 				<ng-icon name="lucidePhone" class="text-muted-foreground" />
 				{{ beneficiary().phone }}
 			</span>
-			<span class="icon-row">
-				<ng-icon name="lucideIdCard" class="text-muted-foreground" />
-				CC {{ beneficiary().idCard }}
-			</span>
 		</div>
 		<div class="icon-row mt-1 text-sm">
 			<ng-icon name="lucideFileText" class="text-muted-foreground" />
-			NIF {{ beneficiary().nif }}
+			NIF: {{ beneficiary().nif }}
+			<ng-icon name="lucideIdCard" class="text-muted-foreground" />
+			CC: {{ beneficiary().idCard }}
 		</div>
 		<div class="icon-row mt-1 text-sm">
 			<ng-icon name="lucideMapPin" class="text-muted-foreground" />
-			{{ beneficiary().address }}
+			{{ beneficiary().street }}, {{ beneficiary().house }} · {{ beneficiary().zipcode }} {{ beneficiary().city }}
 		</div>
 	</div>
 

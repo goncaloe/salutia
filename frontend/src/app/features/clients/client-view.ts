@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { ClientsService } from '../../services/clients-service';
@@ -16,6 +16,9 @@ export class ClientView {
 	protected readonly clientId = Number(this.route.snapshot.paramMap.get('id'));
 	protected readonly client = this.clientsService.client;
 	protected readonly isLoading = this.clientsService.isClientLoading;
+	protected readonly mainPersonName = computed(
+		() => this.client()?.persons.find((p) => p.main)?.name ?? null,
+	);
 
 	protected readonly tabs = [
 		{ path: 'details', label: 'Detalhes' },
