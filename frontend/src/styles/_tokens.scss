@@ -1,0 +1,21 @@
+// Tokens partilhados entre componentes (espaçamento, raio) e mapa de
+// tradução dos antigos tokens de design (design system anterior) para os
+// system tokens do Angular Material (Material 3), para consulta durante a
+// migração.
+//
+// | token antigo                      | equivalente Material                                |
+// |-----------------------------------|-----------------------------------------------------|
+// | --background / --foreground       | --mat-sys-surface / --mat-sys-on-surface             |
+// | --muted-foreground                 | --mat-sys-on-surface-variant                         |
+// | --border                           | --mat-sys-outline-variant                            |
+// | --primary / --primary-foreground   | --mat-sys-primary / --mat-sys-on-primary             |
+// | --destructive                      | --mat-sys-error                                      |
+// | --card                             | --mat-sys-surface-container                          |
+
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+
+$radius: 0.625rem;

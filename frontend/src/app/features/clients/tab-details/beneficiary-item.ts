@@ -1,12 +1,13 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideCircleCheck, lucideFileText, lucideIdCard, lucideMail, lucideMapPin, lucidePhone } from '@ng-icons/lucide';
-import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
-import { HlmBadgeImports } from '@spartan-ng/helm/badge';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 
 import { ClientPerson } from '../../../services/clients-service';
 import { GenderLabelPipe } from '../../../shared/gender-label';
+import { Avatar, AvatarTone } from '../../../shared/ui/avatar';
+import { StatusChip } from '../../../shared/ui/status-chip';
 import { EditBeneficiaryDialog } from './edit-beneficiary-dialog';
 
 export interface Beneficiary {
@@ -15,7 +16,7 @@ export interface Beneficiary {
 	relationship: string;
 	cardNumber: string;
 	initials: string;
-	avatarClass: string;
+	avatarTone: AvatarTone;
 	gender: string | null;
 	birthDate: string | null;
 	email: string | null;
@@ -31,14 +32,24 @@ export interface Beneficiary {
 
 @Component({
 	selector: 'app-beneficiary-item',
-	imports: [HlmAvatarImports, HlmBadgeImports, NgIcon, DatePipe, GenderLabelPipe, EditBeneficiaryDialog],
-	providers: [provideIcons({ lucideCircleCheck, lucideFileText, lucideIdCard, lucideMail, lucideMapPin, lucidePhone })],
+	imports: [Avatar, StatusChip, MatButtonModule, MatIconModule, DatePipe, GenderLabelPipe],
 	host: { class: 'block' },
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './beneficiary-item.html',
+	styleUrl: './beneficiary-item.scss',
 })
 export class BeneficiaryItem {
+	private readonly matDialog = inject(MatDialog);
+
 	readonly beneficiary = input.required<Beneficiary>();
 	readonly person = input.required<ClientPerson>();
 	readonly clientId = input.required<number>();
+
+	protected openEdit(): void {
+		this.matDialog.open(EditBeneficiaryDialog, {
+			data: { clientId: this.clientId(), person: this.person() },
+			width: '700px',
+			maxWidth: '90vw',
+		});
+	}
 }

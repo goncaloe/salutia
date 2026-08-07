@@ -1,37 +1,18 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import {
-	lucideBadgeCheck,
-	lucideBell,
-	lucideChevronsUpDown,
-	lucideCreditCard,
-	lucideLogOut,
-	lucideSparkles,
-} from '@ng-icons/lucide';
-import { HlmAvatarImports } from '@spartan-ng/helm/avatar';
-import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
-import { HlmSidebarImports, HlmSidebarService } from '@spartan-ng/helm/sidebar';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+
+import { Avatar } from '../../../shared/ui/avatar';
 
 @Component({
 	selector: 'app-nav-user',
-	imports: [HlmSidebarImports, HlmAvatarImports, NgIcon, HlmDropdownMenuImports],
-	providers: [
-		provideIcons({
-			lucideChevronsUpDown,
-			lucideSparkles,
-			lucideBadgeCheck,
-			lucideCreditCard,
-			lucideBell,
-			lucideLogOut,
-		}),
-	],
+	imports: [Avatar, MatMenuModule, MatIconModule, MatDividerModule],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './nav-user.html',
+	styleUrl: './nav-user.scss',
 })
 export class NavUser {
-	private readonly _sidebarService = inject(HlmSidebarService);
-	protected readonly _menuSide = computed(() => (this._sidebarService.isMobile() ? 'top' : 'right'));
-
 	public readonly user = input.required<{
 		name: string;
 		email: string;

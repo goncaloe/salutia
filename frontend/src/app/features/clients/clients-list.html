@@ -1,103 +1,111 @@
-<div class="flex items-center justify-between space-y-2 mb-4">
-    <div class="flex flex-col">
-        <h2 class="text-2xl font-bold tracking-tight">Lista de Clientes</h2>
-    </div>
+<div class="page-header">
+	<h2 class="page-title">Lista de Clientes</h2>
 </div>
 
-<div class="mb-4 flex items-center gap-2">
-	<div hlmInputGroup class="max-w-sm">
+<div class="toolbar">
+	<mat-form-field appearance="outline" class="search-field">
 		<input
-			hlmInputGroupInput
+			matInput
 			placeholder="Nome, NIF, e-mail ou ID…"
 			[value]="searchTerm()"
 			(input)="onSearchInput($event)"
 		/>
-		<div hlmInputGroupAddon>
-			<ng-icon name="lucideSearch" />
-		</div>
-	</div>
+		<mat-icon matSuffix>search</mat-icon>
+	</mat-form-field>
 
-	<button hlmBtn variant="outline" [hlmDropdownMenuTrigger]="statusMenu">
+	<button matButton="outlined" [matMenuTriggerFor]="statusMenu">
 		@if (statusFilter().length > 0) {
 			Estado ({{ statusFilter().length }})
 		} @else {
 			Estado
 		}
-		<ng-icon name="lucideChevronDown" />
+		<mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
 	</button>
-	<ng-template #statusMenu>
-		<hlm-dropdown-menu class="w-40">
-			@for (code of statusFilterOptions; track code) {
-				<button hlmDropdownMenuCheckbox [checked]="isStatusSelected(code)" (triggered)="toggleStatus(code)">
+	<mat-menu #statusMenu="matMenu">
+		@for (code of statusFilterOptions; track code) {
+			<button mat-menu-item (click)="$event.stopPropagation()">
+				<mat-checkbox [checked]="isStatusSelected(code)" (change)="toggleStatus(code)">
 					{{ code | clientStatusLabel }}
-					<hlm-dropdown-menu-checkbox-indicator />
-				</button>
-			}
-		</hlm-dropdown-menu>
-	</ng-template>
+				</mat-checkbox>
+			</button>
+		}
+	</mat-menu>
 </div>
 
 @if (isLoading()) {
-	<div class="space-y-2">
+	<div class="skeleton-list">
 		@for (i of [1, 2, 3, 4, 5]; track i) {
-			<hlm-skeleton class="h-10 w-full" />
+			<app-skeleton height="2.5rem" />
 		}
 	</div>
 } @else if (error()) {
-	<div class="border-destructive/50 bg-destructive/10 text-destructive rounded-md border p-4 text-sm">
+	<div class="error-box">
 		Não foi possível carregar os clientes. Verifica se o backend está a correr em
 		<code>http://localhost:8080</code> e se o CORS está configurado para
 		<code>http://localhost:4200</code>.
 	</div>
 } @else if (clients().length === 0) {
-	<div class="text-muted-foreground p-4 text-sm">Não existem clientes para mostrar.</div>
+	<div class="empty-box">Não existem clientes para mostrar.</div>
 } @else {
-	<div class="border-border overflow-x-auto rounded-xl border">
-		<table class="w-full text-sm">
-			<thead class="bg-muted/50 text-muted-foreground">
-				<tr>
-					<th class="px-4 py-2 text-left font-medium">Nr. Contrato</th>
-					<th class="px-4 py-2 text-left font-medium">Nome</th>
-					<th class="px-4 py-2 text-left font-medium">NIF</th>
-					<th class="px-4 py-2 text-left font-medium">Cartão</th>
-					<th class="px-4 py-2 text-left font-medium"># Dep.</th>
-					<th class="px-4 py-2 text-left font-medium">Cartão Enviado</th>
-					<th class="px-4 py-2 text-left font-medium">Estado</th>
-				</tr>
-			</thead>
-			<tbody>
-				@for (client of clients(); track client.id) {
-					<tr class="border-border hover:bg-muted/50 border-t">
-						<td class="px-4 py-2">
-							<a [routerLink]="['/clients', client.id]" class="text-primary hover:underline">{{
-								contractNumber(client.id)
-							}}</a>
-						</td>
-						<td class="px-4 py-2">{{ client.mainPersonName ?? '-' }}</td>
-						<td class="px-4 py-2">{{ client.nif ?? '-' }}</td>
-						<td class="px-4 py-2">{{ client.cardName ?? '-' }}</td>
-						<td class="px-4 py-2">{{ client.totalClients ?? 0 }}</td>
-						<td class="px-4 py-2">
-							@if (client.cardSent) {
-								<span hlmBadge variant="success">Sim</span>
-							} @else {
-								<span hlmBadge variant="secondary">Não</span>
-							}
-						</td>
-						<td class="px-4 py-2">
-							<span hlmBadge [variant]="client.status | clientStatusBadgeVariant">
-								{{ client.status | clientStatusLabel }}
-							</span>
-						</td>
-					</tr>
-				}
-			</tbody>
+	<div class="table-wrapper">
+		<table mat-table [dataSource]="clients()">
+			<ng-container matColumnDef="contractNumber">
+				<th mat-header-cell *matHeaderCellDef>Nr. Contrato</th>
+				<td mat-cell *matCellDef="let client">
+					<a [routerLink]="['/clients', client.id]" class="contract-link">{{ contractNumber(client.id) }}</a>
+				</td>
+			</ng-container>
+
+			<ng-container matColumnDef="name">
+				<th mat-header-cell *matHeaderCellDef>Nome</th>
+				<td mat-cell *matCellDef="let client">{{ client.mainPersonName ?? '-' }}</td>
+			</ng-container>
+
+			<ng-container matColumnDef="nif">
+				<th mat-header-cell *matHeaderCellDef>NIF</th>
+				<td mat-cell *matCellDef="let client">{{ client.nif ?? '-' }}</td>
+			</ng-container>
+
+			<ng-container matColumnDef="card">
+				<th mat-header-cell *matHeaderCellDef>Cartão</th>
+				<td mat-cell *matCellDef="let client">{{ client.cardName ?? '-' }}</td>
+			</ng-container>
+
+			<ng-container matColumnDef="dependents">
+				<th mat-header-cell *matHeaderCellDef># Dep.</th>
+				<td mat-cell *matCellDef="let client">{{ client.totalClients ?? 0 }}</td>
+			</ng-container>
+
+			<ng-container matColumnDef="cardSent">
+				<th mat-header-cell *matHeaderCellDef>Cartão Enviado</th>
+				<td mat-cell *matCellDef="let client">
+					@if (client.cardSent) {
+						<app-status-chip tone="success">Sim</app-status-chip>
+					} @else {
+						<app-status-chip tone="neutral">Não</app-status-chip>
+					}
+				</td>
+			</ng-container>
+
+			<ng-container matColumnDef="status">
+				<th mat-header-cell *matHeaderCellDef>Estado</th>
+				<td mat-cell *matCellDef="let client">
+					<app-status-chip [tone]="client.status | clientStatusBadgeVariant">
+						{{ client.status | clientStatusLabel }}
+					</app-status-chip>
+				</td>
+			</ng-container>
+
+			<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+			<tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
 		</table>
 	</div>
-	<hlm-numbered-pagination
-		class="mt-2 block"
-		[(currentPage)]="currentPage"
-		[(itemsPerPage)]="pageSize"
-		[totalItems]="totalItems()"
+	<mat-paginator
+		class="paginator"
+		[length]="totalItems()"
+		[pageSize]="pageSize()"
+		[pageIndex]="currentPage() - 1"
+		[pageSizeOptions]="[10, 25, 50]"
+		(page)="onPage($event)"
 	/>
 }

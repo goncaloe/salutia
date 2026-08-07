@@ -1,6 +1,16 @@
-<app-sidebar>
-	<app-site-header header />
-	<main hlmSidebarInset class="p-6">
-		<router-outlet />
-	</main>
-</app-sidebar>
+<mat-sidenav-container class="layout-container">
+	<mat-sidenav
+		#sidenav
+		class="layout-sidenav"
+		[mode]="isHandset() ? 'over' : 'side'"
+		[opened]="!isHandset()"
+	>
+		<app-sidebar />
+	</mat-sidenav>
+	<mat-sidenav-content class="layout-content">
+		<app-site-header (toggleSidenav)="sidenav.toggle()" />
+		<main class="layout-main">
+			<router-outlet />
+		</main>
+	</mat-sidenav-content>
+</mat-sidenav-container>

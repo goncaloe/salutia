@@ -1,76 +1,75 @@
 @if (isLoading()) {
-	<div class="space-y-2">
+	<div class="skeleton-list">
 		@for (i of [1, 2, 3, 4, 5]; track i) {
-			<hlm-skeleton class="h-10 w-full" />
+			<app-skeleton height="2.5rem" />
 		}
 	</div>
 } @else if (error()) {
-	<div class="border-destructive/50 bg-destructive/10 text-destructive rounded-md border p-4 text-sm">
-		Não foi possível carregar os dados do cliente.
-	</div>
+	<div class="error-box">Não foi possível carregar os dados do cliente.</div>
 } @else if (client(); as c) {
-	<div class="grid grid-cols-[7fr_3fr] gap-6">
-		<div class="flex flex-col gap-6">
-			<section hlmCard>
-				<div hlmCardHeader class="border-b">
-					<h3 hlmCardTitle>Contrato</h3>
-					<app-edit-contract-dialog [client]="c" />
-				</div>
-				<div hlmCardContent class="p-0">
-					<div class="divide-y divide-border">
-						<app-detail-row label="Nr Contrato">N-{{ c.id }}</app-detail-row>
-						<app-detail-row label="Agente (ID)">{{ c.agentId ?? '-' }}</app-detail-row>
-						<app-detail-row label="Preço / Intervalo">
-							{{ c.price ?? 0 | currency: 'EUR' }} ({{ c.paymentInterval ?? '-' }})
-						</app-detail-row>
-						<app-detail-row label="Total Clientes / Pagantes">
-							{{ c.totalClients ?? 0 }} / {{ c.totalPaying ?? 0 }}
-						</app-detail-row>
-						<app-detail-row label="Cartão">{{ c.card?.name ?? '-' }}</app-detail-row>
-						<app-detail-row label="Cartão Enviado">{{ c.cardSent ? 'Sim' : 'Não' }}</app-detail-row>
-						<app-detail-row label="Data do contrato">
-							{{ c.startAt | date: 'dd/MM/yyyy' }} - {{ c.endAt | date: 'dd/MM/yyyy' }}
-							{{ c.autoRenew ? '(renovável)' : '' }}
-						</app-detail-row>
-						<app-detail-row label="Estado">
-							<span hlmBadge [variant]="c.status | clientStatusBadgeVariant">
-								{{ c.status | clientStatusLabel }}
-							</span>
-						</app-detail-row>
+	<div class="details-grid">
+		<div class="details-main">
+			<mat-card>
+				<mat-card-header>
+					<div class="card-header-row">
+						<mat-card-title>Contrato</mat-card-title>
+						<button matButton="outlined" (click)="openEditContract(c)">Editar</button>
 					</div>
-				</div>
-			</section>
+				</mat-card-header>
+				<mat-card-content class="no-padding">
+					<app-detail-row label="Nr Contrato">N-{{ c.id }}</app-detail-row>
+					<app-detail-row label="Agente (ID)">{{ c.agentId ?? '-' }}</app-detail-row>
+					<app-detail-row label="Preço / Intervalo">
+						{{ c.price ?? 0 | currency: 'EUR' }} ({{ c.paymentInterval ?? '-' }})
+					</app-detail-row>
+					<app-detail-row label="Total Clientes / Pagantes">
+						{{ c.totalClients ?? 0 }} / {{ c.totalPaying ?? 0 }}
+					</app-detail-row>
+					<app-detail-row label="Cartão">{{ c.card?.name ?? '-' }}</app-detail-row>
+					<app-detail-row label="Cartão Enviado">{{ c.cardSent ? 'Sim' : 'Não' }}</app-detail-row>
+					<app-detail-row label="Data do contrato">
+						{{ c.startAt | date: 'dd/MM/yyyy' }} - {{ c.endAt | date: 'dd/MM/yyyy' }}
+						{{ c.autoRenew ? '(renovável)' : '' }}
+					</app-detail-row>
+					<app-detail-row label="Estado">
+						<app-status-chip [tone]="c.status | clientStatusBadgeVariant">
+							{{ c.status | clientStatusLabel }}
+						</app-status-chip>
+					</app-detail-row>
+				</mat-card-content>
+			</mat-card>
 
-			<section hlmCard>
-				<div hlmCardHeader class="border-b">
-					<h3 hlmCardTitle class="flex items-baseline gap-2">
-						Beneficiários
-						<span class="text-muted-foreground text-sm font-normal">{{ activeBeneficiariesCount() }} activos</span>
-					</h3>
-					<span hlmCardAction>
-						<app-add-beneficiary-dialog [clientId]="c.id" />
-					</span>
-				</div>
-				<div hlmCardContent class="p-0">
-					<div class="divide-border divide-y">
-						@for (item of beneficiaryItems(); track item.person.id) {
-							<app-beneficiary-item [beneficiary]="item.beneficiary" [person]="item.person" [clientId]="c.id" />
-						}
+			<mat-card>
+				<mat-card-header>
+					<div class="card-header-row">
+						<mat-card-title class="beneficiaries-title">
+							Beneficiários
+							<span class="beneficiaries-count">{{ activeBeneficiariesCount() }} activos</span>
+						</mat-card-title>
+						<button matButton="outlined" (click)="openAddBeneficiary(c.id)">
+							<mat-icon>add</mat-icon>
+							Adicionar beneficiário
+						</button>
 					</div>
-				</div>
-			</section>
+				</mat-card-header>
+				<mat-card-content class="no-padding">
+					@for (item of beneficiaryItems(); track item.person.id) {
+						<app-beneficiary-item [beneficiary]="item.beneficiary" [person]="item.person" [clientId]="c.id" />
+					}
+				</mat-card-content>
+			</mat-card>
 		</div>
 
-		<section class="flex flex-col gap-6">
+		<section class="details-side">
 			<div>
-				<div class="flex items-center justify-between">
-					<h3 class="text-base font-semibold">Notas</h3>
-					<app-edit-notes-dialog [client]="c" />
+				<div class="notes-heading">
+					<h3 class="notes-title">Notas</h3>
+					<button matButton (click)="openEditNotes(c)">editar</button>
 				</div>
 				@if (c.notes) {
-					<div class="mt-1 rounded-lg bg-blue-50 p-4 text-sm text-blue-900">{{ c.notes }}</div>
+					<div class="notes-box">{{ c.notes }}</div>
 				} @else {
-					<p class="mt-1 text-center text-sm text-gray-400">sem notas adicionadas</p>
+					<p class="notes-empty">sem notas adicionadas</p>
 				}
 			</div>
 		</section>

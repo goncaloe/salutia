@@ -1,24 +1,25 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideSearch } from '@ng-icons/lucide';
-import { HlmBreadcrumbImports } from '@spartan-ng/helm/breadcrumb';
-import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
-import { HlmSeparatorImports } from '@spartan-ng/helm/separator';
-import { HlmSidebarImports } from '@spartan-ng/helm/sidebar';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
+
+import { StatusChip } from '../../shared/ui/status-chip';
 
 @Component({
 	selector: 'app-site-header',
-	imports: [HlmSidebarImports, HlmSeparatorImports, HlmBreadcrumbImports, HlmInputGroupImports, NgIcon],
-	providers: [provideIcons({ lucideSearch })],
+	imports: [MatToolbarModule, MatIconModule, MatDividerModule, StatusChip, RouterLink],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './site-header.html',
-	host: { class: 'sticky top-0 z-50 block' },
+	styleUrl: './site-header.scss',
+	host: { class: 'block' },
 })
 export class SiteHeader {
 	private readonly _router = inject(Router);
+
+	readonly toggleSidenav = output<void>();
 
 	protected readonly _breadcrumb = toSignal(
 		this._router.events.pipe(

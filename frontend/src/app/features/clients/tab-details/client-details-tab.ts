@@ -1,13 +1,16 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { HlmBadgeImports } from '@spartan-ng/helm/badge';
-import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmCardImports } from '@spartan-ng/helm/card';
-import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatDialog } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 
-import { ClientPerson, ClientsService } from '../../../services/clients-service';
+import { ClientDetail, ClientPerson, ClientsService } from '../../../services/clients-service';
 import { ClientStatusBadgeVariantPipe, ClientStatusLabelPipe } from '../../../shared/client-status';
 import { DetailRow } from '../../../shared/detail-row';
+import { Skeleton } from '../../../shared/ui/skeleton';
+import { StatusChip } from '../../../shared/ui/status-chip';
+import { AvatarTone } from '../../../shared/ui/avatar';
 import { AddBeneficiaryDialog } from './add-beneficiary-dialog';
 import { Beneficiary, BeneficiaryItem } from './beneficiary-item';
 import { EditContractDialog } from './edit-contract-dialog';
@@ -28,7 +31,7 @@ function toBeneficiary(p: ClientPerson): Beneficiary {
 		relationship: p.main ? 'Titular' : 'Beneficiário',
 		cardNumber: p.cardNumber ?? '-',
 		initials: initials(p.name),
-		avatarClass: p.main ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700',
+		avatarTone: (p.main ? 'primary' : 'accent') satisfies AvatarTone,
 		gender: p.gender,
 		birthDate: p.birthDate,
 		email: p.email,
@@ -46,25 +49,25 @@ function toBeneficiary(p: ClientPerson): Beneficiary {
 @Component({
 	selector: 'app-client-details-tab',
 	imports: [
-		HlmBadgeImports,
-		HlmButtonImports,
-		HlmCardImports,
-		HlmSkeletonImports,
+		MatButtonModule,
+		MatCardModule,
+		MatIconModule,
 		DatePipe,
 		CurrencyPipe,
 		ClientStatusLabelPipe,
 		ClientStatusBadgeVariantPipe,
 		DetailRow,
+		Skeleton,
+		StatusChip,
 		BeneficiaryItem,
-		AddBeneficiaryDialog,
-		EditContractDialog,
-		EditNotesDialog,
 	],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './client-details-tab.html',
+	styleUrl: './client-details-tab.scss',
 })
 export class ClientDetailsTab {
 	private readonly clientsService = inject(ClientsService);
+	private readonly matDialog = inject(MatDialog);
 
 	protected readonly client = this.clientsService.client;
 	protected readonly isLoading = this.clientsService.isClientLoading;
@@ -76,4 +79,28 @@ export class ClientDetailsTab {
 	protected readonly activeBeneficiariesCount = computed(
 		() => this.beneficiaryItems().filter((item) => item.beneficiary.active).length,
 	);
+
+	protected openAddBeneficiary(clientId: number): void {
+		this.matDialog.open(AddBeneficiaryDialog, {
+			data: { clientId },
+			width: '700px',
+			maxWidth: '90vw',
+		});
+	}
+
+	protected openEditContract(client: ClientDetail): void {
+		this.matDialog.open(EditContractDialog, {
+			data: { client },
+			width: '560px',
+			maxWidth: '90vw',
+		});
+	}
+
+	protected openEditNotes(client: ClientDetail): void {
+		this.matDialog.open(EditNotesDialog, {
+			data: { client },
+			width: '600px',
+			maxWidth: '90vw',
+		});
+	}
 }

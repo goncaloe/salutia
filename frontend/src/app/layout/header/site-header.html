@@ -1,21 +1,19 @@
-<header class="bg-background flex w-full items-center border-b">
-	<div class="flex h-(--header-height) w-full items-center gap-2 px-4">
-		<button hlmSidebarTrigger></button>
-		<hlm-separator orientation="vertical" class="mr-2" />
-		<nav hlmBreadcrumb class="hidden sm:block">
-			<ol hlmBreadcrumbList>
-				<li hlmBreadcrumbItem>
-					<a hlmBreadcrumbLink link="/">Salutia</a>
-				</li>
-				<li hlmBreadcrumbSeparator></li>
-				<li hlmBreadcrumbItem>
-					<a hlmBreadcrumbPage>{{ _breadcrumb() }}</a>
-				</li>
-			</ol>
-		</nav>
+<mat-toolbar class="header-toolbar">
+	<button matIconButton (click)="toggleSidenav.emit()" aria-label="Alternar menu">
+		<mat-icon>menu</mat-icon>
+	</button>
+	<mat-divider vertical />
+	<nav class="breadcrumb">
+		<ol class="breadcrumb-list">
+			<li class="breadcrumb-item">
+				<a routerLink="/">Salutia</a>
+			</li>
+			<li class="breadcrumb-separator" aria-hidden="true">/</li>
+			<li class="breadcrumb-item">
+				<span class="breadcrumb-page" aria-current="page">{{ _breadcrumb() }}</span>
+			</li>
+		</ol>
+	</nav>
 
-		<span class="mx-auto inline-flex items-center rounded-full border border-amber-300 bg-amber-100 px-2.5 py-0.5 text-xs font-semibold tracking-wide text-amber-800">
-			DADOS DE DEMONSTRAÇÃO
-		</span>
-	</div>
-</header>
+	<app-status-chip class="demo-chip" tone="warning">DADOS DE DEMONSTRAÇÃO</app-status-chip>
+</mat-toolbar>

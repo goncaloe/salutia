@@ -1,0 +1,54 @@
+.nav-user-trigger {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+	padding: 0.5rem;
+	border: none;
+	background: transparent;
+	border-radius: 0.5rem;
+	cursor: pointer;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+
+	&:hover {
+		background: var(--mat-sys-surface-container-high);
+	}
+}
+
+.nav-user-info {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-width: 0;
+	line-height: 1.2;
+}
+
+.nav-user-name {
+	font-size: 0.875rem;
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.nav-user-email {
+	font-size: 0.75rem;
+	color: var(--mat-sys-on-surface-variant);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.nav-user-caret {
+	flex-shrink: 0;
+	color: var(--mat-sys-on-surface-variant);
+}
+
+.nav-user-menu-header {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem 1rem;
+}

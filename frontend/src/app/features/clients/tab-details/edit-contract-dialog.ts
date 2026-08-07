@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmCardImports } from '@spartan-ng/helm/card';
-import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
-import { HlmDialog, HlmDialogImports } from '@spartan-ng/helm/dialog';
-import { HlmFieldImports } from '@spartan-ng/helm/field';
-import { HlmInputImports } from '@spartan-ng/helm/input';
-import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 
 import { ClientDetail, ClientsService } from '../../../services/clients-service';
 import { CLIENT_STATUS_FILTER_OPTIONS, CLIENT_STATUS_LABELS } from '../../../shared/client-status';
@@ -26,29 +25,31 @@ function toOffsetDateTime(dateOnly: string): string | null {
 	return dateOnly ? `${dateOnly}T00:00:00Z` : null;
 }
 
+export interface EditContractDialogData {
+	client: ClientDetail;
+}
+
 @Component({
 	selector: 'app-edit-contract-dialog',
-	host: { class: 'contents' },
 	imports: [
 		ReactiveFormsModule,
-		HlmButtonImports,
-		HlmCardImports,
-		HlmCheckboxImports,
-		HlmDialogImports,
-		HlmFieldImports,
-		HlmInputImports,
-		HlmSelectImports,
+		MatButtonModule,
+		MatCheckboxModule,
+		MatDialogModule,
+		MatFormFieldModule,
+		MatInputModule,
+		MatSelectModule,
 	],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './edit-contract-dialog.html',
+	styleUrl: './edit-contract-dialog.scss',
 })
 export class EditContractDialog {
 	private readonly fb = inject(FormBuilder);
 	private readonly clientsService = inject(ClientsService);
+	private readonly dialogRef = inject(MatDialogRef<EditContractDialog>);
+	private readonly data = inject<EditContractDialogData>(MAT_DIALOG_DATA);
 
-	readonly client = input.required<ClientDetail>();
-
-	protected readonly dialog = viewChild.required(HlmDialog);
 	protected readonly saving = signal(false);
 	protected readonly saveError = signal<string | null>(null);
 
@@ -58,36 +59,16 @@ export class EditContractDialog {
 		label: CLIENT_STATUS_LABELS[code],
 	}));
 
-	protected readonly paymentIntervalItemToString = (value: string): string =>
-		PAYMENT_INTERVAL_OPTIONS.find((option) => option.value === value)?.label ?? value;
-
-	protected readonly statusItemToString = (value: number): string => CLIENT_STATUS_LABELS[value] ?? String(value);
-
 	protected readonly form = this.fb.nonNullable.group({
-		agentId: this.fb.control<number | null>(null),
-		price: this.fb.control<number | null>(null),
-		paymentInterval: this.fb.nonNullable.control('ME'),
-		cardSent: this.fb.nonNullable.control(false),
-		startAt: this.fb.nonNullable.control(''),
-		endAt: this.fb.nonNullable.control(''),
-		autoRenew: this.fb.nonNullable.control(false),
-		status: this.fb.nonNullable.control(1),
+		agentId: this.fb.control<number | null>(this.data.client.agentId),
+		price: this.fb.control<number | null>(this.data.client.price),
+		paymentInterval: this.fb.nonNullable.control(this.data.client.paymentInterval ?? 'ME'),
+		cardSent: this.fb.nonNullable.control(this.data.client.cardSent),
+		startAt: this.fb.nonNullable.control(toDateInputValue(this.data.client.startAt)),
+		endAt: this.fb.nonNullable.control(toDateInputValue(this.data.client.endAt)),
+		autoRenew: this.fb.nonNullable.control(this.data.client.autoRenew),
+		status: this.fb.nonNullable.control(this.data.client.status ?? 1),
 	});
-
-	protected onOpen(): void {
-		const c = this.client();
-		this.saveError.set(null);
-		this.form.reset({
-			agentId: c.agentId,
-			price: c.price,
-			paymentInterval: c.paymentInterval ?? 'ME',
-			cardSent: c.cardSent,
-			startAt: toDateInputValue(c.startAt),
-			endAt: toDateInputValue(c.endAt),
-			autoRenew: c.autoRenew,
-			status: c.status ?? 1,
-		});
-	}
 
 	protected saveContract(): void {
 		if (this.form.invalid) {
@@ -99,7 +80,7 @@ export class EditContractDialog {
 		this.saveError.set(null);
 
 		this.clientsService
-			.updateContract(this.client().id, {
+			.updateContract(this.data.client.id, {
 				agentId: value.agentId,
 				price: value.price,
 				paymentInterval: value.paymentInterval,
@@ -112,7 +93,7 @@ export class EditContractDialog {
 			.subscribe({
 				next: () => {
 					this.saving.set(false);
-					this.dialog().close();
+					this.dialogRef.close();
 				},
 				error: () => {
 					this.saving.set(false);

@@ -1,47 +1,45 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmDialog, HlmDialogImports } from '@spartan-ng/helm/dialog';
-import { HlmFieldImports } from '@spartan-ng/helm/field';
-import { HlmTextareaImports } from '@spartan-ng/helm/textarea';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 import { ClientDetail, ClientsService } from '../../../services/clients-service';
 
+export interface EditNotesDialogData {
+	client: ClientDetail;
+}
+
 @Component({
 	selector: 'app-edit-notes-dialog',
-	host: { class: 'contents' },
-	imports: [ReactiveFormsModule, HlmButtonImports, HlmDialogImports, HlmFieldImports, HlmTextareaImports],
+	imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatInputModule],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './edit-notes-dialog.html',
+	styleUrl: './edit-notes-dialog.scss',
 })
 export class EditNotesDialog {
 	private readonly fb = inject(FormBuilder);
 	private readonly clientsService = inject(ClientsService);
+	private readonly dialogRef = inject(MatDialogRef<EditNotesDialog>);
+	private readonly data = inject<EditNotesDialogData>(MAT_DIALOG_DATA);
 
-	readonly client = input.required<ClientDetail>();
-
-	protected readonly dialog = viewChild.required(HlmDialog);
 	protected readonly saving = signal(false);
 	protected readonly saveError = signal<string | null>(null);
 
 	protected readonly form = this.fb.nonNullable.group({
-		notes: this.fb.nonNullable.control(''),
+		notes: this.fb.nonNullable.control(this.data.client.notes ?? ''),
 	});
-
-	protected onOpen(): void {
-		this.saveError.set(null);
-		this.form.reset({ notes: this.client().notes ?? '' });
-	}
 
 	protected saveNotes(): void {
 		const value = this.form.getRawValue();
 		this.saving.set(true);
 		this.saveError.set(null);
 
-		this.clientsService.updateNotes(this.client().id, value.notes || null).subscribe({
+		this.clientsService.updateNotes(this.data.client.id, value.notes || null).subscribe({
 			next: () => {
 				this.saving.set(false);
-				this.dialog().close();
+				this.dialogRef.close();
 			},
 			error: () => {
 				this.saving.set(false);

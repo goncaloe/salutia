@@ -1,31 +1,25 @@
-<hlm-dialog #dialog="hlmDialog" class="contents">
-	<button hlmDialogTrigger hlmBtn variant="link" size="sm" (click)="onOpen()">editar</button>
+<h2 mat-dialog-title>Editar Notas</h2>
 
-	<hlm-dialog-content *hlmDialogPortal class="w-[600px] max-w-[90vw] sm:max-w-[600px]">
-		<hlm-dialog-header>
-			<h3 hlmDialogTitle>Editar Notas</h3>
-		</hlm-dialog-header>
+<form [formGroup]="form" (ngSubmit)="saveNotes()">
+	<mat-dialog-content>
+		<mat-form-field appearance="outline" class="notes-field">
+			<mat-label>Notas</mat-label>
+			<textarea matInput rows="6" formControlName="notes"></textarea>
+		</mat-form-field>
 
-		<form [formGroup]="form" (ngSubmit)="saveNotes()" class="flex flex-col gap-4">
-			<div hlmField>
-				<label hlmFieldLabel for="client-notes">Notas</label>
-				<textarea hlmTextarea id="client-notes" rows="6" formControlName="notes"></textarea>
-			</div>
+		@if (saveError(); as err) {
+			<p class="save-error">{{ err }}</p>
+		}
+	</mat-dialog-content>
 
-			@if (saveError(); as err) {
-				<p class="text-destructive text-sm">{{ err }}</p>
+	<mat-dialog-actions align="end">
+		<button matButton type="button" mat-dialog-close>Cancelar</button>
+		<button matButton="filled" type="submit" [disabled]="saving()">
+			@if (saving()) {
+				A gravar...
+			} @else {
+				Guardar
 			}
-
-			<div hlmDialogFooter>
-				<button type="button" hlmBtn variant="ghost" hlmDialogClose>Cancelar</button>
-				<button type="submit" hlmBtn [disabled]="saving()">
-					@if (saving()) {
-						A gravar...
-					} @else {
-						Guardar
-					}
-				</button>
-			</div>
-		</form>
-	</hlm-dialog-content>
-</hlm-dialog>
+		</button>
+	</mat-dialog-actions>
+</form>

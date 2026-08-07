@@ -1,13 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { MatTabsModule } from '@angular/material/tabs';
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { ClientsService } from '../../services/clients-service';
 
 @Component({
 	selector: 'app-client-view',
-	imports: [RouterLink, RouterLinkActive, RouterOutlet],
+	imports: [MatTabsModule, RouterLink, RouterLinkActive, RouterOutlet],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './client-view.html',
+	styleUrl: './client-view.scss',
 })
 export class ClientView {
 	private readonly route = inject(ActivatedRoute);

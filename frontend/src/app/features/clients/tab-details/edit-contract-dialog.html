@@ -1,90 +1,64 @@
-<hlm-dialog #dialog="hlmDialog" class="contents">
-	<span hlmCardAction>
-		<button hlmDialogTrigger hlmBtn variant="ghost" size="sm" (click)="onOpen()">Editar</button>
-	</span>
+<h2 mat-dialog-title>Editar Contrato</h2>
 
-	<hlm-dialog-content *hlmDialogPortal class="sm:max-w-lg">
-		<hlm-dialog-header>
-			<h3 hlmDialogTitle>Editar Contrato</h3>
-		</hlm-dialog-header>
+<form [formGroup]="form" (ngSubmit)="saveContract()">
+	<mat-dialog-content class="dialog-content">
+		<div class="form-grid">
+			<mat-form-field appearance="outline">
+				<mat-label>Agente (ID)</mat-label>
+				<input matInput type="number" formControlName="agentId" />
+			</mat-form-field>
 
-		<form [formGroup]="form" (ngSubmit)="saveContract()" class="grid grid-cols-2 gap-4">
-			<div hlmField>
-				<label hlmFieldLabel for="contract-agentId">Agente (ID)</label>
-				<input hlmInput id="contract-agentId" type="number" formControlName="agentId" />
-			</div>
+			<mat-form-field appearance="outline">
+				<mat-label>Preço</mat-label>
+				<input matInput type="number" step="0.01" formControlName="price" />
+			</mat-form-field>
 
-			<div hlmField>
-				<label hlmFieldLabel for="contract-price">Preço</label>
-				<input hlmInput id="contract-price" type="number" step="0.01" formControlName="price" />
-			</div>
+			<mat-form-field appearance="outline">
+				<mat-label>Intervalo</mat-label>
+				<mat-select formControlName="paymentInterval">
+					@for (option of paymentIntervalOptions; track option.value) {
+						<mat-option [value]="option.value">{{ option.label }}</mat-option>
+					}
+				</mat-select>
+			</mat-form-field>
 
-			<div hlmField>
-				<label hlmFieldLabel for="contract-paymentInterval">Intervalo</label>
-				<hlm-select
-					id="contract-paymentInterval"
-					formControlName="paymentInterval"
-					[itemToString]="paymentIntervalItemToString"
-				>
-					<hlm-select-trigger class="w-full">
-						<hlm-select-value />
-					</hlm-select-trigger>
-					<hlm-select-content *hlmSelectPortal>
-						@for (option of paymentIntervalOptions; track option.value) {
-							<hlm-select-item [value]="option.value">{{ option.label }}</hlm-select-item>
-						}
-					</hlm-select-content>
-				</hlm-select>
-			</div>
+			<mat-form-field appearance="outline">
+				<mat-label>Estado</mat-label>
+				<mat-select formControlName="status">
+					@for (option of statusOptions; track option.value) {
+						<mat-option [value]="option.value">{{ option.label }}</mat-option>
+					}
+				</mat-select>
+			</mat-form-field>
 
-			<div hlmField>
-				<label hlmFieldLabel for="contract-status">Estado</label>
-				<hlm-select id="contract-status" formControlName="status" [itemToString]="statusItemToString">
-					<hlm-select-trigger class="w-full">
-						<hlm-select-value />
-					</hlm-select-trigger>
-					<hlm-select-content *hlmSelectPortal>
-						@for (option of statusOptions; track option.value) {
-							<hlm-select-item [value]="option.value">{{ option.label }}</hlm-select-item>
-						}
-					</hlm-select-content>
-				</hlm-select>
-			</div>
+			<mat-checkbox formControlName="cardSent">Cartão enviado</mat-checkbox>
 
-			<div hlmField orientation="horizontal">
-				<hlm-checkbox inputId="contract-cardSent" formControlName="cardSent" />
-				<label hlmFieldLabel for="contract-cardSent">Cartão enviado</label>
-			</div>
+			<mat-form-field appearance="outline">
+				<mat-label>Início do contrato</mat-label>
+				<input matInput type="date" formControlName="startAt" />
+			</mat-form-field>
 
-			<div hlmField>
-				<label hlmFieldLabel for="contract-startAt">Início do contrato</label>
-				<input hlmInput id="contract-startAt" type="date" formControlName="startAt" />
-			</div>
+			<mat-form-field appearance="outline">
+				<mat-label>Fim do contrato</mat-label>
+				<input matInput type="date" formControlName="endAt" />
+			</mat-form-field>
 
-			<div hlmField>
-				<label hlmFieldLabel for="contract-endAt">Fim do contrato</label>
-				<input hlmInput id="contract-endAt" type="date" formControlName="endAt" />
-			</div>
-
-			<div hlmField orientation="horizontal" class="col-span-2">
-				<hlm-checkbox inputId="contract-autoRenew" formControlName="autoRenew" />
-				<label hlmFieldLabel for="contract-autoRenew">Renovação automática</label>
-			</div>
+			<mat-checkbox class="span-2" formControlName="autoRenew">Renovação automática</mat-checkbox>
 
 			@if (saveError(); as err) {
-				<p class="text-destructive col-span-2 text-sm">{{ err }}</p>
+				<p class="save-error">{{ err }}</p>
 			}
+		</div>
+	</mat-dialog-content>
 
-			<div hlmDialogFooter class="col-span-2">
-				<button type="button" hlmBtn variant="ghost" hlmDialogClose>Cancelar</button>
-				<button type="submit" hlmBtn [disabled]="saving()">
-					@if (saving()) {
-						A gravar...
-					} @else {
-						Guardar
-					}
-				</button>
-			</div>
-		</form>
-	</hlm-dialog-content>
-</hlm-dialog>
+	<mat-dialog-actions align="end">
+		<button matButton type="button" mat-dialog-close>Cancelar</button>
+		<button matButton="filled" type="submit" [disabled]="saving()">
+			@if (saving()) {
+				A gravar...
+			} @else {
+				Guardar
+			}
+		</button>
+	</mat-dialog-actions>
+</form>

@@ -11,31 +11,7 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve",
-    "paths": {
-      "@spartan-ng/helm/sidebar": ["./src/app/libs/ui/sidebar/src/index.ts"],
-      "@spartan-ng/helm/utils": ["./src/app/libs/ui/utils/src/index.ts"],
-      "@spartan-ng/helm/button": ["./src/app/libs/ui/button/src/index.ts"],
-      "@spartan-ng/helm/input": ["./src/app/libs/ui/input/src/index.ts"],
-      "@spartan-ng/helm/separator": ["./src/app/libs/ui/separator/src/index.ts"],
-      "@spartan-ng/helm/sheet": ["./src/app/libs/ui/sheet/src/index.ts"],
-      "@spartan-ng/helm/skeleton": ["./src/app/libs/ui/skeleton/src/index.ts"],
-      "@spartan-ng/helm/tooltip": ["./src/app/libs/ui/tooltip/src/index.ts"],
-      "@spartan-ng/helm/collapsible": ["./src/app/libs/ui/collapsible/src/index.ts"],
-      "@spartan-ng/helm/dropdown-menu": ["./src/app/libs/ui/dropdown-menu/src/index.ts"],
-      "@spartan-ng/helm/avatar": ["./src/app/libs/ui/avatar/src/index.ts"],
-      "@spartan-ng/helm/breadcrumb": ["./src/app/libs/ui/breadcrumb/src/index.ts"],
-      "@spartan-ng/helm/input-group": ["./src/app/libs/ui/input-group/src/index.ts"],
-      "@spartan-ng/helm/textarea": ["./src/app/libs/ui/textarea/src/index.ts"],
-      "@spartan-ng/helm/pagination": ["./src/app/libs/ui/pagination/src/index.ts"],
-      "@spartan-ng/helm/select": ["./src/app/libs/ui/select/src/index.ts"],
-      "@spartan-ng/helm/card": ["./src/app/libs/ui/card/src/index.ts"],
-      "@spartan-ng/helm/label": ["./src/app/libs/ui/label/src/index.ts"],
-      "@spartan-ng/helm/dialog": ["./src/app/libs/ui/dialog/src/index.ts"],
-      "@spartan-ng/helm/field": ["./src/app/libs/ui/field/src/index.ts"],
-      "@spartan-ng/helm/checkbox": ["./src/app/libs/ui/checkbox/src/index.ts"],
-      "@spartan-ng/helm/badge": ["./src/app/libs/ui/badge/src/index.ts"]
-    }
+    "module": "preserve"
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

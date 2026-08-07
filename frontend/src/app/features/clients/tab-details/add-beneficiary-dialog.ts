@@ -1,13 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucidePlus } from '@ng-icons/lucide';
-import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
-import { HlmDialog, HlmDialogImports } from '@spartan-ng/helm/dialog';
-import { HlmFieldImports } from '@spartan-ng/helm/field';
-import { HlmInputImports } from '@spartan-ng/helm/input';
-import { HlmSelectImports } from '@spartan-ng/helm/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 
 import { ClientsService } from '../../../services/clients-service';
 
@@ -17,36 +15,35 @@ const GENDER_OPTIONS: { value: string; label: string }[] = [
 	{ value: 'F', label: 'Feminino' },
 ];
 
+export interface AddBeneficiaryDialogData {
+	clientId: number;
+}
+
 @Component({
 	selector: 'app-add-beneficiary-dialog',
-	host: { class: 'contents' },
 	imports: [
 		ReactiveFormsModule,
-		HlmButtonImports,
-		HlmCheckboxImports,
-		HlmDialogImports,
-		HlmFieldImports,
-		HlmInputImports,
-		HlmSelectImports,
-		NgIcon,
+		MatButtonModule,
+		MatCheckboxModule,
+		MatDialogModule,
+		MatFormFieldModule,
+		MatInputModule,
+		MatSelectModule,
 	],
-	providers: [provideIcons({ lucidePlus })],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './add-beneficiary-dialog.html',
+	styleUrl: './beneficiary-dialog.scss',
 })
 export class AddBeneficiaryDialog {
 	private readonly fb = inject(FormBuilder);
 	private readonly clientsService = inject(ClientsService);
+	private readonly dialogRef = inject(MatDialogRef<AddBeneficiaryDialog>);
+	private readonly data = inject<AddBeneficiaryDialogData>(MAT_DIALOG_DATA);
 
-	readonly clientId = input.required<number>();
-
-	protected readonly dialog = viewChild.required(HlmDialog);
 	protected readonly saving = signal(false);
 	protected readonly saveError = signal<string | null>(null);
 
 	protected readonly genderOptions = GENDER_OPTIONS;
-	protected readonly genderItemToString = (value: string): string =>
-		GENDER_OPTIONS.find((option) => option.value === value)?.label ?? value;
 
 	protected readonly form = this.fb.nonNullable.group({
 		name: this.fb.control<string | null>(null),
@@ -69,30 +66,6 @@ export class AddBeneficiaryDialog {
 		active: this.fb.nonNullable.control(true),
 	});
 
-	protected onOpen(): void {
-		this.saveError.set(null);
-		this.form.reset({
-			name: null,
-			email: null,
-			cardNumber: null,
-			gender: '',
-			birthDate: '',
-			identType: null,
-			identNumber: null,
-			nif: null,
-			phone: null,
-			zipcode: null,
-			zipcode2: null,
-			street: null,
-			house: null,
-			location: null,
-			city: null,
-			district: null,
-			paying: true,
-			active: true,
-		});
-	}
-
 	protected saveBeneficiary(): void {
 		if (this.form.invalid) {
 			return;
@@ -103,7 +76,7 @@ export class AddBeneficiaryDialog {
 		this.saveError.set(null);
 
 		this.clientsService
-			.createPerson(this.clientId(), {
+			.createPerson(this.data.clientId, {
 				name: value.name,
 				email: value.email,
 				cardNumber: value.cardNumber,
@@ -126,7 +99,7 @@ export class AddBeneficiaryDialog {
 			.subscribe({
 				next: () => {
 					this.saving.set(false);
-					this.dialog().close();
+					this.dialogRef.close();
 				},
 				error: () => {
 					this.saving.set(false);

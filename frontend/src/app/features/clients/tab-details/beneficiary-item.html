@@ -1,58 +1,59 @@
-<div class="flex items-start gap-4 px-4 py-2">
-	<hlm-avatar size="lg" class="mt-0.5 shrink-0">
-		<span hlmAvatarFallback [class]="beneficiary().avatarClass">{{ beneficiary().initials }}</span>
-	</hlm-avatar>
+<div class="beneficiary-row">
+	<app-avatar size="lg" class="beneficiary-avatar" [initials]="beneficiary().initials" [tone]="beneficiary().avatarTone" />
 
-	<div class="min-w-0 flex-1">
-		<div class="flex flex-wrap items-center gap-2">
-			<span class="font-semibold">{{ beneficiary().name }}</span>
-			<span hlmBadge [variant]="beneficiary().relationship === 'Titular' ? 'default' : 'secondary'">
+	<div class="beneficiary-main">
+		<div class="beneficiary-heading">
+			<span class="beneficiary-name">{{ beneficiary().name }}</span>
+			<app-status-chip [tone]="beneficiary().relationship === 'Titular' ? 'primary' : 'neutral'">
 				{{ beneficiary().relationship }}
-			</span>
-			<span class="text-muted-foreground text-xs">Nº Cartão: {{ beneficiary().cardNumber }}</span>
+			</app-status-chip>
+			<span class="beneficiary-card-number">Nº Cartão: {{ beneficiary().cardNumber }}</span>
 		</div>
-		<p class="text-muted-foreground mt-0.5 text-sm">
+		<p class="beneficiary-subtitle">
 			{{ beneficiary().gender | genderLabel }} · {{ beneficiary().birthDate | date: 'dd/MM/yyyy' }}
 		</p>
 
-		<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+		<div class="beneficiary-contacts">
 			@if (beneficiary().email; as email) {
 				<span class="icon-row">
-					<ng-icon name="lucideMail" class="text-muted-foreground" />
-					<a [href]="'mailto:' + email" class="text-primary hover:underline">{{ email }}</a>
+					<mat-icon>mail</mat-icon>
+					<a [href]="'mailto:' + email" class="beneficiary-link">{{ email }}</a>
 				</span>
 			} @else {
-				<span class="icon-row text-muted-foreground">
-					<ng-icon name="lucideMail" />
+				<span class="icon-row muted">
+					<mat-icon>mail</mat-icon>
 					Sem email
 				</span>
 			}
 			<span class="icon-row">
-				<ng-icon name="lucidePhone" class="text-muted-foreground" />
+				<mat-icon>call</mat-icon>
 				{{ beneficiary().phone }}
 			</span>
 		</div>
-		<div class="icon-row mt-1 text-sm">
-			<ng-icon name="lucideFileText" class="text-muted-foreground" />
+		<div class="icon-row">
+			<mat-icon>description</mat-icon>
 			NIF: {{ beneficiary().nif }}
-			<ng-icon name="lucideIdCard" class="text-muted-foreground" />
+			<mat-icon>badge</mat-icon>
 			CC: {{ beneficiary().idCard }}
 		</div>
-		<div class="icon-row mt-1 text-sm">
-			<ng-icon name="lucideMapPin" class="text-muted-foreground" />
+		<div class="icon-row">
+			<mat-icon>location_on</mat-icon>
 			{{ beneficiary().street }}, {{ beneficiary().house }} · {{ beneficiary().zipcode }} {{ beneficiary().city }}
 		</div>
 	</div>
 
-	<div class="flex shrink-0 items-center gap-2">
+	<div class="beneficiary-actions">
 		@if (beneficiary().active) {
-			<span hlmBadge variant="success">
-				<ng-icon name="lucideCircleCheck" data-icon="inline-start" />
+			<app-status-chip tone="success">
+				<mat-icon class="chip-icon">check_circle</mat-icon>
 				Activo
-			</span>
+			</app-status-chip>
 		} @else {
-			<span hlmBadge variant="secondary">Inactivo</span>
+			<app-status-chip tone="neutral">Inactivo</app-status-chip>
 		}
-		<app-edit-beneficiary-dialog [clientId]="clientId()" [person]="person()" />
+		<button matButton="outlined" (click)="openEdit()">
+			<mat-icon>edit</mat-icon>
+			Editar
+		</button>
 	</div>
 </div>

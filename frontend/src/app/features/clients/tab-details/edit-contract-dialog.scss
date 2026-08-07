@@ -1,0 +1,26 @@
+.dialog-content {
+	max-height: 70vh;
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.5rem 1rem;
+	align-items: start;
+	padding-top: 0.5rem;
+}
+
+mat-form-field {
+	width: 100%;
+}
+
+.span-2 {
+	grid-column: span 2;
+}
+
+.save-error {
+	grid-column: span 2;
+	color: var(--mat-sys-error);
+	font-size: 0.875rem;
+	margin: 0;
+}

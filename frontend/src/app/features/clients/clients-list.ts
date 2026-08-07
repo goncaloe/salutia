@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
-import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideChevronDown, lucideSearch } from '@ng-icons/lucide';
-import { HlmBadgeImports } from '@spartan-ng/helm/badge';
-import { HlmButtonImports } from '@spartan-ng/helm/button';
-import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
-import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
-import { HlmPaginationImports } from '@spartan-ng/helm/pagination';
-import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 
 import { ClientsService } from '../../services/clients-service';
 import {
@@ -15,24 +15,29 @@ import {
 	ClientStatusBadgeVariantPipe,
 	ClientStatusLabelPipe,
 } from '../../shared/client-status';
+import { Skeleton } from '../../shared/ui/skeleton';
+import { StatusChip } from '../../shared/ui/status-chip';
 
 @Component({
 	selector: 'app-clients-list',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		RouterLink,
-		HlmSkeletonImports,
-		HlmPaginationImports,
-		HlmInputGroupImports,
-		HlmDropdownMenuImports,
-		HlmButtonImports,
-		HlmBadgeImports,
-		NgIcon,
+		MatFormFieldModule,
+		MatInputModule,
+		MatIconModule,
+		MatButtonModule,
+		MatMenuModule,
+		MatCheckboxModule,
+		MatTableModule,
+		MatPaginatorModule,
+		Skeleton,
+		StatusChip,
 		ClientStatusLabelPipe,
 		ClientStatusBadgeVariantPipe,
 	],
-	providers: [provideIcons({ lucideSearch, lucideChevronDown })],
 	templateUrl: './clients-list.html',
+	styleUrl: './clients-list.scss',
 })
 export class ClientsList {
 	private readonly clientsService = inject(ClientsService);
@@ -46,6 +51,16 @@ export class ClientsList {
 	protected readonly searchTerm = this.clientsService.searchTerm;
 	protected readonly statusFilter = this.clientsService.statusFilter;
 	protected readonly statusFilterOptions = CLIENT_STATUS_FILTER_OPTIONS;
+
+	protected readonly displayedColumns = [
+		'contractNumber',
+		'name',
+		'nif',
+		'card',
+		'dependents',
+		'cardSent',
+		'status',
+	];
 
 	protected contractNumber(id: number): string {
 		return `N-${id}`;
@@ -64,5 +79,10 @@ export class ClientsList {
 		this.clientsService.statusFilter.set(
 			current.includes(code) ? current.filter((c) => c !== code) : [...current, code],
 		);
+	}
+
+	protected onPage(event: PageEvent): void {
+		this.clientsService.currentPage.set(event.pageIndex + 1);
+		this.clientsService.pageSize.set(event.pageSize);
 	}
 }
