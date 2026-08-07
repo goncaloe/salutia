@@ -32,14 +32,14 @@ CREATE INDEX ON cards (code);
 CREATE INDEX ON cards (status);
 
 INSERT INTO cards (name, code, activation_price, status) VALUES
-    ('Cartão Essencial', 'ESS', 0.00, 1),
-    ('Cartão Família', 'FAM', 15.00, 1),
-    ('Cartão Premium', 'PRM', 25.00, 1),
-    ('Cartão Sénior', 'SEN', 10.00, 1),
-    ('Cartão Saúde Total', 'TOT', 35.00, 1),
-    ('Cartão Estudante', 'EST', 0.00, 1),
-    ('Cartão Empresarial', 'EMP', 20.00, 1),
-    ('Cartão Clássico', 'CLA', 12.50, 0);
+    ('Essencial', 'ESS', 0.00, 1),
+    ('Família', 'FAM', 15.00, 1),
+    ('Premium', 'PRM', 25.00, 1),
+    ('Sénior', 'SEN', 10.00, 1),
+    ('Saúde Total', 'TOT', 35.00, 1),
+    ('Estudante', 'EST', 0.00, 1),
+    ('Empresarial', 'EMP', 20.00, 1),
+    ('Clássico', 'CLA', 12.50, 0);
 
 CREATE TABLE clients (
     id                     BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
