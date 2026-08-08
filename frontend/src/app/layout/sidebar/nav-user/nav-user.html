@@ -1,42 +1,42 @@
 @let u = user();
 <button class="nav-user-trigger" [matMenuTriggerFor]="menu">
-	<app-avatar [initials]="_initials()" />
-	<span class="nav-user-info">
-		<span class="nav-user-name">{{ u.name }}</span>
-		<span class="nav-user-email">{{ u.email }}</span>
-	</span>
-	<mat-icon class="nav-user-caret">unfold_more</mat-icon>
+  <app-avatar [initials]="_initials()" />
+  <span class="nav-user-info">
+    <span class="nav-user-name">{{ u.name }}</span>
+    <span class="nav-user-email">{{ u.email }}</span>
+  </span>
+  <mat-icon class="nav-user-caret">unfold_more</mat-icon>
 </button>
 
 <mat-menu #menu="matMenu" xPosition="after">
-	<div class="nav-user-menu-header">
-		<app-avatar [initials]="_initials()" />
-		<span class="nav-user-info">
-			<span class="nav-user-name">{{ u.name }}</span>
-			<span class="nav-user-email">{{ u.email }}</span>
-		</span>
-	</div>
-	<mat-divider />
-	<button mat-menu-item>
-		<mat-icon>star</mat-icon>
-		<span>Passar a Pro</span>
-	</button>
-	<mat-divider />
-	<button mat-menu-item>
-		<mat-icon>verified</mat-icon>
-		<span>Conta</span>
-	</button>
-	<button mat-menu-item>
-		<mat-icon>credit_card</mat-icon>
-		<span>Faturação</span>
-	</button>
-	<button mat-menu-item>
-		<mat-icon>notifications</mat-icon>
-		<span>Notificações</span>
-	</button>
-	<mat-divider />
-	<button mat-menu-item>
-		<mat-icon>logout</mat-icon>
-		<span>Terminar Sessão</span>
-	</button>
+  <div class="nav-user-menu-header">
+    <app-avatar [initials]="_initials()" />
+    <span class="nav-user-info">
+      <span class="nav-user-name">{{ u.name }}</span>
+      <span class="nav-user-email">{{ u.email }}</span>
+    </span>
+  </div>
+  <mat-divider />
+  <button mat-menu-item>
+    <mat-icon>star</mat-icon>
+    <span>Passar a Pro</span>
+  </button>
+  <mat-divider />
+  <button mat-menu-item>
+    <mat-icon>verified</mat-icon>
+    <span>Conta</span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>credit_card</mat-icon>
+    <span>Faturação</span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>notifications</mat-icon>
+    <span>Notificações</span>
+  </button>
+  <mat-divider />
+  <button mat-menu-item>
+    <mat-icon>logout</mat-icon>
+    <span>Terminar Sessão</span>
+  </button>
 </mat-menu>

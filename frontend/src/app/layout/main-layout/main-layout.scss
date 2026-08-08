@@ -1,17 +1,25 @@
 :host {
-	display: block;
-	height: 100vh;
+  display: block;
+  height: 100vh;
 }
 
 .layout-container {
-	height: 100%;
+  height: 100%;
 }
 
 .layout-sidenav {
-	width: 260px;
-	border-right: 1px solid var(--mat-sys-outline-variant);
+  width: 260px;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+}
+
+.layout-content {
+  // os tooltips .tip::after (data-tip) ficam posicionados em absolute e opacity 0 até ao
+  // hover, mas continuam a contar para o overflow scrollável do contentor mesmo invisíveis —
+  // sem isto, um botão junto à borda com um tooltip longo cria uma scrollbar horizontal
+  // permanente. .tabs mantém o seu próprio overflow-x: auto contido, não é afectado.
+  overflow-x: hidden;
 }
 
 .layout-main {
-	padding: 1.5rem;
+  padding: 0;
 }

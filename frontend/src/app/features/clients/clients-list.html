@@ -1,111 +1,115 @@
-<div class="page-header">
-	<h2 class="page-title">Lista de Clientes</h2>
+<div class="page">
+  <div class="page-header">
+    <h2 class="page-title">Lista de Clientes</h2>
+  </div>
+
+  <div class="toolbar">
+    <mat-form-field appearance="outline" class="search-field">
+      <input
+        matInput
+        placeholder="Nome, NIF, e-mail ou ID…"
+        [value]="searchTerm()"
+        (input)="onSearchInput($event)"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <button matButton="outlined" [matMenuTriggerFor]="statusMenu">
+      @if (statusFilter().length > 0) {
+        Estado ({{ statusFilter().length }})
+      } @else {
+        Estado
+      }
+      <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+    </button>
+    <mat-menu #statusMenu="matMenu">
+      @for (code of statusFilterOptions; track code) {
+        <button mat-menu-item (click)="$event.stopPropagation()">
+          <mat-checkbox [checked]="isStatusSelected(code)" (change)="toggleStatus(code)">
+            {{ code | clientStatusLabel }}
+          </mat-checkbox>
+        </button>
+      }
+    </mat-menu>
+  </div>
+
+  @if (isLoading()) {
+    <div class="skeleton-list">
+      @for (i of [1, 2, 3, 4, 5]; track i) {
+        <app-skeleton height="2.5rem" />
+      }
+    </div>
+  } @else if (error()) {
+    <div class="error-box">
+      Não foi possível carregar os clientes. Verifica se o backend está a correr em
+      <code>http://localhost:8080</code> e se o CORS está configurado para
+      <code>http://localhost:4200</code>.
+    </div>
+  } @else if (clients().length === 0) {
+    <div class="empty-box">Não existem clientes para mostrar.</div>
+  } @else {
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="clients()">
+        <ng-container matColumnDef="contractNumber">
+          <th mat-header-cell *matHeaderCellDef>Nr. Contrato</th>
+          <td mat-cell *matCellDef="let client">
+            <a [routerLink]="['/clients', client.id]" class="contract-link">{{
+              contractNumber(client.id)
+            }}</a>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Nome</th>
+          <td mat-cell *matCellDef="let client">{{ client.mainPersonName ?? '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="nif">
+          <th mat-header-cell *matHeaderCellDef>NIF</th>
+          <td mat-cell *matCellDef="let client">{{ client.nif ?? '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="card">
+          <th mat-header-cell *matHeaderCellDef>Cartão</th>
+          <td mat-cell *matCellDef="let client">{{ client.cardName ?? '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="dependents">
+          <th mat-header-cell *matHeaderCellDef># Dep.</th>
+          <td mat-cell *matCellDef="let client">{{ client.totalClients ?? 0 }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cardSent">
+          <th mat-header-cell *matHeaderCellDef>Cartão Enviado</th>
+          <td mat-cell *matCellDef="let client">
+            @if (client.cardSent) {
+              <app-status-chip tone="success">Sim</app-status-chip>
+            } @else {
+              <app-status-chip tone="neutral">Não</app-status-chip>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let client">
+            <app-status-chip [tone]="client.status | clientStatusBadgeVariant">
+              {{ client.status | clientStatusLabel }}
+            </app-status-chip>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+    <mat-paginator
+      class="paginator"
+      [length]="totalItems()"
+      [pageSize]="pageSize()"
+      [pageIndex]="currentPage() - 1"
+      [pageSizeOptions]="[10, 25, 50]"
+      (page)="onPage($event)"
+    />
+  }
 </div>
-
-<div class="toolbar">
-	<mat-form-field appearance="outline" class="search-field">
-		<input
-			matInput
-			placeholder="Nome, NIF, e-mail ou ID…"
-			[value]="searchTerm()"
-			(input)="onSearchInput($event)"
-		/>
-		<mat-icon matSuffix>search</mat-icon>
-	</mat-form-field>
-
-	<button matButton="outlined" [matMenuTriggerFor]="statusMenu">
-		@if (statusFilter().length > 0) {
-			Estado ({{ statusFilter().length }})
-		} @else {
-			Estado
-		}
-		<mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
-	</button>
-	<mat-menu #statusMenu="matMenu">
-		@for (code of statusFilterOptions; track code) {
-			<button mat-menu-item (click)="$event.stopPropagation()">
-				<mat-checkbox [checked]="isStatusSelected(code)" (change)="toggleStatus(code)">
-					{{ code | clientStatusLabel }}
-				</mat-checkbox>
-			</button>
-		}
-	</mat-menu>
-</div>
-
-@if (isLoading()) {
-	<div class="skeleton-list">
-		@for (i of [1, 2, 3, 4, 5]; track i) {
-			<app-skeleton height="2.5rem" />
-		}
-	</div>
-} @else if (error()) {
-	<div class="error-box">
-		Não foi possível carregar os clientes. Verifica se o backend está a correr em
-		<code>http://localhost:8080</code> e se o CORS está configurado para
-		<code>http://localhost:4200</code>.
-	</div>
-} @else if (clients().length === 0) {
-	<div class="empty-box">Não existem clientes para mostrar.</div>
-} @else {
-	<div class="table-wrapper">
-		<table mat-table [dataSource]="clients()">
-			<ng-container matColumnDef="contractNumber">
-				<th mat-header-cell *matHeaderCellDef>Nr. Contrato</th>
-				<td mat-cell *matCellDef="let client">
-					<a [routerLink]="['/clients', client.id]" class="contract-link">{{ contractNumber(client.id) }}</a>
-				</td>
-			</ng-container>
-
-			<ng-container matColumnDef="name">
-				<th mat-header-cell *matHeaderCellDef>Nome</th>
-				<td mat-cell *matCellDef="let client">{{ client.mainPersonName ?? '-' }}</td>
-			</ng-container>
-
-			<ng-container matColumnDef="nif">
-				<th mat-header-cell *matHeaderCellDef>NIF</th>
-				<td mat-cell *matCellDef="let client">{{ client.nif ?? '-' }}</td>
-			</ng-container>
-
-			<ng-container matColumnDef="card">
-				<th mat-header-cell *matHeaderCellDef>Cartão</th>
-				<td mat-cell *matCellDef="let client">{{ client.cardName ?? '-' }}</td>
-			</ng-container>
-
-			<ng-container matColumnDef="dependents">
-				<th mat-header-cell *matHeaderCellDef># Dep.</th>
-				<td mat-cell *matCellDef="let client">{{ client.totalClients ?? 0 }}</td>
-			</ng-container>
-
-			<ng-container matColumnDef="cardSent">
-				<th mat-header-cell *matHeaderCellDef>Cartão Enviado</th>
-				<td mat-cell *matCellDef="let client">
-					@if (client.cardSent) {
-						<app-status-chip tone="success">Sim</app-status-chip>
-					} @else {
-						<app-status-chip tone="neutral">Não</app-status-chip>
-					}
-				</td>
-			</ng-container>
-
-			<ng-container matColumnDef="status">
-				<th mat-header-cell *matHeaderCellDef>Estado</th>
-				<td mat-cell *matCellDef="let client">
-					<app-status-chip [tone]="client.status | clientStatusBadgeVariant">
-						{{ client.status | clientStatusLabel }}
-					</app-status-chip>
-				</td>
-			</ng-container>
-
-			<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-			<tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-		</table>
-	</div>
-	<mat-paginator
-		class="paginator"
-		[length]="totalItems()"
-		[pageSize]="pageSize()"
-		[pageIndex]="currentPage() - 1"
-		[pageSizeOptions]="[10, 25, 50]"
-		(page)="onPage($event)"
-	/>
-}

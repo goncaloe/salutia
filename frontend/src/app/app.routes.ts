@@ -8,7 +8,8 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       {
         path: 'dashboard',
-        loadComponent: () => import('./features/dashboard/dashboard-page').then((m) => m.DashboardPage),
+        loadComponent: () =>
+          import('./features/dashboard/dashboard-page').then((m) => m.DashboardPage),
         data: { breadcrumb: 'Dashboard' },
       },
       {
@@ -25,22 +26,30 @@ export const routes: Routes = [
           {
             path: 'details',
             loadComponent: () =>
-              import('./features/clients/tab-details/client-details-tab').then((m) => m.ClientDetailsTab),
+              import('./features/clients/tab-details/client-details-tab').then(
+                (m) => m.ClientDetailsTab,
+              ),
           },
           {
             path: 'recurrents',
             loadComponent: () =>
-              import('./features/clients/tab-recurrents/client-recurrents-tab').then((m) => m.ClientRecurrentsTab),
+              import('./features/clients/tab-recurrents/client-recurrents-tab').then(
+                (m) => m.ClientRecurrentsTab,
+              ),
           },
           {
             path: 'documents',
             loadComponent: () =>
-              import('./features/clients/tab-documents/client-documents-tab').then((m) => m.ClientDocumentsTab),
+              import('./features/clients/tab-documents/client-documents-tab').then(
+                (m) => m.ClientDocumentsTab,
+              ),
           },
           {
             path: 'history',
             loadComponent: () =>
-              import('./features/clients/tab-history/client-history-tab').then((m) => m.ClientHistoryTab),
+              import('./features/clients/tab-history/client-history-tab').then(
+                (m) => m.ClientHistoryTab,
+              ),
           },
         ],
       },
@@ -51,9 +60,10 @@ export const routes: Routes = [
       },
       {
         path: 'settings',
-        loadComponent: () => import('./features/settings/settings-page').then((m) => m.SettingsPage),
+        loadComponent: () =>
+          import('./features/settings/settings-page').then((m) => m.SettingsPage),
         data: { breadcrumb: 'Definições' },
-      }
+      },
     ],
   },
 ];

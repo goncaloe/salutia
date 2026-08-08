@@ -1,26 +1,42 @@
-.page-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-bottom: 1rem;
+// Fonte: docs/design/cliente-detalhe.html:8-17 (<style> inline do design).
+.chead {
+  padding: 14px 18px 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: var(--top-h);
+  z-index: 30;
 }
 
-.page-title-block {
-	display: flex;
-	flex-direction: column;
+.chead__id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.page-title {
-	font-size: 1.5rem;
-	font-weight: 700;
-	margin: 0;
+.chead__sub {
+  gap: 10px;
+  font-size: 12px;
+  margin-top: 2px;
 }
 
-.page-subtitle {
-	color: var(--mat-sys-on-surface-variant);
-	margin: 0;
+.chead__dot {
+  color: var(--border-str);
 }
 
-.client-tabs {
-	margin-bottom: 1rem;
+.chead__stats {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin: 12px 0 10px;
+
+  div .eyebrow {
+    margin-bottom: 2px;
+  }
+
+  b {
+    font-size: 15px;
+    font-weight: 600;
+  }
 }

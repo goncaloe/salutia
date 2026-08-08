@@ -1,14 +1,14 @@
 <mat-nav-list>
-	@for (item of items(); track item.url) {
-		<a
-			mat-list-item
-			[routerLink]="item.url"
-			routerLinkActive
-			#rla="routerLinkActive"
-			[class.active]="rla.isActive"
-		>
-			<mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-			<span matListItemTitle>{{ item.title }}</span>
-		</a>
-	}
+  @for (item of items(); track item.url) {
+    <a
+      mat-list-item
+      [routerLink]="item.url"
+      routerLinkActive
+      #rla="routerLinkActive"
+      [class.active]="rla.isActive"
+    >
+      <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+      <span matListItemTitle>{{ item.title }}</span>
+    </a>
+  }
 </mat-nav-list>

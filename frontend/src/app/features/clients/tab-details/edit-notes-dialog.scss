@@ -1,9 +1,2 @@
-.notes-field {
-	width: 100%;
-}
-
-.save-error {
-	color: var(--mat-sys-error);
-	font-size: 0.875rem;
-	margin: 0;
-}
+// .field/.inp são globais (src/styles/_components.scss) — este ficheiro fica vazio de
+// propósito, continua referenciado por styleUrl.

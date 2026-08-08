@@ -4,129 +4,129 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Observable, debounceTime, distinctUntilChanged, tap } from 'rxjs';
 
 export interface Client {
-	id: number;
-	mainPersonName: string | null;
-	nif: string | null;
-	hasCard: boolean;
-	cardId: number | null;
-	cardName: string | null;
-	totalClients: number | null;
-	cardSent: boolean;
-	status: number | null;
+  id: number;
+  mainPersonName: string | null;
+  nif: string | null;
+  hasCard: boolean;
+  cardId: number | null;
+  cardName: string | null;
+  totalClients: number | null;
+  cardSent: boolean;
+  status: number | null;
 }
 
 interface ClientsPageResponse {
-	content: Client[];
-	totalElements: number;
+  content: Client[];
+  totalElements: number;
 }
 
 export interface ClientDetailCard {
-	id: number;
-	name: string | null;
-	code: string | null;
-	activationPrice: number | null;
-	status: number | null;
+  id: number;
+  name: string | null;
+  code: string | null;
+  activationPrice: number | null;
+  status: number | null;
 }
 
 export interface ClientPerson {
-	id: number;
-	main: boolean;
-	name: string | null;
-	email: string | null;
-	cardNumber: string | null;
-	zipcode: string | null;
-	zipcode2: string | null;
-	street: string | null;
-	house: string | null;
-	location: string | null;
-	city: string | null;
-	district: string | null;
-	gender: string | null;
-	birthDate: string | null;
-	identType: number | null;
-	identNumber: string | null;
-	nif: string | null;
-	phone: string | null;
-	paying: boolean;
-	status: number | null;
-	createdAt: string | null;
+  id: number;
+  main: boolean;
+  name: string | null;
+  email: string | null;
+  cardNumber: string | null;
+  zipcode: string | null;
+  zipcode2: string | null;
+  street: string | null;
+  house: string | null;
+  location: string | null;
+  city: string | null;
+  district: string | null;
+  gender: string | null;
+  birthDate: string | null;
+  identType: number | null;
+  identNumber: string | null;
+  nif: string | null;
+  phone: string | null;
+  paying: boolean;
+  status: number | null;
+  createdAt: string | null;
 }
 
 export interface ClientDetail {
-	id: number;
-	agentId: number | null;
-	startAt: string | null;
-	endAt: string | null;
-	bankHolder: string | null;
-	bankName: string | null;
-	bankBranch: string | null;
-	nib: string | null;
-	civilStatus: number | null;
-	job: string | null;
-	paymentInterval: string | null;
-	totalClients: number | null;
-	totalPaying: number | null;
-	price: number | null;
-	hasCard: boolean;
-	cardSent: boolean;
-	autoRenew: boolean;
-	notes: string | null;
-	createdAt: string | null;
-	status: number | null;
-	card: ClientDetailCard | null;
-	persons: ClientPerson[];
+  id: number;
+  agentId: number | null;
+  startAt: string | null;
+  endAt: string | null;
+  bankHolder: string | null;
+  bankName: string | null;
+  bankBranch: string | null;
+  nib: string | null;
+  civilStatus: number | null;
+  job: string | null;
+  paymentInterval: string | null;
+  totalClients: number | null;
+  totalPaying: number | null;
+  price: number | null;
+  hasCard: boolean;
+  cardSent: boolean;
+  autoRenew: boolean;
+  notes: string | null;
+  createdAt: string | null;
+  status: number | null;
+  card: ClientDetailCard | null;
+  persons: ClientPerson[];
 }
 
 export interface ClientContractUpdate {
-	agentId: number | null;
-	price: number | null;
-	paymentInterval: string | null;
-	cardSent: boolean;
-	startAt: string | null;
-	endAt: string | null;
-	autoRenew: boolean;
-	status: number | null;
+  agentId: number | null;
+  price: number | null;
+  paymentInterval: string | null;
+  cardSent: boolean;
+  startAt: string | null;
+  endAt: string | null;
+  autoRenew: boolean;
+  status: number | null;
 }
 
 export interface ClientPersonUpdate {
-	name: string | null;
-	email: string | null;
-	cardNumber: string | null;
-	zipcode: string | null;
-	zipcode2: string | null;
-	street: string | null;
-	house: string | null;
-	location: string | null;
-	city: string | null;
-	district: string | null;
-	gender: string | null;
-	birthDate: string | null;
-	identType: number | null;
-	identNumber: string | null;
-	nif: string | null;
-	phone: string | null;
-	status: number | null;
+  name: string | null;
+  email: string | null;
+  cardNumber: string | null;
+  zipcode: string | null;
+  zipcode2: string | null;
+  street: string | null;
+  house: string | null;
+  location: string | null;
+  city: string | null;
+  district: string | null;
+  gender: string | null;
+  birthDate: string | null;
+  identType: number | null;
+  identNumber: string | null;
+  nif: string | null;
+  phone: string | null;
+  status: number | null;
 }
 
 export interface ClientPersonCreate {
-	name: string | null;
-	email: string | null;
-	cardNumber: string | null;
-	zipcode: string | null;
-	zipcode2: string | null;
-	street: string | null;
-	house: string | null;
-	location: string | null;
-	city: string | null;
-	district: string | null;
-	gender: string | null;
-	birthDate: string | null;
-	identType: number | null;
-	identNumber: string | null;
-	nif: string | null;
-	phone: string | null;
-	paying: boolean;
-	status: number | null;
+  name: string | null;
+  email: string | null;
+  cardNumber: string | null;
+  zipcode: string | null;
+  zipcode2: string | null;
+  street: string | null;
+  house: string | null;
+  location: string | null;
+  city: string | null;
+  district: string | null;
+  gender: string | null;
+  birthDate: string | null;
+  identType: number | null;
+  identNumber: string | null;
+  nif: string | null;
+  phone: string | null;
+  paying: boolean;
+  status: number | null;
 }
 
 // TODO: mover para environment.ts quando essa infra existir no projeto
@@ -134,81 +134,85 @@ const CLIENTS_API_URL = 'http://localhost:8080/api/clients';
 
 @Injectable({ providedIn: 'root' })
 export class ClientsService {
-	private readonly http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
-	readonly currentPage = signal(1);
-	readonly pageSize = signal(10);
-	readonly searchTerm = signal('');
-	readonly statusFilter = signal<number[]>([]);
+  readonly currentPage = signal(1);
+  readonly pageSize = signal(10);
+  readonly searchTerm = signal('');
+  readonly statusFilter = signal<number[]>([]);
 
-	private readonly debouncedSearchTerm = toSignal(
-		toObservable(this.searchTerm).pipe(debounceTime(300), distinctUntilChanged()),
-		{ initialValue: '' },
-	);
+  private readonly debouncedSearchTerm = toSignal(
+    toObservable(this.searchTerm).pipe(debounceTime(300), distinctUntilChanged()),
+    { initialValue: '' },
+  );
 
-	private readonly clientsPage = httpResource<ClientsPageResponse>(
-		() => {
-			const params = new URLSearchParams({
-				page: String(this.currentPage() - 1),
-				size: String(this.pageSize()),
-			});
-			const search = this.debouncedSearchTerm().trim();
-			if (search) {
-				params.set('search', search);
-			}
-			for (const code of this.statusFilter()) {
-				params.append('statusCodes', String(code));
-			}
-			return `${CLIENTS_API_URL}?${params}`;
-		},
-		{ defaultValue: { content: [], totalElements: 0 } },
-	);
+  private readonly clientsPage = httpResource<ClientsPageResponse>(
+    () => {
+      const params = new URLSearchParams({
+        page: String(this.currentPage() - 1),
+        size: String(this.pageSize()),
+      });
+      const search = this.debouncedSearchTerm().trim();
+      if (search) {
+        params.set('search', search);
+      }
+      for (const code of this.statusFilter()) {
+        params.append('statusCodes', String(code));
+      }
+      return `${CLIENTS_API_URL}?${params}`;
+    },
+    { defaultValue: { content: [], totalElements: 0 } },
+  );
 
-	readonly clients = computed(() => this.clientsPage.value().content);
-	readonly totalItems = computed(() => this.clientsPage.value().totalElements);
-	readonly isLoading = this.clientsPage.isLoading;
-	readonly error = this.clientsPage.error;
+  readonly clients = computed(() => this.clientsPage.value().content);
+  readonly totalItems = computed(() => this.clientsPage.value().totalElements);
+  readonly isLoading = this.clientsPage.isLoading;
+  readonly error = this.clientsPage.error;
 
-	readonly selectedClientId = signal<number | null>(null);
+  readonly selectedClientId = signal<number | null>(null);
 
-	private readonly clientDetail = httpResource<ClientDetail | undefined>(() => {
-		const id = this.selectedClientId();
-		return id != null ? `${CLIENTS_API_URL}/${id}` : undefined;
-	});
+  private readonly clientDetail = httpResource<ClientDetail | undefined>(() => {
+    const id = this.selectedClientId();
+    return id != null ? `${CLIENTS_API_URL}/${id}` : undefined;
+  });
 
-	readonly client = computed(() => this.clientDetail.value() ?? null);
-	readonly isClientLoading = this.clientDetail.isLoading;
-	readonly clientError = this.clientDetail.error;
+  readonly client = computed(() => this.clientDetail.value() ?? null);
+  readonly isClientLoading = this.clientDetail.isLoading;
+  readonly clientError = this.clientDetail.error;
 
-	updateContract(id: number, payload: ClientContractUpdate): Observable<ClientDetail> {
-		return this.http
-			.put<ClientDetail>(`${CLIENTS_API_URL}/${id}/contract`, payload)
-			.pipe(tap((updated) => this.clientDetail.set(updated)));
-	}
+  updateContract(id: number, payload: ClientContractUpdate): Observable<ClientDetail> {
+    return this.http
+      .put<ClientDetail>(`${CLIENTS_API_URL}/${id}/contract`, payload)
+      .pipe(tap((updated) => this.clientDetail.set(updated)));
+  }
 
-	updateNotes(id: number, notes: string | null): Observable<ClientDetail> {
-		return this.http
-			.put<ClientDetail>(`${CLIENTS_API_URL}/${id}/notes`, { notes })
-			.pipe(tap((updated) => this.clientDetail.set(updated)));
-	}
+  updateNotes(id: number, notes: string | null): Observable<ClientDetail> {
+    return this.http
+      .put<ClientDetail>(`${CLIENTS_API_URL}/${id}/notes`, { notes })
+      .pipe(tap((updated) => this.clientDetail.set(updated)));
+  }
 
-	updatePerson(clientId: number, personId: number, payload: ClientPersonUpdate): Observable<ClientDetail> {
-		return this.http
-			.put<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/persons/${personId}`, payload)
-			.pipe(tap((updated) => this.clientDetail.set(updated)));
-	}
+  updatePerson(
+    clientId: number,
+    personId: number,
+    payload: ClientPersonUpdate,
+  ): Observable<ClientDetail> {
+    return this.http
+      .put<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/persons/${personId}`, payload)
+      .pipe(tap((updated) => this.clientDetail.set(updated)));
+  }
 
-	createPerson(clientId: number, payload: ClientPersonCreate): Observable<ClientDetail> {
-		return this.http
-			.post<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/persons`, payload)
-			.pipe(tap((updated) => this.clientDetail.set(updated)));
-	}
+  createPerson(clientId: number, payload: ClientPersonCreate): Observable<ClientDetail> {
+    return this.http
+      .post<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/persons`, payload)
+      .pipe(tap((updated) => this.clientDetail.set(updated)));
+  }
 
-	constructor() {
-		effect(() => {
-			this.debouncedSearchTerm();
-			this.statusFilter();
-			this.currentPage.set(1);
-		});
-	}
+  constructor() {
+    effect(() => {
+      this.debouncedSearchTerm();
+      this.statusFilter();
+      this.currentPage.set(1);
+    });
+  }
 }

@@ -1,59 +1,52 @@
-<div class="beneficiary-row">
-	<app-avatar size="lg" class="beneficiary-avatar" [initials]="beneficiary().initials" [tone]="beneficiary().avatarTone" />
+<div class="bitem__main">
+  <div class="bitem__top">
+    <span class="bitem__nome">{{ beneficiary().name }}</span>
+    @if (beneficiary().isMain) {
+      <span class="pill pill--info">Tomador</span>
+    } @else {
+      <span class="pill pill--mute pill--bare">Beneficiário</span>
+    }
+    @if (beneficiary().cardNumber !== '-') {
+      <span class="bitem__num"
+        >Cartão Nº: <span class="mono num">{{ beneficiary().cardNumber }}</span></span
+      >
+    }
+  </div>
 
-	<div class="beneficiary-main">
-		<div class="beneficiary-heading">
-			<span class="beneficiary-name">{{ beneficiary().name }}</span>
-			<app-status-chip [tone]="beneficiary().relationship === 'Titular' ? 'primary' : 'neutral'">
-				{{ beneficiary().relationship }}
-			</app-status-chip>
-			<span class="beneficiary-card-number">Nº Cartão: {{ beneficiary().cardNumber }}</span>
-		</div>
-		<p class="beneficiary-subtitle">
-			{{ beneficiary().gender | genderLabel }} · {{ beneficiary().birthDate | date: 'dd/MM/yyyy' }}
-		</p>
+  @if (metaText()) {
+    <div class="bitem__meta">{{ metaText() }}</div>
+  }
 
-		<div class="beneficiary-contacts">
-			@if (beneficiary().email; as email) {
-				<span class="icon-row">
-					<mat-icon>mail</mat-icon>
-					<a [href]="'mailto:' + email" class="beneficiary-link">{{ email }}</a>
-				</span>
-			} @else {
-				<span class="icon-row muted">
-					<mat-icon>mail</mat-icon>
-					Sem email
-				</span>
-			}
-			<span class="icon-row">
-				<mat-icon>call</mat-icon>
-				{{ beneficiary().phone }}
-			</span>
-		</div>
-		<div class="icon-row">
-			<mat-icon>description</mat-icon>
-			NIF: {{ beneficiary().nif }}
-			<mat-icon>badge</mat-icon>
-			CC: {{ beneficiary().idCard }}
-		</div>
-		<div class="icon-row">
-			<mat-icon>location_on</mat-icon>
-			{{ beneficiary().street }}, {{ beneficiary().house }} · {{ beneficiary().zipcode }} {{ beneficiary().city }}
-		</div>
-	</div>
+  <div class="bitem__cts">
+    @if (beneficiary().email; as email) {
+      <span class="bitem__ct"
+        ><app-icon name="mail" /><span>{{ email }}</span></span
+      >
+    }
+    <span class="bitem__ct"
+      ><app-icon name="phone" /><span>{{ beneficiary().phone }}</span></span
+    >
+    <span class="bitem__ct"
+      ><app-icon name="file" /><span>NIF {{ beneficiary().nif }}</span></span
+    >
+    <span class="bitem__ct"
+      ><app-icon name="receipt" /><span>{{ beneficiary().idCard }}</span></span
+    >
+  </div>
+</div>
 
-	<div class="beneficiary-actions">
-		@if (beneficiary().active) {
-			<app-status-chip tone="success">
-				<mat-icon class="chip-icon">check_circle</mat-icon>
-				Activo
-			</app-status-chip>
-		} @else {
-			<app-status-chip tone="neutral">Inactivo</app-status-chip>
-		}
-		<button matButton="outlined" (click)="openEdit()">
-			<mat-icon>edit</mat-icon>
-			Editar
-		</button>
-	</div>
+<div class="bitem__acts">
+  <div class="bitem__tags">
+    @if (beneficiary().active) {
+      <span class="pill pill--ok pill--bare"><app-icon name="check" />Activo</span>
+    } @else {
+      <span class="pill pill--bad pill--bare"><app-icon name="x" />Inactivo</span>
+    }
+    @if (beneficiary().paying) {
+      <span class="pill pill--pag pill--bare">Elemento pagante</span>
+    }
+  </div>
+  <button class="btn btn--sm" type="button" (click)="openEdit()">
+    <app-icon name="edit" />Editar
+  </button>
 </div>

@@ -1,109 +1,122 @@
-<h2 mat-dialog-title>Adicionar Beneficiário</h2>
+<h2 mat-dialog-title class="dialog-title-row">
+  Adicionar Beneficiário
+  <span class="pill pill--mute pill--bare">Recalcula o prémio</span>
+</h2>
 
 <form [formGroup]="form" (ngSubmit)="saveBeneficiary()">
-	<mat-dialog-content class="dialog-content">
-		<div class="form-grid">
-			<mat-form-field appearance="outline">
-				<mat-label>Nome</mat-label>
-				<input matInput formControlName="name" />
-			</mat-form-field>
+  <mat-dialog-content class="dialog-content">
+    <div class="grid g-2">
+      <label class="field">
+        <span>Nome</span>
+        <input class="inp" formControlName="name" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Email</mat-label>
-				<input matInput type="email" formControlName="email" />
-			</mat-form-field>
+      <label class="field">
+        <span>Email</span>
+        <input class="inp" type="email" formControlName="email" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Telefone</mat-label>
-				<input matInput formControlName="phone" />
-			</mat-form-field>
+      <label class="field">
+        <span>Telefone</span>
+        <input class="inp" formControlName="phone" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Nº Cartão</mat-label>
-				<input matInput formControlName="cardNumber" />
-			</mat-form-field>
+      <label class="field">
+        <span>Nº Cartão</span>
+        <input class="inp" formControlName="cardNumber" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Género</mat-label>
-				<mat-select formControlName="gender">
-					@for (option of genderOptions; track option.value) {
-						<mat-option [value]="option.value">{{ option.label }}</mat-option>
-					}
-				</mat-select>
-			</mat-form-field>
+      <label class="field">
+        <span>Género</span>
+        <select class="inp" formControlName="gender">
+          @for (option of genderOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Data de Nascimento</mat-label>
-				<input matInput type="date" formControlName="birthDate" />
-			</mat-form-field>
+      <label class="field">
+        <span>Data de Nascimento</span>
+        <input class="inp" type="date" formControlName="birthDate" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>NIF</mat-label>
-				<input matInput formControlName="nif" />
-			</mat-form-field>
+      <label class="field">
+        <span>NIF</span>
+        <input class="inp" formControlName="nif" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Nº Cartão de Cidadão</mat-label>
-				<input matInput formControlName="identNumber" />
-			</mat-form-field>
+      <label class="field">
+        <span>Nº Cartão de Cidadão</span>
+        <input class="inp" formControlName="identNumber" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Tipo de Identificação</mat-label>
-				<input matInput type="number" formControlName="identType" />
-			</mat-form-field>
+      <label class="field">
+        <span>Tipo de Identificação</span>
+        <input class="inp" type="number" formControlName="identType" />
+      </label>
 
-			<mat-checkbox formControlName="paying">Pagante</mat-checkbox>
-			<mat-checkbox formControlName="active">Activo</mat-checkbox>
+      <label class="row">
+        <input class="chk" type="checkbox" formControlName="paying" />
+        <span>Pagante</span>
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Morada</mat-label>
-				<input matInput formControlName="street" />
-			</mat-form-field>
+      <label class="row">
+        <input class="chk" type="checkbox" formControlName="active" />
+        <span>Activo</span>
+      </label>
+    </div>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Nº Porta</mat-label>
-				<input matInput formControlName="house" />
-			</mat-form-field>
+    <div class="section-label">Morada</div>
+    <div class="grid g-3">
+      <label class="field">
+        <span>Morada</span>
+        <input class="inp" formControlName="street" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Código Postal</mat-label>
-				<input matInput formControlName="zipcode" />
-			</mat-form-field>
+      <label class="field">
+        <span>Nº Porta</span>
+        <input class="inp" formControlName="house" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Código Postal (Localidade)</mat-label>
-				<input matInput formControlName="zipcode2" />
-			</mat-form-field>
+      <label class="field">
+        <span>Código Postal</span>
+        <input class="inp" formControlName="zipcode" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Cidade</mat-label>
-				<input matInput formControlName="city" />
-			</mat-form-field>
+      <label class="field">
+        <span>Código Postal (Localidade)</span>
+        <input class="inp" formControlName="zipcode2" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Localidade</mat-label>
-				<input matInput formControlName="location" />
-			</mat-form-field>
+      <label class="field">
+        <span>Cidade</span>
+        <input class="inp" formControlName="city" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Distrito</mat-label>
-				<input matInput formControlName="district" />
-			</mat-form-field>
+      <label class="field">
+        <span>Localidade</span>
+        <input class="inp" formControlName="location" />
+      </label>
 
-			@if (saveError(); as err) {
-				<p class="save-error">{{ err }}</p>
-			}
-		</div>
-	</mat-dialog-content>
+      <label class="field">
+        <span>Distrito</span>
+        <input class="inp" formControlName="district" />
+      </label>
+    </div>
 
-	<mat-dialog-actions align="end">
-		<button matButton type="button" mat-dialog-close>Cancelar</button>
-		<button matButton="filled" type="submit" [disabled]="saving()">
-			@if (saving()) {
-				A gravar...
-			} @else {
-				Adicionar
-			}
-		</button>
-	</mat-dialog-actions>
+    @if (saveError(); as err) {
+      <p class="err" style="margin-top: 10px">{{ err }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancelar</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      @if (saving()) {
+        A gravar...
+      } @else {
+        Adicionar
+      }
+    </button>
+  </mat-dialog-actions>
 </form>

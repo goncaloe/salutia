@@ -1,68 +1,55 @@
-.page-header {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-bottom: 1rem;
-}
-
-.page-title {
-	font-size: 1.5rem;
-	font-weight: 700;
-	margin: 0;
-}
-
 .toolbar {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .search-field {
-	max-width: 24rem;
-	width: 100%;
+  max-width: 24rem;
+  width: 100%;
 }
 
 .skeleton-list {
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .error-box {
-	border: 1px solid var(--mat-sys-error);
-	background: var(--mat-sys-error-container);
-	color: var(--mat-sys-on-error-container);
-	border-radius: 0.5rem;
-	padding: 1rem;
-	font-size: 0.875rem;
+  border: 1px solid var(--mat-sys-error);
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  font-size: 0.875rem;
 }
 
 .empty-box {
-	color: var(--mat-sys-on-surface-variant);
-	padding: 1rem;
-	font-size: 0.875rem;
+  color: var(--mat-sys-on-surface-variant);
+  padding: 1rem;
+  font-size: 0.875rem;
 }
 
 .table-wrapper {
-	overflow-x: auto;
-	border: 1px solid var(--mat-sys-outline-variant);
-	border-radius: 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 0.75rem;
 }
 
 table {
-	width: 100%;
+  width: 100%;
 }
 
 .contract-link {
-	color: var(--mat-sys-primary);
-	text-decoration: none;
+  color: var(--mat-sys-primary);
+  text-decoration: none;
 
-	&:hover {
-		text-decoration: underline;
-	}
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 .paginator {
-	margin-top: 0.5rem;
+  margin-top: 0.5rem;
 }

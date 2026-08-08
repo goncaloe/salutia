@@ -1,25 +1,31 @@
-<h2 mat-dialog-title>Editar Notas</h2>
+<h2 mat-dialog-title>{{ hasNotes() ? 'Editar nota interna' : 'Adicionar nota interna' }}</h2>
 
 <form [formGroup]="form" (ngSubmit)="saveNotes()">
-	<mat-dialog-content>
-		<mat-form-field appearance="outline" class="notes-field">
-			<mat-label>Notas</mat-label>
-			<textarea matInput rows="6" formControlName="notes"></textarea>
-		</mat-form-field>
+  <mat-dialog-content>
+    <label class="field">
+      <span>Nota</span>
+      <textarea
+        class="inp"
+        rows="6"
+        formControlName="notes"
+        placeholder="Registar contexto da conta…"
+      ></textarea>
+    </label>
+    <p class="hint" style="margin-top: 8px">Visível a gestores e admin · uma nota por cliente</p>
 
-		@if (saveError(); as err) {
-			<p class="save-error">{{ err }}</p>
-		}
-	</mat-dialog-content>
+    @if (saveError(); as err) {
+      <p class="err" style="margin-top: 8px">{{ err }}</p>
+    }
+  </mat-dialog-content>
 
-	<mat-dialog-actions align="end">
-		<button matButton type="button" mat-dialog-close>Cancelar</button>
-		<button matButton="filled" type="submit" [disabled]="saving()">
-			@if (saving()) {
-				A gravar...
-			} @else {
-				Guardar
-			}
-		</button>
-	</mat-dialog-actions>
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancelar</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      @if (saving()) {
+        A gravar...
+      } @else {
+        Guardar
+      }
+    </button>
+  </mat-dialog-actions>
 </form>

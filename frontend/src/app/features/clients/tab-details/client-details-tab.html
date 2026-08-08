@@ -1,77 +1,243 @@
 @if (isLoading()) {
-	<div class="skeleton-list">
-		@for (i of [1, 2, 3, 4, 5]; track i) {
-			<app-skeleton height="2.5rem" />
-		}
-	</div>
+  <div class="skeleton-list">
+    @for (i of [1, 2, 3, 4, 5]; track i) {
+      <app-skeleton height="2.5rem" />
+    }
+  </div>
 } @else if (error()) {
-	<div class="error-box">Não foi possível carregar os dados do cliente.</div>
+  <div class="error-box">Não foi possível carregar os dados do cliente.</div>
 } @else if (client(); as c) {
-	<div class="details-grid">
-		<div class="details-main">
-			<mat-card>
-				<mat-card-header>
-					<div class="card-header-row">
-						<mat-card-title>Contrato</mat-card-title>
-						<button matButton="outlined" (click)="openEditContract(c)">Editar</button>
-					</div>
-				</mat-card-header>
-				<mat-card-content class="no-padding">
-					<app-detail-row label="Nr Contrato">N-{{ c.id }}</app-detail-row>
-					<app-detail-row label="Agente (ID)">{{ c.agentId ?? '-' }}</app-detail-row>
-					<app-detail-row label="Preço / Intervalo">
-						{{ c.price ?? 0 | currency: 'EUR' }} ({{ c.paymentInterval ?? '-' }})
-					</app-detail-row>
-					<app-detail-row label="Total Clientes / Pagantes">
-						{{ c.totalClients ?? 0 }} / {{ c.totalPaying ?? 0 }}
-					</app-detail-row>
-					<app-detail-row label="Cartão">{{ c.card?.name ?? '-' }}</app-detail-row>
-					<app-detail-row label="Cartão Enviado">{{ c.cardSent ? 'Sim' : 'Não' }}</app-detail-row>
-					<app-detail-row label="Data do contrato">
-						{{ c.startAt | date: 'dd/MM/yyyy' }} - {{ c.endAt | date: 'dd/MM/yyyy' }}
-						{{ c.autoRenew ? '(renovável)' : '' }}
-					</app-detail-row>
-					<app-detail-row label="Estado">
-						<app-status-chip [tone]="c.status | clientStatusBadgeVariant">
-							{{ c.status | clientStatusLabel }}
-						</app-status-chip>
-					</app-detail-row>
-				</mat-card-content>
-			</mat-card>
+  <div class="details-grid">
+    <div class="stack-v">
+      <section class="card">
+        <div class="card__h">
+          <h2>Contrato</h2>
+          <span class="right">
+            <button class="btn btn--ghost btn--sm" type="button" (click)="openEditContract(c)">
+              Editar
+            </button>
+          </span>
+        </div>
+        <div class="card__b">
+          <div class="facts">
+            <div class="fact">
+              <div class="eyebrow">Agente</div>
+              <b>{{ c.agentId ?? '-' }}</b>
+            </div>
+            <div class="fact">
+              <div class="eyebrow">Origem do contacto</div>
+              <b>Adesão Online</b>
+            </div>
+            <div class="fact">
+              <div class="eyebrow">Cartão</div>
+              <b>{{ c.card?.name ?? '-' }}</b>
+            </div>
+            <div class="fact">
+              <div class="eyebrow">Débito directo</div>
+              <b>Dia 10 de cada mês</b>
+            </div>
+            <div class="fact" style="grid-column: span 2">
+              <div class="eyebrow">Data do contrato</div>
+              <b>{{ c.startAt | date: 'dd/MM/yyyy' }} — {{ c.endAt | date: 'dd/MM/yyyy' }}</b>
+              @if (c.autoRenew) {
+                <span class="pill pill--mute pill--bare" style="font-weight: 500; margin-left: 6px">
+                  Renovável
+                </span>
+              }
+            </div>
+          </div>
 
-			<mat-card>
-				<mat-card-header>
-					<div class="card-header-row">
-						<mat-card-title class="beneficiaries-title">
-							Beneficiários
-							<span class="beneficiaries-count">{{ activeBeneficiariesCount() }} activos</span>
-						</mat-card-title>
-						<button matButton="outlined" (click)="openAddBeneficiary(c.id)">
-							<mat-icon>add</mat-icon>
-							Adicionar beneficiário
-						</button>
-					</div>
-				</mat-card-header>
-				<mat-card-content class="no-padding">
-					@for (item of beneficiaryItems(); track item.person.id) {
-						<app-beneficiary-item [beneficiary]="item.beneficiary" [person]="item.person" [clientId]="c.id" />
-					}
-				</mat-card-content>
-			</mat-card>
-		</div>
+          <div class="money" style="margin-top: 16px">
+            <div>
+              <div class="eyebrow">Valor anual do contrato</div>
+              <div class="money__v">{{ annual() | currency: 'EUR' }}</div>
+            </div>
+            <span class="spacer"></span>
+            <div class="money__calc">
+              <span
+                >{{ periodsPerYear() }} {{ periodLabel() }} ×
+                <b>{{ c.price ?? 0 | currency: 'EUR' }}</b></span
+              >
+              <span class="muted">{{ c.totalPaying ?? 0 }} elementos pagantes</span>
+            </div>
+          </div>
 
-		<section class="details-side">
-			<div>
-				<div class="notes-heading">
-					<h3 class="notes-title">Notas</h3>
-					<button matButton (click)="openEditNotes(c)">editar</button>
-				</div>
-				@if (c.notes) {
-					<div class="notes-box">{{ c.notes }}</div>
-				} @else {
-					<p class="notes-empty">sem notas adicionadas</p>
-				}
-			</div>
-		</section>
-	</div>
+          <hr class="hr" />
+          <div class="eyebrow" style="margin-bottom: 6px">Estado do processo</div>
+          <div class="checks">
+            <div class="check">
+              <span>Pedido pelo cliente</span>
+              <span class="spacer"></span>
+              <span class="pill pill--ok">Sim</span>
+            </div>
+            <div class="check">
+              <span>Aceita documentação</span>
+              <span class="spacer"></span>
+              <span class="pill pill--ok">Sim</span>
+            </div>
+            <div class="check">
+              <span>Cartões enviados</span>
+              <span class="spacer"></span>
+              @if (c.cardSent) {
+                <span class="pill pill--ok">Sim</span>
+              } @else {
+                <span class="pill pill--warn">Não</span>
+              }
+            </div>
+            <div class="check">
+              <span>Contrato assinado</span>
+              <span class="spacer"></span>
+              <span class="pill pill--warn">Não</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__h">
+          <h2>Beneficiários</h2>
+          <span class="right">
+            <button class="btn btn--sm" type="button" (click)="openAddBeneficiary(c.id)">
+              Adicionar Beneficiário
+            </button>
+          </span>
+        </div>
+        <div class="card__b card__b--flush">
+          @for (item of beneficiaryItems(); track item.person.id) {
+            <app-beneficiary-item
+              [beneficiary]="item.beneficiary"
+              [person]="item.person"
+              [clientId]="c.id"
+            />
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="stack-v">
+      <section class="card">
+        <div class="card__h">
+          <h2>Notas internas</h2>
+          <span class="right">
+            <button class="btn btn--ghost btn--sm" type="button" (click)="openEditNotes(c)">
+              {{ c.notes ? 'Editar' : 'Adicionar' }}
+            </button>
+          </span>
+        </div>
+        <div class="card__b">
+          @if (c.notes) {
+            <p style="margin: 0; white-space: pre-wrap; font-size: 12.5px; line-height: 1.55">
+              {{ c.notes }}
+            </p>
+          } @else {
+            <span class="muted">Sem notas adicionadas</span>
+          }
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__h">
+          <h2>Pagamentos Easypay</h2>
+          <span class="right">
+            <button
+              class="btn btn--ghost btn--sm is-disabled tip"
+              data-tip="Sem endpoint disponível"
+              type="button"
+            >
+              Editar
+            </button>
+          </span>
+        </div>
+        <div class="card__b stack-v" style="gap: 9px">
+          <div class="row">
+            <span class="muted" style="font-size: 12px">Entidade</span>
+            <span class="spacer"></span>
+            <span class="mono num">21098</span>
+          </div>
+          <div class="row">
+            <span class="muted" style="font-size: 12px">Referência MB</span>
+            <span class="spacer"></span>
+            <span class="mono num">510965004</span>
+          </div>
+          <div class="row" style="padding-top: 9px; border-top: 1px solid var(--border)">
+            <span class="muted" style="font-size: 12px">Valor a pagar</span>
+            <span class="spacer"></span>
+            <b class="num" style="font-size: 15px">23,41 €</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__h">
+          <h2>Dados bancários</h2>
+          <span class="right">
+            <button
+              class="btn btn--ghost btn--sm is-disabled tip"
+              data-tip="Sem endpoint disponível"
+              type="button"
+            >
+              Editar
+            </button>
+          </span>
+        </div>
+        <div class="card__b stack-v" style="gap: 13px">
+          <div class="fact">
+            <div class="eyebrow">Titular</div>
+            <b>{{ c.bankHolder ?? '-' }}</b>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Nome do banco</div>
+            <b>{{ c.bankName ?? '-' }}</b>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">NIB</div>
+            <b class="mono">{{ c.nib ?? '-' }}</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__h">
+          <h2>Morada</h2>
+          <span class="right">
+            @if (mainPerson(); as mp) {
+              <button
+                class="btn btn--ghost btn--sm"
+                type="button"
+                (click)="openEditAddress(c.id, mp)"
+              >
+                Editar
+              </button>
+            }
+          </span>
+        </div>
+        <div class="card__b facts facts--2">
+          <div class="fact" style="grid-column: span 2">
+            <div class="eyebrow">Rua</div>
+            <b>{{ mainPerson()?.street ?? '-' }}</b>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Nº porta</div>
+            <b>{{ mainPerson()?.house ?? '-' }}</b>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Código postal</div>
+            <b class="mono">{{ mainPerson()?.zipcode ?? '-' }}</b>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Localidade</div>
+            <b>{{ mainPerson()?.location ?? '-' }}</b>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Concelho</div>
+            <b>{{ mainPerson()?.city ?? '-' }}</b>
+          </div>
+          <div class="fact" style="grid-column: span 2">
+            <div class="eyebrow">Distrito</div>
+            <b>{{ mainPerson()?.district ?? '-' }}</b>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
 }

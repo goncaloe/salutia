@@ -9,18 +9,18 @@ import { AppSidebar } from '../sidebar/app-sidebar';
 import { SiteHeader } from '../header/site-header';
 
 @Component({
-	selector: 'app-main-layout',
-	imports: [MatSidenavModule, SiteHeader, AppSidebar, RouterOutlet],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	templateUrl: './main-layout.html',
-	styleUrl: './main-layout.scss',
-	host: { class: 'block' },
+  selector: 'app-main-layout',
+  imports: [MatSidenavModule, SiteHeader, AppSidebar, RouterOutlet],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './main-layout.html',
+  styleUrl: './main-layout.scss',
+  host: { class: 'block' },
 })
 export class MainLayout {
-	private readonly breakpointObserver = inject(BreakpointObserver);
+  private readonly breakpointObserver = inject(BreakpointObserver);
 
-	protected readonly isHandset = toSignal(
-		this.breakpointObserver.observe(Breakpoints.Handset).pipe(map((result) => result.matches)),
-		{ initialValue: false },
-	);
+  protected readonly isHandset = toSignal(
+    this.breakpointObserver.observe(Breakpoints.Handset).pipe(map((result) => result.matches)),
+    { initialValue: false },
+  );
 }

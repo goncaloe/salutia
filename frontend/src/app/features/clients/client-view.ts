@@ -1,35 +1,75 @@
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { MatTabsModule } from '@angular/material/tabs';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
 import { ClientsService } from '../../services/clients-service';
+import { initials } from '../../shared/initials';
+import { ClientStatusBadgeVariantPipe, ClientStatusLabelPipe } from '../../shared/client-status';
+import { Avatar } from '../../shared/ui/avatar';
+import { Icon } from '../../shared/ui/icon';
+import { StatusChip } from '../../shared/ui/status-chip';
+import { annualValue, periodLabel } from './contract-math';
+import { EditContractDialog } from './tab-details/edit-contract-dialog';
 
 @Component({
-	selector: 'app-client-view',
-	imports: [MatTabsModule, RouterLink, RouterLinkActive, RouterOutlet],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	templateUrl: './client-view.html',
-	styleUrl: './client-view.scss',
+  selector: 'app-client-view',
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    CurrencyPipe,
+    DatePipe,
+    ClientStatusLabelPipe,
+    ClientStatusBadgeVariantPipe,
+    Avatar,
+    Icon,
+    StatusChip,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './client-view.html',
+  styleUrl: './client-view.scss',
 })
 export class ClientView {
-	private readonly route = inject(ActivatedRoute);
-	private readonly clientsService = inject(ClientsService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly clientsService = inject(ClientsService);
+  private readonly matDialog = inject(MatDialog);
 
-	protected readonly clientId = Number(this.route.snapshot.paramMap.get('id'));
-	protected readonly client = this.clientsService.client;
-	protected readonly isLoading = this.clientsService.isClientLoading;
-	protected readonly mainPersonName = computed(
-		() => this.client()?.persons.find((p) => p.main)?.name ?? null,
-	);
+  protected readonly clientId = Number(this.route.snapshot.paramMap.get('id'));
+  protected readonly client = this.clientsService.client;
+  protected readonly isLoading = this.clientsService.isClientLoading;
 
-	protected readonly tabs = [
-		{ path: 'details', label: 'Detalhes' },
-		{ path: 'recurrents', label: 'Recorrentes' },
-		{ path: 'documents', label: 'Documentos' },
-		{ path: 'history', label: 'Histórico' },
-	];
+  protected readonly mainPerson = computed(
+    () => this.client()?.persons.find((p) => p.main) ?? null,
+  );
+  protected readonly mainPersonName = computed(() => this.mainPerson()?.name ?? null);
+  protected readonly headerInitials = computed(() => initials(this.mainPersonName()));
 
-	constructor() {
-		this.clientsService.selectedClientId.set(this.clientId);
-	}
+  protected readonly annual = computed(() =>
+    annualValue(this.client()?.price ?? null, this.client()?.paymentInterval ?? null),
+  );
+  protected readonly periodLabel = computed(() =>
+    periodLabel(this.client()?.paymentInterval ?? null),
+  );
+
+  protected readonly tabs = [
+    { path: 'details', label: 'Detalhes' },
+    { path: 'recurrents', label: 'Recorrentes' },
+    { path: 'documents', label: 'Documentos' },
+    { path: 'history', label: 'Histórico' },
+  ];
+
+  constructor() {
+    this.clientsService.selectedClientId.set(this.clientId);
+  }
+
+  protected openEditContract(): void {
+    const client = this.client();
+    if (!client) return;
+    this.matDialog.open(EditContractDialog, {
+      data: { client },
+      width: '560px',
+      maxWidth: '90vw',
+    });
+  }
 }

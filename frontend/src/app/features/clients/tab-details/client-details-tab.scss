@@ -1,98 +1,26 @@
 .skeleton-list {
-	display: flex;
-	flex-direction: column;
-	gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .error-box {
-	border: 1px solid var(--mat-sys-error);
-	background: var(--mat-sys-error-container);
-	color: var(--mat-sys-on-error-container);
-	border-radius: 0.5rem;
-	padding: 1rem;
-	font-size: 0.875rem;
+  border: 1px solid var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-radius: var(--r-m);
+  padding: 1rem;
+  font-size: 0.875rem;
 }
 
+// docs/design/cliente-detalhe.html:115 — replica o hack de colapso de
+// .tabpanel > .grid:not([class*=" g-"]) do crm.css:767-769 numa media query própria.
 .details-grid {
-	display: grid;
-	grid-template-columns: 7fr 3fr;
-	gap: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
 
-	@media (max-width: 900px) {
-		grid-template-columns: 1fr;
-	}
-}
-
-.details-main {
-	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
-}
-
-.card-header-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	width: 100%;
-	padding-bottom: 0.75rem;
-	border-bottom: 1px solid var(--mat-sys-outline-variant);
-}
-
-.beneficiaries-title {
-	display: flex;
-	align-items: baseline;
-	gap: 0.5rem;
-}
-
-.beneficiaries-count {
-	color: var(--mat-sys-on-surface-variant);
-	font-size: 0.875rem;
-	font-weight: 400;
-}
-
-.no-padding {
-	padding: 0;
-
-	> app-beneficiary-item:not(:last-child) {
-		border-bottom: 1px solid var(--mat-sys-outline-variant);
-	}
-
-	> app-detail-row:not(:last-child) {
-		border-bottom: 1px solid var(--mat-sys-outline-variant);
-	}
-}
-
-.details-side {
-	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
-}
-
-.notes-heading {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-
-.notes-title {
-	font-size: 1rem;
-	font-weight: 600;
-	margin: 0;
-}
-
-.notes-box {
-	margin-top: 0.25rem;
-	border-radius: 0.5rem;
-	background: var(--mat-sys-tertiary-container);
-	color: var(--mat-sys-on-tertiary-container);
-	padding: 1rem;
-	font-size: 0.875rem;
-	white-space: pre-wrap;
-}
-
-.notes-empty {
-	margin-top: 0.25rem;
-	text-align: center;
-	color: var(--mat-sys-on-surface-variant);
-	font-size: 0.875rem;
+  @media (max-width: 1020px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -1,64 +1,70 @@
 <h2 mat-dialog-title>Editar Contrato</h2>
 
 <form [formGroup]="form" (ngSubmit)="saveContract()">
-	<mat-dialog-content class="dialog-content">
-		<div class="form-grid">
-			<mat-form-field appearance="outline">
-				<mat-label>Agente (ID)</mat-label>
-				<input matInput type="number" formControlName="agentId" />
-			</mat-form-field>
+  <mat-dialog-content class="dialog-content">
+    <div class="grid g-2">
+      <label class="field">
+        <span>Agente (ID)</span>
+        <input class="inp" type="number" formControlName="agentId" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Preço</mat-label>
-				<input matInput type="number" step="0.01" formControlName="price" />
-			</mat-form-field>
+      <label class="field">
+        <span>Preço</span>
+        <input class="inp" type="number" step="0.01" formControlName="price" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Intervalo</mat-label>
-				<mat-select formControlName="paymentInterval">
-					@for (option of paymentIntervalOptions; track option.value) {
-						<mat-option [value]="option.value">{{ option.label }}</mat-option>
-					}
-				</mat-select>
-			</mat-form-field>
+      <label class="field">
+        <span>Intervalo</span>
+        <select class="inp" formControlName="paymentInterval">
+          @for (option of paymentIntervalOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Estado</mat-label>
-				<mat-select formControlName="status">
-					@for (option of statusOptions; track option.value) {
-						<mat-option [value]="option.value">{{ option.label }}</mat-option>
-					}
-				</mat-select>
-			</mat-form-field>
+      <label class="field">
+        <span>Estado</span>
+        <select class="inp" formControlName="status">
+          @for (option of statusOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
+      </label>
 
-			<mat-checkbox formControlName="cardSent">Cartão enviado</mat-checkbox>
+      <label class="row">
+        <input class="chk" type="checkbox" formControlName="cardSent" />
+        <span>Cartão enviado</span>
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Início do contrato</mat-label>
-				<input matInput type="date" formControlName="startAt" />
-			</mat-form-field>
+      <label class="field">
+        <span>Início do contrato</span>
+        <input class="inp" type="date" formControlName="startAt" />
+      </label>
 
-			<mat-form-field appearance="outline">
-				<mat-label>Fim do contrato</mat-label>
-				<input matInput type="date" formControlName="endAt" />
-			</mat-form-field>
+      <label class="field">
+        <span>Fim do contrato</span>
+        <input class="inp" type="date" formControlName="endAt" />
+      </label>
 
-			<mat-checkbox class="span-2" formControlName="autoRenew">Renovação automática</mat-checkbox>
+      <label class="row" style="grid-column: span 2">
+        <input class="chk" type="checkbox" formControlName="autoRenew" />
+        <span>Renovação automática</span>
+      </label>
+    </div>
 
-			@if (saveError(); as err) {
-				<p class="save-error">{{ err }}</p>
-			}
-		</div>
-	</mat-dialog-content>
+    @if (saveError(); as err) {
+      <p class="err" style="margin-top: 10px">{{ err }}</p>
+    }
+  </mat-dialog-content>
 
-	<mat-dialog-actions align="end">
-		<button matButton type="button" mat-dialog-close>Cancelar</button>
-		<button matButton="filled" type="submit" [disabled]="saving()">
-			@if (saving()) {
-				A gravar...
-			} @else {
-				Guardar
-			}
-		</button>
-	</mat-dialog-actions>
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancelar</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      @if (saving()) {
+        A gravar...
+      } @else {
+        Guardar
+      }
+    </button>
+  </mat-dialog-actions>
 </form>

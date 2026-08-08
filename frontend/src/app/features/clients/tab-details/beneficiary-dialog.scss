@@ -1,22 +1,17 @@
+// .field/.inp/.grid são globais (src/styles/_components.scss); este ficheiro fica com o
+// que é mesmo específico do diálogo.
+.dialog-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .dialog-content {
-	max-height: 70vh;
+  max-height: 70vh;
 }
 
-.form-grid {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 0.5rem 1rem;
-	align-items: start;
-	padding-top: 0.5rem;
-}
-
-mat-form-field {
-	width: 100%;
-}
-
-.save-error {
-	grid-column: span 2;
-	color: var(--mat-sys-error);
-	font-size: 0.875rem;
-	margin: 0;
+.section-label {
+  font-size: 12.5px;
+  font-weight: 550;
+  margin: 14px 0 8px;
 }

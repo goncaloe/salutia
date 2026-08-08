@@ -1,19 +1,19 @@
 <mat-toolbar class="header-toolbar">
-	<button matIconButton (click)="toggleSidenav.emit()" aria-label="Alternar menu">
-		<mat-icon>menu</mat-icon>
-	</button>
-	<mat-divider vertical />
-	<nav class="breadcrumb">
-		<ol class="breadcrumb-list">
-			<li class="breadcrumb-item">
-				<a routerLink="/">Salutia</a>
-			</li>
-			<li class="breadcrumb-separator" aria-hidden="true">/</li>
-			<li class="breadcrumb-item">
-				<span class="breadcrumb-page" aria-current="page">{{ _breadcrumb() }}</span>
-			</li>
-		</ol>
-	</nav>
+  <button matIconButton (click)="toggleSidenav.emit()" aria-label="Alternar menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <mat-divider vertical />
+  <nav class="breadcrumb">
+    <ol class="breadcrumb-list">
+      <li class="breadcrumb-item">
+        <a routerLink="/">Salutia</a>
+      </li>
+      <li class="breadcrumb-separator" aria-hidden="true">/</li>
+      <li class="breadcrumb-item">
+        <span class="breadcrumb-page" aria-current="page">{{ _breadcrumb() }}</span>
+      </li>
+    </ol>
+  </nav>
 
-	<app-status-chip class="demo-chip" tone="warning">DADOS DE DEMONSTRAÇÃO</app-status-chip>
+  <span class="demo-badge">Dados de demonstração</span>
 </mat-toolbar>

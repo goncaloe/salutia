@@ -1,23 +1,99 @@
-<div class="page-header">
-	<div class="page-title-block">
-		<h2 class="page-title">Cliente N-{{ clientId }}</h2>
-		<p class="page-subtitle">{{ mainPersonName() ?? (isLoading() ? 'A carregar…' : '') }}</p>
-	</div>
-</div>
+<header class="chead">
+  <div class="chead__id">
+    <app-avatar size="lg" tone="accent" [initials]="headerInitials()" />
+    <div style="min-width: 0">
+      <div class="row wrap" style="gap: 8px">
+        <h1>{{ mainPersonName() ?? (isLoading() ? 'A carregar…' : 'N-' + clientId) }}</h1>
+        @if (client(); as c) {
+          <app-status-chip [tone]="c.status | clientStatusBadgeVariant">
+            {{ c.status | clientStatusLabel }}
+          </app-status-chip>
+          <app-status-chip tone="warning">Saldo devedor</app-status-chip>
+        }
+      </div>
+      <div class="chead__sub muted row wrap">
+        <span class="mono">N-{{ clientId }}</span>
+        <span class="chead__dot">·</span>
+        <span>NIF {{ mainPerson()?.nif ?? '-' }}</span>
+        <span class="chead__dot">·</span>
+        <span>Particular</span>
+        <span class="chead__dot">·</span>
+        <span>{{ mainPerson()?.district ?? '-' }}</span>
+        <span class="chead__dot">·</span>
+        <span>Cliente desde {{ client()?.createdAt | date: 'dd/MM/yyyy' }}</span>
+      </div>
+    </div>
+    <span class="spacer"></span>
+    <div class="row" style="gap: 7px; align-self: flex-start; margin-top: 1px">
+      <button
+        class="btn btn--sm is-disabled tip"
+        data-tip="Sem permissão para esta acção"
+        type="button"
+      >
+        <app-icon name="shield" />
+        Alterar plano
+      </button>
+      <button class="btn btn--primary btn--sm" type="button" (click)="openEditContract()">
+        <app-icon name="edit" />
+        Editar ficha
+      </button>
+      <button
+        class="btn btn--ghost btn--icon btn--sm is-disabled tip"
+        data-tip="Sem permissão para esta acção"
+        type="button"
+        aria-label="Mais acções"
+      >
+        <app-icon name="more" />
+      </button>
+    </div>
+  </div>
 
-<nav mat-tab-nav-bar [tabPanel]="tabPanel" class="client-tabs">
-	@for (tab of tabs; track tab.path) {
-		<a
-			mat-tab-link
-			[routerLink]="tab.path"
-			routerLinkActive
-			#rla="routerLinkActive"
-			[active]="rla.isActive"
-		>
-			{{ tab.label }}
-		</a>
-	}
-</nav>
-<mat-tab-nav-panel #tabPanel>
-	<router-outlet />
-</mat-tab-nav-panel>
+  <div class="chead__stats">
+    <div>
+      <div class="eyebrow">Plano</div>
+      <b
+        >{{ client()?.card?.name ?? '-' }}
+        <span class="mono muted">{{ client()?.card?.code }}</span></b
+      >
+    </div>
+    <div>
+      <div class="eyebrow">Elementos pagantes</div>
+      <b>{{ client()?.totalPaying ?? 0 }}</b>
+    </div>
+    <div>
+      <div class="eyebrow">Mensalidade</div>
+      <b>{{ client()?.price ?? 0 | currency: 'EUR' }}</b>
+    </div>
+    <div>
+      <div class="eyebrow">Valor anual</div>
+      <b>{{ annual() | currency: 'EUR' }}</b>
+    </div>
+    <div>
+      <div class="eyebrow">Valor a pagar</div>
+      <b style="color: var(--danger)">23,41 €</b>
+    </div>
+    <div>
+      <div class="eyebrow">Contrato até</div>
+      <b>{{ client()?.endAt | date: 'dd/MM/yyyy' }}</b>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    @for (tab of tabs; track tab.path) {
+      <a
+        class="tab"
+        role="tab"
+        [routerLink]="tab.path"
+        routerLinkActive
+        #rla="routerLinkActive"
+        [attr.aria-selected]="rla.isActive"
+      >
+        {{ tab.label }}
+      </a>
+    }
+  </nav>
+</header>
+
+<div class="page">
+  <router-outlet />
+</div>
