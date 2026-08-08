@@ -7,49 +7,67 @@ Projeto pessoal, onde demonstro os meus conhecimentos de programação em Java e
 ## Stack
 
 **Backend**
-- Java 21 · Spring Boot 3.5
+- Java 21 · Spring Boot 4.1
 - Spring Data JPA + PostgreSQL 17
 - Flyway (migrations versionadas)
-- MapStruct + Lombok
+- Lombok
 - Testcontainers + JUnit 5
 
 **Frontend**
-- Angular 21 (standalone components, signals)
-- Spartan UI (componentes estilo shadcn) + Tailwind CSS 4
+- Angular 21 (standalone components, signals, `httpResource`)
+- Angular Material + CDK, com um design system próprio (tokens de cor/tipografia/espaçamento de um protótipo estático, mapeados para o sistema de temas do Material)
 
 **Infra**
 - Docker Compose (PostgreSQL local)
 
 ## Arquitetura
 
-Backend em camadas, separação clara de responsabilidades:
+### Backend
+
+Camadas, separação clara de responsabilidades:
 
 ```
 Controller --> Service --> Repository --> PostgreSQL
-              |     ^
-              v     |
-            Mapper <--> DTO
+                  |
+                  v
+                 DTO
 ```
 
 ```
 backend/src/main/java/com/salutia/
 ├── config/       # configuração Spring (CORS, beans)
 ├── controller/    # endpoints REST
-├── service/       # regras de negócio
-├── repository/    # Spring Data JPA
+├── service/       # regras de negócio + mapeamento entidade -> DTO
+├── repository/    # Spring Data JPA, com Specifications para filtros dinâmicos
 ├── domain/        # entidades JPA
 ├── dto/           # objetos expostos pela API
-├── mapper/        # entidade <-> DTO (MapStruct)
-├── exception/     # tratamento de erros global
+├── exception/     # tratamento de erros global (@RestControllerAdvice)
 └── devtools/      # gerador de dados fake (dev)
+```
+
+### Frontend
+
+Standalone components e signals de ponta a ponta, sem `NgModule`:
+
+```
+frontend/src/app/
+├── features/     # uma pasta por rota/domínio — clients é o caso completo, com sub-rotas de detalhe
+├── layout/       # shell da aplicação (sidenav, topbar, breadcrumbs)
+├── services/     # um serviço por domínio de API — httpResource() para leitura, HttpClient para escrita
+├── shared/       # pipes/funções reutilizáveis + componentes de apresentação testados
+└── styles/       # design system: tokens CSS ligados ao sistema de temas do Angular Material
 ```
 
 ## Destaques técnicos
 
 - **Modelo de dados relacional** cobrindo o domínio de um CRM de planos de saúde (`clients`, `users`, `cards`, `client_payments`, `client_recurrents`, `companies`, `documents`, `definitions`), com tabela de dados de referência (`definitions`) já populada.
 - **Migrations versionadas com Flyway**, aplicadas automaticamente no arranque.
+- **Filtros dinâmicos com JPA Specifications** — pesquisa e filtragem de clientes compostas em runtime a partir dos parâmetros pedidos, sem uma query fixa por combinação de filtro.
 - **Gerador de dados fake para desenvolvimento**: perfil Spring dedicado (`seed`) que popula `users`/`clients` com dados realistas em formato português (nomes, NIF com checksum válido, telefone, código postal) via DataFaker — repetível, sem afetar o arranque normal da aplicação.
-- **Testcontainers** configurado para testes de integração contra PostgreSQL real.
+- **Testcontainers** configurado para testes de integração contra PostgreSQL real, não mocks nem H2.
+- **Frontend orientado a signals**: estado do lado do cliente com `signal`/`computed`, dados remotos com `httpResource()`, e as poucas pontes RxJS necessárias (debounce da pesquisa, eventos do router) isoladas via `toSignal`/`toObservable` em vez de espalhadas pela aplicação.
+- **Design system com ponte de tokens**: tokens de um protótipo estático (cor, tipografia, espaçamento) são mapeados para os tokens `--mat-sys-*` do Angular Material, permitindo usar componentes Material prontos (diálogos, tabelas, formulários) com a identidade visual original, sem reescrever CSS componente a componente.
+- **Componentes partilhados acessíveis e testados** — por exemplo a paginação (`Pager`), com navegação por teclado, `aria-current`/`aria-live` e testes unitários dedicados à lógica de truncagem de páginas.
 
 ## Como correr localmente
 
@@ -72,4 +90,4 @@ npm start
 
 ## Estado atual
 
-Projeto em desenvolvimento ativo. Já implementado: base do backend (camadas, migrations, `GET /api/clients`) e da interface (layout, sidebar, páginas iniciais). Próximos passos: CRUD completo de clientes, autenticação e as restantes entidades do domínio.
+Projeto em desenvolvimento ativo. Já implementado: base do backend (camadas, migrations, endpoints de leitura e edição de clientes) e a área de Clientes no frontend — listagem paginada e filtrável, ficha de detalhe com edição de contrato, notas, morada e beneficiários. Próximos passos: CRUD completo das restantes entidades do domínio, autenticação e testes automatizados no frontend.

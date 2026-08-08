@@ -22,23 +22,25 @@
           <div class="facts">
             <div class="fact">
               <div class="eyebrow">Agente</div>
-              <b>{{ c.agentId ?? '-' }}</b>
+              <span class="fact__value">{{ c.agentId ?? '-' }}</span>
             </div>
             <div class="fact">
               <div class="eyebrow">Origem do contacto</div>
-              <b>Adesão Online</b>
+              <span class="fact__value">Adesão Online</span>
             </div>
             <div class="fact">
               <div class="eyebrow">Cartão</div>
-              <b>{{ c.card?.name ?? '-' }}</b>
+              <span class="fact__value">{{ c.card?.name ?? '-' }}</span>
             </div>
             <div class="fact">
               <div class="eyebrow">Débito directo</div>
-              <b>Dia 10 de cada mês</b>
+              <span class="fact__value">Dia 10 de cada mês</span>
             </div>
             <div class="fact" style="grid-column: span 2">
               <div class="eyebrow">Data do contrato</div>
-              <b>{{ c.startAt | date: 'dd/MM/yyyy' }} — {{ c.endAt | date: 'dd/MM/yyyy' }}</b>
+              <span class="fact__value"
+                >{{ c.startAt | date: 'dd/MM/yyyy' }} — {{ c.endAt | date: 'dd/MM/yyyy' }}</span
+              >
               @if (c.autoRenew) {
                 <span class="pill pill--mute pill--bare" style="font-weight: 500; margin-left: 6px">
                   Renovável
@@ -126,7 +128,7 @@
         </div>
         <div class="card__b">
           @if (c.notes) {
-            <p style="margin: 0; white-space: pre-wrap; font-size: 12.5px; line-height: 1.55">
+            <p style="margin: 0; white-space: pre-wrap; font-size: 13.75px; line-height: 1.55">
               {{ c.notes }}
             </p>
           } @else {
@@ -150,19 +152,19 @@
         </div>
         <div class="card__b stack-v" style="gap: 9px">
           <div class="row">
-            <span class="muted" style="font-size: 12px">Entidade</span>
+            <span class="muted" style="font-size: 13.2px">Entidade</span>
             <span class="spacer"></span>
             <span class="mono num">21098</span>
           </div>
           <div class="row">
-            <span class="muted" style="font-size: 12px">Referência MB</span>
+            <span class="muted" style="font-size: 13.2px">Referência MB</span>
             <span class="spacer"></span>
             <span class="mono num">510965004</span>
           </div>
           <div class="row" style="padding-top: 9px; border-top: 1px solid var(--border)">
-            <span class="muted" style="font-size: 12px">Valor a pagar</span>
+            <span class="muted" style="font-size: 13.2px">Valor a pagar</span>
             <span class="spacer"></span>
-            <b class="num" style="font-size: 15px">23,41 €</b>
+            <b class="num" style="font-size: 16.5px">23,41 €</b>
           </div>
         </div>
       </section>
@@ -183,15 +185,15 @@
         <div class="card__b stack-v" style="gap: 13px">
           <div class="fact">
             <div class="eyebrow">Titular</div>
-            <b>{{ c.bankHolder ?? '-' }}</b>
+            <span class="fact__value">{{ c.bankHolder ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">Nome do banco</div>
-            <b>{{ c.bankName ?? '-' }}</b>
+            <span class="fact__value">{{ c.bankName ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">NIB</div>
-            <b class="mono">{{ c.nib ?? '-' }}</b>
+            <span class="fact__value mono">{{ c.nib ?? '-' }}</span>
           </div>
         </div>
       </section>
@@ -214,27 +216,27 @@
         <div class="card__b facts facts--2">
           <div class="fact" style="grid-column: span 2">
             <div class="eyebrow">Rua</div>
-            <b>{{ mainPerson()?.street ?? '-' }}</b>
+            <span class="fact__value">{{ mainPerson()?.street ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">Nº porta</div>
-            <b>{{ mainPerson()?.house ?? '-' }}</b>
+            <span class="fact__value">{{ mainPerson()?.house ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">Código postal</div>
-            <b class="mono">{{ mainPerson()?.zipcode ?? '-' }}</b>
+            <span class="fact__value mono">{{ mainPerson()?.zipcode ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">Localidade</div>
-            <b>{{ mainPerson()?.location ?? '-' }}</b>
+            <span class="fact__value">{{ mainPerson()?.location ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">Concelho</div>
-            <b>{{ mainPerson()?.city ?? '-' }}</b>
+            <span class="fact__value">{{ mainPerson()?.city ?? '-' }}</span>
           </div>
           <div class="fact" style="grid-column: span 2">
             <div class="eyebrow">Distrito</div>
-            <b>{{ mainPerson()?.district ?? '-' }}</b>
+            <span class="fact__value">{{ mainPerson()?.district ?? '-' }}</span>
           </div>
         </div>
       </section>

@@ -1,5 +1,34 @@
+:host {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 8px 16px;
+}
+
 a.active {
   --mat-list-list-item-container-color: var(--mat-sys-secondary-container);
   --mat-list-list-item-label-text-color: var(--mat-sys-on-secondary-container);
   --mat-list-list-item-leading-icon-color: var(--mat-sys-on-secondary-container);
+
+  // .mdc-list-item__primary-text tem a sua própria regra de font-weight (ligada ao token
+  // list-item-label-text-weight) — sobrepor no <a> pai não chega, o filho tem de ser visado.
+  .mdc-list-item__primary-text {
+    font-weight: 550;
+  }
+}
+
+// padding-right (16px por omissão) não tem token — só é alcançável com mais especificidade
+// do que a regra .mdc-list-item do Material. A forma do item (pill 9999px) já vem certa por
+// token — active-indicator-shape em _material-bridge.scss.
+.mdc-list-item.mdc-list-item--with-leading-icon {
+  padding-right: 8px;
+}
+
+.mat-icon {
+  opacity: 0.8;
+}
+
+a.active .mat-icon {
+  opacity: 1;
 }

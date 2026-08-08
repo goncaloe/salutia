@@ -8,13 +8,12 @@
           <app-status-chip [tone]="c.status | clientStatusBadgeVariant">
             {{ c.status | clientStatusLabel }}
           </app-status-chip>
-          <app-status-chip tone="warning">Saldo devedor</app-status-chip>
         }
       </div>
       <div class="chead__sub muted row wrap">
-        <span class="mono">N-{{ clientId }}</span>
+        <span>N-{{ clientId }}</span>
         <span class="chead__dot">·</span>
-        <span>NIF {{ mainPerson()?.nif ?? '-' }}</span>
+        <span>NIF: {{ mainPerson()?.nif ?? '-' }}</span>
         <span class="chead__dot">·</span>
         <span>Particular</span>
         <span class="chead__dot">·</span>
@@ -45,36 +44,6 @@
       >
         <app-icon name="more" />
       </button>
-    </div>
-  </div>
-
-  <div class="chead__stats">
-    <div>
-      <div class="eyebrow">Plano</div>
-      <b
-        >{{ client()?.card?.name ?? '-' }}
-        <span class="mono muted">{{ client()?.card?.code }}</span></b
-      >
-    </div>
-    <div>
-      <div class="eyebrow">Elementos pagantes</div>
-      <b>{{ client()?.totalPaying ?? 0 }}</b>
-    </div>
-    <div>
-      <div class="eyebrow">Mensalidade</div>
-      <b>{{ client()?.price ?? 0 | currency: 'EUR' }}</b>
-    </div>
-    <div>
-      <div class="eyebrow">Valor anual</div>
-      <b>{{ annual() | currency: 'EUR' }}</b>
-    </div>
-    <div>
-      <div class="eyebrow">Valor a pagar</div>
-      <b style="color: var(--danger)">23,41 €</b>
-    </div>
-    <div>
-      <div class="eyebrow">Contrato até</div>
-      <b>{{ client()?.endAt | date: 'dd/MM/yyyy' }}</b>
     </div>
   </div>
 

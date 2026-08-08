@@ -75,60 +75,60 @@
 
   // ---------- tipografia — só as escalas efectivamente consumidas por componentes activos ----------
   // body-large: texto de input/select/list (form-field, select trigger, mat-list)
-  --mat-sys-body-large: 400 13px/1.4 var(--font-body);
+  --mat-sys-body-large: 400 14px/1.4 var(--font-body);
   --mat-sys-body-large-font: var(--font-body);
   --mat-sys-body-large-line-height: 1.4;
-  --mat-sys-body-large-size: 13px;
+  --mat-sys-body-large-size: 14px;
   --mat-sys-body-large-tracking: normal;
   --mat-sys-body-large-weight: 400;
 
   // body-medium: checkbox/tabela/dialog supporting text/list supporting text
-  --mat-sys-body-medium: 400 13px/1.4 var(--font-body);
+  --mat-sys-body-medium: 400 14px/1.4 var(--font-body);
   --mat-sys-body-medium-font: var(--font-body);
   --mat-sys-body-medium-line-height: 1.4;
-  --mat-sys-body-medium-size: 13px;
+  --mat-sys-body-medium-size: 14px;
   --mat-sys-body-medium-tracking: normal;
   --mat-sys-body-medium-weight: 400;
 
   // body-small: hint/subscript do form-field, paginator
-  --mat-sys-body-small: 400 11px/1.4 var(--font-body);
+  --mat-sys-body-small: 400 12px/1.4 var(--font-body);
   --mat-sys-body-small-font: var(--font-body);
   --mat-sys-body-small-line-height: 1.4;
-  --mat-sys-body-small-size: 11px;
+  --mat-sys-body-small-size: 12.1px;
   --mat-sys-body-small-tracking: normal;
   --mat-sys-body-small-weight: 400;
 
   // label-large: rótulo dos botões Material e dos itens de menu — bate com .btn do design
-  --mat-sys-label-large: 550 12.5px/1 var(--font-body);
+  --mat-sys-label-large: 550 13.75px/1 var(--font-body);
   --mat-sys-label-large-font: var(--font-body);
   --mat-sys-label-large-line-height: 1;
-  --mat-sys-label-large-size: 12.5px;
+  --mat-sys-label-large-size: 13.75px;
   --mat-sys-label-large-tracking: 0.01em;
   --mat-sys-label-large-weight: 550;
 
   // title-small: usado só pelo cabeçalho da tabela (mat-tabs saiu de uso) — sobreposto de
   // facto pelo mat-table-overrides abaixo com o estilo real de .tbl th; aqui fica o estilo
   // de referência da secção (a linguagem de .tab do design), para não deixar nada por cobrir.
-  --mat-sys-title-small: 550 13px/1.3 var(--font-body);
+  --mat-sys-title-small: 550 14px/1.3 var(--font-body);
   --mat-sys-title-small-font: var(--font-body);
   --mat-sys-title-small-line-height: 1.3;
-  --mat-sys-title-small-size: 13px;
+  --mat-sys-title-small-size: 14px;
   --mat-sys-title-small-tracking: normal;
   --mat-sys-title-small-weight: 550;
 
   // title-large: mat-card-title (sem consumidores após a Fase 3/4, mantém-se por robustez)
-  --mat-sys-title-large: 590 16px/1.3 var(--font-display);
+  --mat-sys-title-large: 590 17.6px/1.3 var(--font-display);
   --mat-sys-title-large-font: var(--font-display);
   --mat-sys-title-large-line-height: 1.3;
-  --mat-sys-title-large-size: 16px;
+  --mat-sys-title-large-size: 17.6px;
   --mat-sys-title-large-tracking: -0.008em;
   --mat-sys-title-large-weight: 590;
 
   // headline-small: título dos mat-dialog (h2 mat-dialog-title) — bate com .modal__h h2
-  --mat-sys-headline-small: 590 14.5px/1.3 var(--font-display);
+  --mat-sys-headline-small: 590 16px/1.3 var(--font-display);
   --mat-sys-headline-small-font: var(--font-display);
   --mat-sys-headline-small-line-height: 1.3;
-  --mat-sys-headline-small-size: 14.5px;
+  --mat-sys-headline-small-size: 16px;
   --mat-sys-headline-small-tracking: normal;
   --mat-sys-headline-small-weight: 590;
 
@@ -193,6 +193,25 @@
   (
     standard-height: var(--top-h),
     mobile-height: var(--top-h),
+  )
+);
+
+// mat-nav-list (menu lateral) — bate com .nav__item de docs/design/assets/crm.css:163-179.
+// A forma do item activo (pill 9999px) não é alcançável por token nenhum — corrigida
+// directamente na classe estrutural do MDC em nav-main.scss.
+@include mat.list-overrides(
+  (
+    active-indicator-shape: var(--r-m),
+    list-item-one-line-container-height: 30px,
+    list-item-leading-icon-size: 15px,
+    list-item-leading-icon-start-space: 8px,
+    list-item-leading-icon-end-space: 9px,
+    list-item-label-text-size: 14.3px,
+    list-item-label-text-weight: 500,
+    list-item-label-text-color: var(--fg-2),
+    list-item-leading-icon-color: var(--fg-2),
+    list-item-hover-label-text-color: var(--fg),
+    list-item-hover-leading-icon-color: var(--fg),
   )
 );
 

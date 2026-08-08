@@ -1,11 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
 
@@ -15,6 +10,8 @@ import {
   ClientStatusBadgeVariantPipe,
   ClientStatusLabelPipe,
 } from '../../shared/client-status';
+import { Icon } from '../../shared/ui/icon';
+import { Pager } from '../../shared/ui/pager';
 import { Skeleton } from '../../shared/ui/skeleton';
 import { StatusChip } from '../../shared/ui/status-chip';
 
@@ -23,14 +20,11 @@ import { StatusChip } from '../../shared/ui/status-chip';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RouterLink,
-    MatFormFieldModule,
-    MatInputModule,
-    MatIconModule,
-    MatButtonModule,
     MatMenuModule,
     MatCheckboxModule,
     MatTableModule,
-    MatPaginatorModule,
+    Icon,
+    Pager,
     Skeleton,
     StatusChip,
     ClientStatusLabelPipe,
@@ -79,10 +73,5 @@ export class ClientsList {
     this.clientsService.statusFilter.set(
       current.includes(code) ? current.filter((c) => c !== code) : [...current, code],
     );
-  }
-
-  protected onPage(event: PageEvent): void {
-    this.clientsService.currentPage.set(event.pageIndex + 1);
-    this.clientsService.pageSize.set(event.pageSize);
   }
 }
