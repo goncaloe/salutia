@@ -80,7 +80,9 @@ cd backend
 mvn spring-boot:run
 
 # (opcional) popular a BD com dados fake
-mvn spring-boot:run -Dspring-boot.run.profiles=seed -Dspring-boot.run.arguments=--seed.count=50
+# nota: no Prompt de Comando / PowerShell do Windows, os argumentos -D têm de estar entre aspas,
+# caso contrário o mvn.cmd interpreta mal os pontos e dá "Unknown lifecycle phase"
+mvn spring-boot:run "-Dspring-boot.run.profiles=seed" "-Dspring-boot.run.arguments=--seed.count=50"
 
 # 3. Frontend (http://localhost:4200)
 cd frontend

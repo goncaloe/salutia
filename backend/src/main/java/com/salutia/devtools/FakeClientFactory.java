@@ -47,11 +47,13 @@ public class FakeClientFactory {
         client.setTotalClients((short) 1);
         client.setTotalPaying((short) 1);
         client.setPrice(randomPrice());
+        client.setCardId((long) (ThreadLocalRandom.current().nextInt(8) + 1));
         client.setHasCard(chance(0.90));
         client.setCardSent(chance(0.80));
         client.setAutoRenew(ThreadLocalRandom.current().nextBoolean());
         client.setNotes("");
         client.setCreatedAt(createdAt);
+        client.setEndAt(createdAt.plusYears(ThreadLocalRandom.current().nextInt(1, 4)));
         client.setStatus(chance(0.60) ?
             ClientStatus.ACTIVE.getCode() :
             chance(0.50) ? ClientStatus.PENDING.getCode() : ClientStatus.CANCELED.getCode());

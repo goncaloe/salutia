@@ -38,7 +38,7 @@ public class ClientsController {
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String search,
             @RequestParam(required = false) List<Short> statusCodes) {
-        return clientService.getClients(PageRequest.of(page, size, Sort.by("id")), search, statusCodes);
+        return clientService.getClients(PageRequest.of(page, size, Sort.by("id").descending()), search, statusCodes);
     }
 
     @GetMapping("/{id}")
