@@ -65,7 +65,6 @@ export interface ClientDetail {
   district: string | null;
   civilStatus: number | null;
   job: string | null;
-  paymentInterval: string | null;
   totalClients: number | null;
   totalPaying: number | null;
   price: number | null;
@@ -82,7 +81,6 @@ export interface ClientDetail {
 export interface ClientContractUpdate {
   agentId: number | null;
   price: number | null;
-  paymentInterval: string | null;
   cardSent: boolean;
   startAt: string | null;
   endAt: string | null;

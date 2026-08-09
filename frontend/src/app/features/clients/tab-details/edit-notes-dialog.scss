@@ -1,2 +1,15 @@
-// .field/.inp são globais (src/styles/_components.scss) — este ficheiro fica vazio de
-// propósito, continua referenciado por styleUrl.
+// .field/.inp são globais (src/styles/_components.scss); este ficheiro fica com o
+// que é mesmo específico do diálogo.
+
+// docs/design/assets/crm.css:603-604 (.modal__b/.modal__f) — padding no fundo do
+// conteúdo para não tocar na barra de ações, que replica o fundo/borda dessa barra.
+.mat-mdc-dialog-content {
+  padding-bottom: 14px;
+}
+
+.mat-mdc-dialog-actions {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 0 0 12px 12px;
+}

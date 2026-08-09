@@ -59,7 +59,6 @@ CREATE TABLE clients (
     district               VARCHAR(64) NOT NULL DEFAULT '',
     civil_status           SMALLINT    NOT NULL DEFAULT 0,
     job                    VARCHAR(24) NOT NULL DEFAULT '',
-    payment_interval       VARCHAR(2)  NOT NULL DEFAULT '',
     total_clients          SMALLINT    NOT NULL DEFAULT 0,
     total_paying           SMALLINT    NOT NULL DEFAULT 0,
     price                  NUMERIC(11, 2) NOT NULL DEFAULT 0,

@@ -7,13 +7,6 @@ import { ClientDetail, ClientsService } from '../../../services/clients-service'
 import { CLIENT_STATUS_FILTER_OPTIONS, CLIENT_STATUS_LABELS } from '../../../shared/client-status';
 import { DialogHeader } from '../../../shared/ui/dialog-header';
 
-const PAYMENT_INTERVAL_OPTIONS: { value: string; label: string }[] = [
-  { value: 'ME', label: 'Mensal' },
-  { value: 'TR', label: 'Trimestral' },
-  { value: 'SE', label: 'Semestral' },
-  { value: 'AN', label: 'Anual' },
-];
-
 function toDateInputValue(iso: string | null): string {
   return iso ? iso.slice(0, 10) : '';
 }
@@ -42,7 +35,6 @@ export class EditContractDialog {
   protected readonly saving = signal(false);
   protected readonly saveError = signal<string | null>(null);
 
-  protected readonly paymentIntervalOptions = PAYMENT_INTERVAL_OPTIONS;
   protected readonly statusOptions = CLIENT_STATUS_FILTER_OPTIONS.map((code) => ({
     value: code,
     label: CLIENT_STATUS_LABELS[code],
@@ -51,7 +43,6 @@ export class EditContractDialog {
   protected readonly form = this.fb.nonNullable.group({
     agentId: this.fb.control<number | null>(this.data.client.agentId),
     price: this.fb.control<number | null>(this.data.client.price),
-    paymentInterval: this.fb.nonNullable.control(this.data.client.paymentInterval ?? 'ME'),
     cardSent: this.fb.nonNullable.control(this.data.client.cardSent),
     startAt: this.fb.nonNullable.control(toDateInputValue(this.data.client.startAt)),
     endAt: this.fb.nonNullable.control(toDateInputValue(this.data.client.endAt)),
@@ -72,7 +63,6 @@ export class EditContractDialog {
       .updateContract(this.data.client.id, {
         agentId: value.agentId,
         price: value.price,
-        paymentInterval: value.paymentInterval,
         cardSent: value.cardSent,
         startAt: toOffsetDateTime(value.startAt),
         endAt: toOffsetDateTime(value.endAt),

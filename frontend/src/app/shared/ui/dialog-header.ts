@@ -49,6 +49,12 @@ import { Icon } from './icon';
       margin: 0;
       padding: 0;
       line-height: 1.3;
+
+      // hack de alinhamento de baseline do MDC (força height: 40px) — desnecessário aqui,
+      // a altura da linha já vem do próprio flex row.
+      &::before {
+        display: none;
+      }
     }
 
     button {

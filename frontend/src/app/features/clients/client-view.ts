@@ -9,7 +9,6 @@ import { ClientStatusBadgeVariantPipe, ClientStatusLabelPipe } from '../../share
 import { Avatar } from '../../shared/ui/avatar';
 import { Icon } from '../../shared/ui/icon';
 import { StatusChip } from '../../shared/ui/status-chip';
-import { annualValue, periodLabel } from './contract-math';
 import { EditContractDialog } from './tab-details/edit-contract-dialog';
 
 @Component({
@@ -44,13 +43,6 @@ export class ClientView {
   );
   protected readonly mainPersonName = computed(() => this.mainPerson()?.name ?? null);
   protected readonly headerInitials = computed(() => initials(this.mainPersonName()));
-
-  protected readonly annual = computed(() =>
-    annualValue(this.client()?.price ?? null, this.client()?.paymentInterval ?? null),
-  );
-  protected readonly periodLabel = computed(() =>
-    periodLabel(this.client()?.paymentInterval ?? null),
-  );
 
   protected readonly tabs = [
     { path: 'details', label: 'Detalhes' },

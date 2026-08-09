@@ -55,15 +55,11 @@
 
           <div class="money" style="margin-top: 16px">
             <div>
-              <div class="eyebrow">Valor anual do contrato</div>
-              <div class="money__v">{{ annual() | currency: 'EUR' }}</div>
+              <div class="eyebrow">Valor do contrato</div>
+              <div class="money__v">{{ c.price ?? 0 | currency: 'EUR' }}</div>
             </div>
             <span class="spacer"></span>
             <div class="money__calc">
-              <span
-                >{{ periodsPerYear() }} {{ periodLabel() }} ×
-                <b>{{ c.price ?? 0 | currency: 'EUR' }}</b></span
-              >
               <span class="muted">{{ c.totalPaying ?? 0 }} elementos pagantes</span>
             </div>
           </div>
@@ -125,6 +121,48 @@
     </div>
 
     <div class="stack-v">
+
+      <section class="card">
+        <div class="card__h">
+          <h2>Morada</h2>
+          <span class="right">
+            <button
+              class="btn btn--ghost btn--dashed btn--sm"
+              type="button"
+              (click)="openEditAddress(c)"
+            >
+              Editar
+            </button>
+          </span>
+        </div>
+        <div class="card__b facts facts--2">
+          <div class="fact">
+            <div class="eyebrow">Distrito</div>
+            <span class="fact__value">{{ c.district ?? '-' }}</span>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Concelho</div>
+            <span class="fact__value">{{ c.city ?? '-' }}</span>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Rua</div>
+            <span class="fact__value">{{ c.street ?? '-' }}</span>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Nº porta</div>
+            <span class="fact__value">{{ c.house ?? '-' }}</span>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Localidade</div>
+            <span class="fact__value">{{ c.location ?? '-' }}</span>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Código postal</div>
+            <span class="fact__value">{{ c.zipcode ?? '-' }}</span>
+          </div>
+        </div>
+      </section>
+
       <section class="card">
         <div class="card__h">
           <h2>Notas internas</h2>
@@ -210,46 +248,6 @@
         </div>
       </section>
 
-      <section class="card">
-        <div class="card__h">
-          <h2>Morada</h2>
-          <span class="right">
-            <button
-              class="btn btn--ghost btn--dashed btn--sm"
-              type="button"
-              (click)="openEditAddress(c)"
-            >
-              Editar
-            </button>
-          </span>
-        </div>
-        <div class="card__b facts facts--2">
-          <div class="fact">
-            <div class="eyebrow">Distrito</div>
-            <span class="fact__value">{{ c.district ?? '-' }}</span>
-          </div>
-          <div class="fact">
-            <div class="eyebrow">Concelho</div>
-            <span class="fact__value">{{ c.city ?? '-' }}</span>
-          </div>
-          <div class="fact">
-            <div class="eyebrow">Rua</div>
-            <span class="fact__value">{{ c.street ?? '-' }}</span>
-          </div>
-          <div class="fact">
-            <div class="eyebrow">Nº porta</div>
-            <span class="fact__value">{{ c.house ?? '-' }}</span>
-          </div>
-          <div class="fact">
-            <div class="eyebrow">Localidade</div>
-            <span class="fact__value">{{ c.location ?? '-' }}</span>
-          </div>
-          <div class="fact">
-            <div class="eyebrow">Código postal</div>
-            <span class="fact__value">{{ c.zipcode ?? '-' }}</span>
-          </div>
-        </div>
-      </section>
     </div>
   </div>
 }

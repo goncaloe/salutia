@@ -10,7 +10,6 @@ import { EditAddressDialog } from './edit-address-dialog';
 import { EditBankDialog } from './edit-bank-dialog';
 import { EditContractDialog } from './edit-contract-dialog';
 import { EditNotesDialog } from './edit-notes-dialog';
-import { annualValue, periodLabel, periodsPerYear } from '../contract-math';
 
 function toBeneficiary(p: ClientPerson): Beneficiary {
   return {
@@ -49,16 +48,6 @@ export class ClientDetailsTab {
       person,
       beneficiary: toBeneficiary(person),
     })),
-  );
-
-  protected readonly annual = computed(() =>
-    annualValue(this.client()?.price ?? null, this.client()?.paymentInterval ?? null),
-  );
-  protected readonly periodsPerYear = computed(() =>
-    periodsPerYear(this.client()?.paymentInterval ?? null),
-  );
-  protected readonly periodLabel = computed(() =>
-    periodLabel(this.client()?.paymentInterval ?? null),
   );
 
   protected openAddBeneficiary(clientId: number): void {

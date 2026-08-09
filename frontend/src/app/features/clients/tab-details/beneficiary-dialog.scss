@@ -2,4 +2,13 @@
 // que é mesmo específico do diálogo.
 .dialog-content {
   max-height: 70vh;
+  padding-bottom: 14px;
+}
+
+// docs/design/assets/crm.css:604 (.modal__f) — mesmo fundo/borda da barra de ações do modal.
+.mat-mdc-dialog-actions {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 0 0 12px 12px;
 }

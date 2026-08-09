@@ -46,13 +46,17 @@
       </label>
 
       <label class="field">
-        <span>Nº Cartão de Cidadão</span>
+        <span>Nº Identificação</span>
         <input class="inp" formControlName="identNumber" />
       </label>
 
       <label class="field">
         <span>Tipo de Identificação</span>
-        <input class="inp" type="number" formControlName="identType" />
+        <select class="inp" formControlName="identType">
+          @for (option of identTypeOptions; track option.value) {
+            <option [value]="option.value">{{ option.label }}</option>
+          }
+        </select>
       </label>
 
       <label class="row">

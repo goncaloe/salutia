@@ -74,9 +74,6 @@ public class Client {
     @Column(name = "job")
     private String job;
 
-    @Column(name = "payment_interval")
-    private String paymentInterval;
-
     @Column(name = "total_clients")
     private Short totalClients;
 

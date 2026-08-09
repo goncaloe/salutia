@@ -14,15 +14,6 @@
       </label>
 
       <label class="field">
-        <span>Intervalo</span>
-        <select class="inp" formControlName="paymentInterval">
-          @for (option of paymentIntervalOptions; track option.value) {
-            <option [value]="option.value">{{ option.label }}</option>
-          }
-        </select>
-      </label>
-
-      <label class="field">
         <span>Estado</span>
         <select class="inp" formControlName="status">
           @for (option of statusOptions; track option.value) {

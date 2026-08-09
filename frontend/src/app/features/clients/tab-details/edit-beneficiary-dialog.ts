@@ -12,6 +12,14 @@ const GENDER_OPTIONS: { value: string; label: string }[] = [
   { value: 'F', label: 'Feminino' },
 ];
 
+const IDENT_TYPE_OPTIONS: { value: number | null; label: string }[] = [
+  { value: null, label: 'Não especificado' },
+  { value: 1, label: 'Cartão do Cidadão' },
+  { value: 2, label: 'Bilhete de Identidade' },
+  { value: 3, label: 'Passaporte' },
+  { value: 4, label: 'Título de Residência' },
+];
+
 function toDateInputValue(iso: string | null): string {
   return iso ? iso.slice(0, 10) : '';
 }
@@ -38,6 +46,7 @@ export class EditBeneficiaryDialog {
   protected readonly saveError = signal<string | null>(null);
 
   protected readonly genderOptions = GENDER_OPTIONS;
+  protected readonly identTypeOptions = IDENT_TYPE_OPTIONS;
 
   protected readonly form = this.fb.nonNullable.group({
     name: this.fb.control<string | null>(this.data.person.name),

@@ -12,7 +12,6 @@ public class ClientContractDto {
 
     private Long agentId;
     private BigDecimal price;
-    private String paymentInterval;
     private boolean cardSent;
     private OffsetDateTime startAt;
     private OffsetDateTime endAt;

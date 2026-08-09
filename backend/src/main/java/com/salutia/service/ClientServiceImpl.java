@@ -83,7 +83,6 @@ public class ClientServiceImpl implements ClientService {
                 client.getDistrict(),
                 client.getCivilStatus(),
                 client.getJob(),
-                client.getPaymentInterval(),
                 client.getTotalClients(),
                 client.getTotalPaying(),
                 client.getPrice(),
@@ -105,7 +104,6 @@ public class ClientServiceImpl implements ClientService {
 
         client.setAgentId(dto.getAgentId());
         client.setPrice(dto.getPrice());
-        client.setPaymentInterval(dto.getPaymentInterval());
         client.setCardSent(dto.isCardSent());
         client.setStartAt(dto.getStartAt());
         client.setEndAt(dto.getEndAt());

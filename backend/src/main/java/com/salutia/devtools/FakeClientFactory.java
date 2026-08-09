@@ -22,7 +22,6 @@ import net.datafaker.Faker;
 public class FakeClientFactory {
 
     private static final String[] EMAIL_DOMAINS = {"gmail.com", "hotmail.com", "outlook.pt", "sapo.pt"};
-    private static final String[] PAYMENT_INTERVALS = {"ME", "TR", "SE", "AN"};
     private static final char[] MOBILE_SECOND_DIGITS = {'1', '2', '3', '6'};
     private static final String[] JOBS = {
             "Professor", "Enfermeiro(a)", "Engenheiro(a)", "Advogado(a)", "Motorista",
@@ -52,7 +51,6 @@ public class FakeClientFactory {
         client.setDistrict(faker.address().state());
         client.setCivilStatus((short) (ThreadLocalRandom.current().nextInt(5) + 1));
         client.setJob(pick(JOBS));
-        client.setPaymentInterval(pick(PAYMENT_INTERVALS));
         client.setTotalClients((short) 1);
         client.setTotalPaying((short) 1);
         client.setPrice(randomPrice());
