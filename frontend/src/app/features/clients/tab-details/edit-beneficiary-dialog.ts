@@ -49,13 +49,6 @@ export class EditBeneficiaryDialog {
     identNumber: this.fb.control<string | null>(this.data.person.identNumber),
     nif: this.fb.control<string | null>(this.data.person.nif),
     phone: this.fb.control<string | null>(this.data.person.phone),
-    zipcode: this.fb.control<string | null>(this.data.person.zipcode),
-    zipcode2: this.fb.control<string | null>(this.data.person.zipcode2),
-    street: this.fb.control<string | null>(this.data.person.street),
-    house: this.fb.control<string | null>(this.data.person.house),
-    location: this.fb.control<string | null>(this.data.person.location),
-    city: this.fb.control<string | null>(this.data.person.city),
-    district: this.fb.control<string | null>(this.data.person.district),
     active: this.fb.nonNullable.control(this.data.person.status === 1),
   });
 
@@ -79,13 +72,6 @@ export class EditBeneficiaryDialog {
         identNumber: value.identNumber,
         nif: value.nif,
         phone: value.phone,
-        zipcode: value.zipcode,
-        zipcode2: value.zipcode2,
-        street: value.street,
-        house: value.house,
-        location: value.location,
-        city: value.city,
-        district: value.district,
         status: value.active ? 1 : 0,
       })
       .subscribe({

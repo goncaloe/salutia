@@ -1,0 +1,52 @@
+<app-dialog-header>Editar Morada</app-dialog-header>
+
+<form [formGroup]="form" (ngSubmit)="saveAddress()">
+  <mat-dialog-content class="dialog-content">
+    <div class="grid g-2">
+      <label class="field">
+        <span>Distrito</span>
+        <input class="inp" formControlName="district" />
+      </label>
+
+      <label class="field">
+        <span>Concelho</span>
+        <input class="inp" formControlName="city" />
+      </label>
+
+      <label class="field">
+        <span>Rua</span>
+        <input class="inp" formControlName="street" />
+      </label>
+
+      <label class="field">
+        <span>Nº Porta</span>
+        <input class="inp" formControlName="house" />
+      </label>
+
+      <label class="field">
+        <span>Localidade</span>
+        <input class="inp" formControlName="location" />
+      </label>
+
+      <label class="field">
+        <span>Código Postal</span>
+        <input class="inp" formControlName="zipcode" />
+      </label>
+    </div>
+
+    @if (saveError(); as err) {
+      <p class="err" style="margin-top: 10px">{{ err }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancelar</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      @if (saving()) {
+        A gravar...
+      } @else {
+        Guardar
+      }
+    </button>
+  </mat-dialog-actions>
+</form>

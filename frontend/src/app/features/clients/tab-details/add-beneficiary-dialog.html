@@ -66,44 +66,6 @@
       </label>
     </div>
 
-    <div class="section-label">Morada</div>
-    <div class="grid g-3">
-      <label class="field">
-        <span>Morada</span>
-        <input class="inp" formControlName="street" />
-      </label>
-
-      <label class="field">
-        <span>Nº Porta</span>
-        <input class="inp" formControlName="house" />
-      </label>
-
-      <label class="field">
-        <span>Código Postal</span>
-        <input class="inp" formControlName="zipcode" />
-      </label>
-
-      <label class="field">
-        <span>Código Postal (Localidade)</span>
-        <input class="inp" formControlName="zipcode2" />
-      </label>
-
-      <label class="field">
-        <span>Cidade</span>
-        <input class="inp" formControlName="city" />
-      </label>
-
-      <label class="field">
-        <span>Localidade</span>
-        <input class="inp" formControlName="location" />
-      </label>
-
-      <label class="field">
-        <span>Distrito</span>
-        <input class="inp" formControlName="district" />
-      </label>
-    </div>
-
     @if (saveError(); as err) {
       <p class="err" style="margin-top: 10px">{{ err }}</p>
     }

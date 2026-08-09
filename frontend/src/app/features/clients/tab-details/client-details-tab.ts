@@ -6,7 +6,7 @@ import { ClientDetail, ClientPerson, ClientsService } from '../../../services/cl
 import { Skeleton } from '../../../shared/ui/skeleton';
 import { AddBeneficiaryDialog } from './add-beneficiary-dialog';
 import { Beneficiary, BeneficiaryItem } from './beneficiary-item';
-import { EditBeneficiaryDialog } from './edit-beneficiary-dialog';
+import { EditAddressDialog } from './edit-address-dialog';
 import { EditContractDialog } from './edit-contract-dialog';
 import { EditNotesDialog } from './edit-notes-dialog';
 import { annualValue, periodLabel, periodsPerYear } from '../contract-math';
@@ -42,10 +42,6 @@ export class ClientDetailsTab {
   protected readonly client = this.clientsService.client;
   protected readonly isLoading = this.clientsService.isClientLoading;
   protected readonly error = this.clientsService.clientError;
-
-  protected readonly mainPerson = computed(
-    () => this.client()?.persons.find((p) => p.main) ?? null,
-  );
 
   protected readonly beneficiaryItems = computed(() =>
     (this.client()?.persons ?? []).map((person) => ({
@@ -88,10 +84,10 @@ export class ClientDetailsTab {
     });
   }
 
-  protected openEditAddress(clientId: number, person: ClientPerson): void {
-    this.matDialog.open(EditBeneficiaryDialog, {
-      data: { clientId, person },
-      width: '700px',
+  protected openEditAddress(client: ClientDetail): void {
+    this.matDialog.open(EditAddressDialog, {
+      data: { client },
+      width: '560px',
       maxWidth: '90vw',
     });
   }

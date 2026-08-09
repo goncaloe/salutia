@@ -47,6 +47,27 @@ public class Client {
     @Column(name = "nib")
     private String nib;
 
+    @Column(name = "zipcode")
+    private String zipcode;
+
+    @Column(name = "zipcode2")
+    private String zipcode2;
+
+    @Column(name = "street")
+    private String street;
+
+    @Column(name = "house")
+    private String house;
+
+    @Column(name = "location")
+    private String location;
+
+    @Column(name = "city")
+    private String city;
+
+    @Column(name = "district")
+    private String district;
+
     @Column(name = "civil_status")
     private Short civilStatus;
 

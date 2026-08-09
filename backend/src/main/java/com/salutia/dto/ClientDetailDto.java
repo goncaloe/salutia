@@ -17,6 +17,13 @@ public class ClientDetailDto {
     private final String bankName;
     private final String bankBranch;
     private final String nib;
+    private final String zipcode;
+    private final String zipcode2;
+    private final String street;
+    private final String house;
+    private final String location;
+    private final String city;
+    private final String district;
     private final Short civilStatus;
     private final String job;
     private final String paymentInterval;
@@ -33,8 +40,9 @@ public class ClientDetailDto {
     private final List<PersonDto> persons;
 
     public ClientDetailDto(Long id, Long agentId, OffsetDateTime startAt, OffsetDateTime endAt,
-            String bankHolder, String bankName, String bankBranch, String nib, Short civilStatus, String job,
-            String paymentInterval, Short totalClients, Short totalPaying, BigDecimal price,
+            String bankHolder, String bankName, String bankBranch, String nib, String zipcode, String zipcode2,
+            String street, String house, String location, String city, String district, Short civilStatus,
+            String job, String paymentInterval, Short totalClients, Short totalPaying, BigDecimal price,
             boolean hasCard, boolean cardSent, boolean autoRenew, String notes,
             OffsetDateTime createdAt, Short status, ClientCardDto card, List<PersonDto> persons) {
         this.id = id;
@@ -45,6 +53,13 @@ public class ClientDetailDto {
         this.bankName = bankName;
         this.bankBranch = bankBranch;
         this.nib = nib;
+        this.zipcode = zipcode;
+        this.zipcode2 = zipcode2;
+        this.street = street;
+        this.house = house;
+        this.location = location;
+        this.city = city;
+        this.district = district;
         this.civilStatus = civilStatus;
         this.job = job;
         this.paymentInterval = paymentInterval;

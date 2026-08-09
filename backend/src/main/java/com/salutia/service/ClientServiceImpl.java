@@ -17,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.salutia.domain.Card;
 import com.salutia.domain.Client;
 import com.salutia.domain.ClientPerson;
+import com.salutia.dto.ClientAddressDto;
 import com.salutia.dto.ClientCardDto;
 import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
@@ -72,6 +73,13 @@ public class ClientServiceImpl implements ClientService {
                 client.getBankName(),
                 client.getBankBranch(),
                 client.getNib(),
+                client.getZipcode(),
+                client.getZipcode2(),
+                client.getStreet(),
+                client.getHouse(),
+                client.getLocation(),
+                client.getCity(),
+                client.getDistrict(),
                 client.getCivilStatus(),
                 client.getJob(),
                 client.getPaymentInterval(),
@@ -134,13 +142,6 @@ public class ClientServiceImpl implements ClientService {
         person.setName(dto.getName());
         person.setEmail(dto.getEmail());
         person.setCardNumber(parseCardNumber(dto.getCardNumber()));
-        person.setZipcode(dto.getZipcode());
-        person.setZipcode2(dto.getZipcode2());
-        person.setStreet(dto.getStreet());
-        person.setHouse(dto.getHouse());
-        person.setLocation(dto.getLocation());
-        person.setCity(dto.getCity());
-        person.setDistrict(dto.getDistrict());
         person.setGender(dto.getGender());
         person.setBirthDate(dto.getBirthDate());
         person.setIdentType(dto.getIdentType());
@@ -171,13 +172,6 @@ public class ClientServiceImpl implements ClientService {
         person.setName(dto.getName());
         person.setEmail(dto.getEmail());
         person.setCardNumber(parseCardNumber(dto.getCardNumber()));
-        person.setZipcode(dto.getZipcode());
-        person.setZipcode2(dto.getZipcode2());
-        person.setStreet(dto.getStreet());
-        person.setHouse(dto.getHouse());
-        person.setLocation(dto.getLocation());
-        person.setCity(dto.getCity());
-        person.setDistrict(dto.getDistrict());
         person.setGender(dto.getGender());
         person.setBirthDate(dto.getBirthDate());
         person.setIdentType(dto.getIdentType());
@@ -190,6 +184,24 @@ public class ClientServiceImpl implements ClientService {
 
         List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(clientId);
         return toDetailDto(client, persons);
+    }
+
+    @Override
+    @Transactional
+    public ClientDetailDto updateAddress(Long clientId, ClientAddressDto dto) {
+        Client client = clientRepository.findByIdWithCard(clientId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
+
+        client.setStreet(dto.getStreet());
+        client.setHouse(dto.getHouse());
+        client.setZipcode(dto.getZipcode());
+        client.setCity(dto.getCity());
+        client.setLocation(dto.getLocation());
+        client.setDistrict(dto.getDistrict());
+
+        Client saved = clientRepository.save(client);
+        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(clientId);
+        return toDetailDto(saved, persons);
     }
 
     private Long parseCardNumber(String cardNumber) {
@@ -210,13 +222,6 @@ public class ClientServiceImpl implements ClientService {
                 person.getName(),
                 person.getEmail(),
                 person.getCardNumber() != null ? person.getCardNumber().toString() : null,
-                person.getZipcode(),
-                person.getZipcode2(),
-                person.getStreet(),
-                person.getHouse(),
-                person.getLocation(),
-                person.getCity(),
-                person.getDistrict(),
                 person.getGender(),
                 person.getBirthDate(),
                 person.getIdentType(),

@@ -36,13 +36,6 @@ export interface ClientPerson {
   name: string | null;
   email: string | null;
   cardNumber: string | null;
-  zipcode: string | null;
-  zipcode2: string | null;
-  street: string | null;
-  house: string | null;
-  location: string | null;
-  city: string | null;
-  district: string | null;
   gender: string | null;
   birthDate: string | null;
   identType: number | null;
@@ -63,6 +56,13 @@ export interface ClientDetail {
   bankName: string | null;
   bankBranch: string | null;
   nib: string | null;
+  zipcode: string | null;
+  zipcode2: string | null;
+  street: string | null;
+  house: string | null;
+  location: string | null;
+  city: string | null;
+  district: string | null;
   civilStatus: number | null;
   job: string | null;
   paymentInterval: string | null;
@@ -94,13 +94,6 @@ export interface ClientPersonUpdate {
   name: string | null;
   email: string | null;
   cardNumber: string | null;
-  zipcode: string | null;
-  zipcode2: string | null;
-  street: string | null;
-  house: string | null;
-  location: string | null;
-  city: string | null;
-  district: string | null;
   gender: string | null;
   birthDate: string | null;
   identType: number | null;
@@ -114,13 +107,6 @@ export interface ClientPersonCreate {
   name: string | null;
   email: string | null;
   cardNumber: string | null;
-  zipcode: string | null;
-  zipcode2: string | null;
-  street: string | null;
-  house: string | null;
-  location: string | null;
-  city: string | null;
-  district: string | null;
   gender: string | null;
   birthDate: string | null;
   identType: number | null;
@@ -129,6 +115,15 @@ export interface ClientPersonCreate {
   phone: string | null;
   paying: boolean;
   status: number | null;
+}
+
+export interface ClientAddressUpdate {
+  street: string;
+  house: string;
+  zipcode: string;
+  city: string;
+  location: string;
+  district: string;
 }
 
 // TODO: mover para environment.ts quando essa infra existir no projeto
@@ -206,6 +201,12 @@ export class ClientsService {
   createPerson(clientId: number, payload: ClientPersonCreate): Observable<ClientDetail> {
     return this.http
       .post<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/persons`, payload)
+      .pipe(tap((updated) => this.clientDetail.set(updated)));
+  }
+
+  updateAddress(clientId: number, payload: ClientAddressUpdate): Observable<ClientDetail> {
+    return this.http
+      .put<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/address`, payload)
       .pipe(tap((updated) => this.clientDetail.set(updated)));
   }
 

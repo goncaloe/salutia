@@ -12,13 +12,6 @@ public class PersonCreateDto {
     private String name;
     private String email;
     private String cardNumber;
-    private String zipcode;
-    private String zipcode2;
-    private String street;
-    private String house;
-    private String location;
-    private String city;
-    private String district;
     private String gender;
     private LocalDate birthDate;
     private Short identType;

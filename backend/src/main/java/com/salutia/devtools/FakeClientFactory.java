@@ -35,12 +35,21 @@ public class FakeClientFactory {
     private final AtomicLong usernameSequence = new AtomicLong(System.currentTimeMillis() % 1_000_000);
 
     public Client newClient(OffsetDateTime createdAt, String bankHolder) {
+        String city = faker.address().city();
+
         Client client = new Client();
         client.setStartAt(createdAt);
         client.setBankHolder(bankHolder);
         client.setBankName("Caixa Geral de Depósitos");
         client.setBankBranch("Lisboa");
         client.setNib(randomNib());
+        client.setZipcode(randomZipcode());
+        client.setZipcode2(truncate(faker.address().city(), 32));
+        client.setStreet(faker.address().streetName());
+        client.setHouse(String.valueOf(ThreadLocalRandom.current().nextInt(1, 250)));
+        client.setLocation(city);
+        client.setCity(city);
+        client.setDistrict(faker.address().state());
         client.setCivilStatus((short) (ThreadLocalRandom.current().nextInt(5) + 1));
         client.setJob(pick(JOBS));
         client.setPaymentInterval(pick(PAYMENT_INTERVALS));
@@ -64,7 +73,6 @@ public class FakeClientFactory {
         String firstName = faker.name().firstName();
         String lastName = faker.name().lastName();
         String username = slugify(firstName) + "." + slugify(lastName) + usernameSequence.incrementAndGet();
-        String city = faker.address().city();
 
         ClientPerson person = new ClientPerson();
         person.setClientId(clientId);
@@ -78,13 +86,6 @@ public class FakeClientFactory {
         person.setIdentType((short) (ThreadLocalRandom.current().nextInt(3) + 1));
         person.setIdentNumber(faker.number().digits(9));
         person.setNif(faker.idNumber().valid());
-        person.setZipcode(randomZipcode());
-        person.setZipcode2(truncate(faker.address().city(), 32));
-        person.setStreet(faker.address().streetName());
-        person.setHouse(String.valueOf(ThreadLocalRandom.current().nextInt(1, 250)));
-        person.setLocation(city);
-        person.setCity(city);
-        person.setDistrict(faker.address().state());
         person.setPhone(randomMobilePhone());
         person.setPaying(main || chance(0.85));
         person.setStatus(chance(0.90) ? (short) 1 : (short) 0);

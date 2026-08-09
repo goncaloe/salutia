@@ -214,41 +214,39 @@
         <div class="card__h">
           <h2>Morada</h2>
           <span class="right">
-            @if (mainPerson(); as mp) {
-              <button
-                class="btn btn--ghost btn--dashed btn--sm"
-                type="button"
-                (click)="openEditAddress(c.id, mp)"
-              >
-                Editar
-              </button>
-            }
+            <button
+              class="btn btn--ghost btn--dashed btn--sm"
+              type="button"
+              (click)="openEditAddress(c)"
+            >
+              Editar
+            </button>
           </span>
         </div>
         <div class="card__b facts facts--2">
           <div class="fact">
             <div class="eyebrow">Distrito</div>
-            <span class="fact__value">{{ mainPerson()?.district ?? '-' }}</span>
+            <span class="fact__value">{{ c.district ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">Concelho</div>
-            <span class="fact__value">{{ mainPerson()?.city ?? '-' }}</span>
+            <span class="fact__value">{{ c.city ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">Rua</div>
-            <span class="fact__value">{{ mainPerson()?.street ?? '-' }}</span>
+            <span class="fact__value">{{ c.street ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">Nº porta</div>
-            <span class="fact__value">{{ mainPerson()?.house ?? '-' }}</span>
+            <span class="fact__value">{{ c.house ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">Localidade</div>
-            <span class="fact__value">{{ mainPerson()?.location ?? '-' }}</span>
+            <span class="fact__value">{{ c.location ?? '-' }}</span>
           </div>
           <div class="fact">
             <div class="eyebrow">Código postal</div>
-            <span class="fact__value">{{ mainPerson()?.zipcode ?? '-' }}</span>
+            <span class="fact__value">{{ c.zipcode ?? '-' }}</span>
           </div>
         </div>
       </section>
