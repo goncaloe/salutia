@@ -7,6 +7,7 @@ import { Skeleton } from '../../../shared/ui/skeleton';
 import { AddBeneficiaryDialog } from './add-beneficiary-dialog';
 import { Beneficiary, BeneficiaryItem } from './beneficiary-item';
 import { EditAddressDialog } from './edit-address-dialog';
+import { EditBankDialog } from './edit-bank-dialog';
 import { EditContractDialog } from './edit-contract-dialog';
 import { EditNotesDialog } from './edit-notes-dialog';
 import { annualValue, periodLabel, periodsPerYear } from '../contract-math';
@@ -88,6 +89,14 @@ export class ClientDetailsTab {
     this.matDialog.open(EditAddressDialog, {
       data: { client },
       width: '560px',
+      maxWidth: '90vw',
+    });
+  }
+
+  protected openEditBank(client: ClientDetail): void {
+    this.matDialog.open(EditBankDialog, {
+      data: { client },
+      width: '480px',
       maxWidth: '90vw',
     });
   }

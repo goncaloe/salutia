@@ -18,6 +18,7 @@ import com.salutia.domain.Card;
 import com.salutia.domain.Client;
 import com.salutia.domain.ClientPerson;
 import com.salutia.dto.ClientAddressDto;
+import com.salutia.dto.ClientBankDto;
 import com.salutia.dto.ClientCardDto;
 import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
@@ -198,6 +199,21 @@ public class ClientServiceImpl implements ClientService {
         client.setCity(dto.getCity());
         client.setLocation(dto.getLocation());
         client.setDistrict(dto.getDistrict());
+
+        Client saved = clientRepository.save(client);
+        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(clientId);
+        return toDetailDto(saved, persons);
+    }
+
+    @Override
+    @Transactional
+    public ClientDetailDto updateBank(Long clientId, ClientBankDto dto) {
+        Client client = clientRepository.findByIdWithCard(clientId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
+
+        client.setBankHolder(dto.getBankHolder());
+        client.setBankName(dto.getBankName());
+        client.setNib(dto.getNib());
 
         Client saved = clientRepository.save(client);
         List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(clientId);

@@ -126,6 +126,12 @@ export interface ClientAddressUpdate {
   district: string;
 }
 
+export interface ClientBankUpdate {
+  bankHolder: string;
+  bankName: string;
+  nib: string;
+}
+
 // TODO: mover para environment.ts quando essa infra existir no projeto
 const CLIENTS_API_URL = 'http://localhost:8080/api/clients';
 
@@ -207,6 +213,12 @@ export class ClientsService {
   updateAddress(clientId: number, payload: ClientAddressUpdate): Observable<ClientDetail> {
     return this.http
       .put<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/address`, payload)
+      .pipe(tap((updated) => this.clientDetail.set(updated)));
+  }
+
+  updateBank(clientId: number, payload: ClientBankUpdate): Observable<ClientDetail> {
+    return this.http
+      .put<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/bank`, payload)
       .pipe(tap((updated) => this.clientDetail.set(updated)));
   }
 

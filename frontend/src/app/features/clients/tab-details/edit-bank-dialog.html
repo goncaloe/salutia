@@ -1,0 +1,37 @@
+<app-dialog-header>Editar Dados Bancários</app-dialog-header>
+
+<form [formGroup]="form" (ngSubmit)="saveBank()">
+  <mat-dialog-content class="dialog-content">
+    <div class="stack-v" style="gap: 13px">
+      <label class="field">
+        <span>Titular</span>
+        <input class="inp" formControlName="bankHolder" />
+      </label>
+
+      <label class="field">
+        <span>Nome do banco</span>
+        <input class="inp" formControlName="bankName" />
+      </label>
+
+      <label class="field">
+        <span>NIB</span>
+        <input class="inp mono" formControlName="nib" />
+      </label>
+    </div>
+
+    @if (saveError(); as err) {
+      <p class="err" style="margin-top: 10px">{{ err }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancelar</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      @if (saving()) {
+        A gravar...
+      } @else {
+        Guardar
+      }
+    </button>
+  </mat-dialog-actions>
+</form>
