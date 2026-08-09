@@ -5,6 +5,7 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 
 import { ClientDetail, ClientsService } from '../../../services/clients-service';
 import { CLIENT_STATUS_FILTER_OPTIONS, CLIENT_STATUS_LABELS } from '../../../shared/client-status';
+import { DialogHeader } from '../../../shared/ui/dialog-header';
 
 const PAYMENT_INTERVAL_OPTIONS: { value: string; label: string }[] = [
   { value: 'ME', label: 'Mensal' },
@@ -27,7 +28,7 @@ export interface EditContractDialogData {
 
 @Component({
   selector: 'app-edit-contract-dialog',
-  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule, DialogHeader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './edit-contract-dialog.html',
   styleUrl: './edit-contract-dialog.scss',

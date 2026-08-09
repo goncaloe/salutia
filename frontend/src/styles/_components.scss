@@ -118,6 +118,12 @@
   }
 }
 
+// marca visualmente os botões que abrem um mat-dialog.
+.btn--dashed {
+  border-style: dashed;
+  border-color: var(--border-str);
+}
+
 .btn--sm {
   height: 24px;
   padding: 0 7px;
@@ -595,6 +601,10 @@ select.inp {
   .num-c {
     text-align: right;
     font-variant-numeric: tabular-nums;
+  }
+
+  .center-c {
+    text-align: center;
   }
 
   .rowlink {

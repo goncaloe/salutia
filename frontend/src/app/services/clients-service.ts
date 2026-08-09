@@ -3,6 +3,8 @@ import { HttpClient, httpResource } from '@angular/common/http';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Observable, debounceTime, distinctUntilChanged, tap } from 'rxjs';
 
+import { PAGE_SIZE } from '../shared/ui/pager';
+
 export interface Client {
   id: number;
   mainPersonName: string | null;
@@ -137,7 +139,6 @@ export class ClientsService {
   private readonly http = inject(HttpClient);
 
   readonly currentPage = signal(1);
-  readonly pageSize = signal(10);
   readonly searchTerm = signal('');
   readonly statusFilter = signal<number[]>([]);
 
@@ -150,7 +151,7 @@ export class ClientsService {
     () => {
       const params = new URLSearchParams({
         page: String(this.currentPage() - 1),
-        size: String(this.pageSize()),
+        size: String(PAGE_SIZE),
       });
       const search = this.debouncedSearchTerm().trim();
       if (search) {
@@ -186,7 +187,7 @@ export class ClientsService {
       .pipe(tap((updated) => this.clientDetail.set(updated)));
   }
 
-  updateNotes(id: number, notes: string | null): Observable<ClientDetail> {
+  updateNotes(id: number, notes: string): Observable<ClientDetail> {
     return this.http
       .put<ClientDetail>(`${CLIENTS_API_URL}/${id}/notes`, { notes })
       .pipe(tap((updated) => this.clientDetail.set(updated)));

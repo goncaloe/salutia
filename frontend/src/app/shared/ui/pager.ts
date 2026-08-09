@@ -4,14 +4,17 @@ import { Icon } from './icon';
 
 const ELLIPSIS = '…';
 
+/** Número fixo de itens por página, em toda a aplicação — sem opção de o utilizador alterar. */
+export const PAGE_SIZE = 20;
+
 /**
  * Barra de paginação partilhada — markup e comportamento de docs/design/assets/crm.js:714-743.
  * Os estilos (.pager*) são globais, em src/styles/_components.scss.
  *
- * `page` e `pageSize` são two-way: ligam-se directamente aos signals do serviço, sem
- * adaptação — repara que se liga o signal, não o seu valor.
+ * `page` é two-way: liga-se directamente ao signal do serviço, sem adaptação — repara que
+ * se liga o signal, não o seu valor.
  *
- *     <app-pager [(page)]="currentPage" [(pageSize)]="pageSize" [total]="totalItems()" unit="clientes" />
+ *     <app-pager [(page)]="currentPage" [total]="totalItems()" unit="clientes" />
  */
 @Component({
   selector: 'app-pager',
@@ -20,22 +23,7 @@ const ELLIPSIS = '…';
   host: { class: 'pager' },
   template: `
     <div class="pager__side">
-      @if (pageSizeOptions().length > 0) {
-        <label class="row" style="gap: 5px">
-          Itens por página
-          <select
-            class="inp"
-            style="height: 24px; width: 62px; font-size: 12px"
-            (change)="onPageSizeChange($event)"
-          >
-            <!-- [selected] em cada opção, e não [value] no select: o select é recriado a
-                 cada refetch e perderia a selecção se dependesse do valor do elemento pai. -->
-            @for (n of pageSizeOptions(); track n) {
-              <option [value]="n" [selected]="n === pageSize()">{{ n }}</option>
-            }
-          </select>
-        </label>
-      }
+      <span>Página {{ page() }} de {{ totalPages() }}</span>
     </div>
 
     <nav class="pager__n" aria-label="Paginação">
@@ -72,31 +60,18 @@ const ELLIPSIS = '…';
     </nav>
 
     <div class="pager__side pager__side--end">
-      <span aria-live="polite">
-        <b>{{ rangeFrom() }}–{{ rangeTo() }}</b> de {{ total() }} {{ unit() }}
-      </span>
+      <span aria-live="polite">{{ total() }} {{ unit() }}</span>
     </div>
   `,
 })
 export class Pager {
   /** Página actual, 1-based (o backend é 0-based; a conversão é do serviço). */
   readonly page = model.required<number>();
-  readonly pageSize = model.required<number>();
   readonly total = input.required<number>();
-  /** Uma lista vazia esconde o seletor de tamanho, mantendo o resto centrado. */
-  readonly pageSizeOptions = input<readonly number[]>([10, 25, 50]);
   readonly unit = input('registos');
 
   protected readonly totalPages = computed(() =>
-    Math.max(1, Math.ceil(this.total() / this.pageSize())),
-  );
-
-  protected readonly rangeFrom = computed(() =>
-    this.total() === 0 ? 0 : (this.page() - 1) * this.pageSize() + 1,
-  );
-
-  protected readonly rangeTo = computed(() =>
-    Math.min(this.total(), this.page() * this.pageSize()),
+    Math.max(1, Math.ceil(this.total() / PAGE_SIZE)),
   );
 
   // páginas próximas da actual + primeira/última, com "…" a preencher os saltos
@@ -120,10 +95,5 @@ export class Pager {
       return;
     }
     this.page.set(page);
-  }
-
-  protected onPageSizeChange(event: Event): void {
-    this.pageSize.set(Number((event.target as HTMLSelectElement).value));
-    this.page.set(1);
   }
 }

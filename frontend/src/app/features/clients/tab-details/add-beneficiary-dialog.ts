@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 import { ClientsService } from '../../../services/clients-service';
+import { DialogHeader } from '../../../shared/ui/dialog-header';
 
 const GENDER_OPTIONS: { value: string; label: string }[] = [
   { value: '', label: 'Não especificado' },
@@ -17,7 +18,7 @@ export interface AddBeneficiaryDialogData {
 
 @Component({
   selector: 'app-add-beneficiary-dialog',
-  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule, DialogHeader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './add-beneficiary-dialog.html',
   styleUrl: './beneficiary-dialog.scss',

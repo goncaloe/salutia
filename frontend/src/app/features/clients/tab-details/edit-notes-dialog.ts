@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 import { ClientDetail, ClientsService } from '../../../services/clients-service';
+import { DialogHeader } from '../../../shared/ui/dialog-header';
 
 export interface EditNotesDialogData {
   client: ClientDetail;
@@ -11,7 +12,7 @@ export interface EditNotesDialogData {
 
 @Component({
   selector: 'app-edit-notes-dialog',
-  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule, DialogHeader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './edit-notes-dialog.html',
   styleUrl: './edit-notes-dialog.scss',
@@ -35,7 +36,7 @@ export class EditNotesDialog {
     this.saving.set(true);
     this.saveError.set(null);
 
-    this.clientsService.updateNotes(this.data.client.id, value.notes || null).subscribe({
+    this.clientsService.updateNotes(this.data.client.id, value.notes).subscribe({
       next: () => {
         this.saving.set(false);
         this.dialogRef.close();

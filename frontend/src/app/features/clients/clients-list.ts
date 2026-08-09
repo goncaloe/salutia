@@ -41,7 +41,6 @@ export class ClientsList {
   protected readonly error = this.clientsService.error;
   protected readonly totalItems = this.clientsService.totalItems;
   protected readonly currentPage = this.clientsService.currentPage;
-  protected readonly pageSize = this.clientsService.pageSize;
   protected readonly searchTerm = this.clientsService.searchTerm;
   protected readonly statusFilter = this.clientsService.statusFilter;
   protected readonly statusFilterOptions = CLIENT_STATUS_FILTER_OPTIONS;

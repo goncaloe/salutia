@@ -13,7 +13,11 @@
         <div class="card__h">
           <h2>Contrato</h2>
           <span class="right">
-            <button class="btn btn--ghost btn--sm" type="button" (click)="openEditContract(c)">
+            <button
+              class="btn btn--ghost btn--dashed btn--sm"
+              type="button"
+              (click)="openEditContract(c)"
+            >
               Editar
             </button>
           </span>
@@ -99,7 +103,11 @@
         <div class="card__h">
           <h2>Beneficiários</h2>
           <span class="right">
-            <button class="btn btn--sm" type="button" (click)="openAddBeneficiary(c.id)">
+            <button
+              class="btn btn--ghost btn--dashed btn--sm"
+              type="button"
+              (click)="openAddBeneficiary(c.id)"
+            >
               Adicionar Beneficiário
             </button>
           </span>
@@ -121,12 +129,16 @@
         <div class="card__h">
           <h2>Notas internas</h2>
           <span class="right">
-            <button class="btn btn--ghost btn--sm" type="button" (click)="openEditNotes(c)">
+            <button
+              class="btn btn--ghost btn--dashed btn--sm"
+              type="button"
+              (click)="openEditNotes(c)"
+            >
               {{ c.notes ? 'Editar' : 'Adicionar' }}
             </button>
           </span>
         </div>
-        <div class="card__b">
+        <div class="card__b" [class.notes-body--filled]="c.notes">
           @if (c.notes) {
             <p style="margin: 0; white-space: pre-wrap; font-size: 13.75px; line-height: 1.55">
               {{ c.notes }}
@@ -204,7 +216,7 @@
           <span class="right">
             @if (mainPerson(); as mp) {
               <button
-                class="btn btn--ghost btn--sm"
+                class="btn btn--ghost btn--dashed btn--sm"
                 type="button"
                 (click)="openEditAddress(c.id, mp)"
               >
@@ -214,7 +226,15 @@
           </span>
         </div>
         <div class="card__b facts facts--2">
-          <div class="fact" style="grid-column: span 2">
+          <div class="fact">
+            <div class="eyebrow">Distrito</div>
+            <span class="fact__value">{{ mainPerson()?.district ?? '-' }}</span>
+          </div>
+          <div class="fact">
+            <div class="eyebrow">Concelho</div>
+            <span class="fact__value">{{ mainPerson()?.city ?? '-' }}</span>
+          </div>
+          <div class="fact">
             <div class="eyebrow">Rua</div>
             <span class="fact__value">{{ mainPerson()?.street ?? '-' }}</span>
           </div>
@@ -223,20 +243,12 @@
             <span class="fact__value">{{ mainPerson()?.house ?? '-' }}</span>
           </div>
           <div class="fact">
-            <div class="eyebrow">Código postal</div>
-            <span class="fact__value mono">{{ mainPerson()?.zipcode ?? '-' }}</span>
-          </div>
-          <div class="fact">
             <div class="eyebrow">Localidade</div>
             <span class="fact__value">{{ mainPerson()?.location ?? '-' }}</span>
           </div>
           <div class="fact">
-            <div class="eyebrow">Concelho</div>
-            <span class="fact__value">{{ mainPerson()?.city ?? '-' }}</span>
-          </div>
-          <div class="fact" style="grid-column: span 2">
-            <div class="eyebrow">Distrito</div>
-            <span class="fact__value">{{ mainPerson()?.district ?? '-' }}</span>
+            <div class="eyebrow">Código postal</div>
+            <span class="fact__value">{{ mainPerson()?.zipcode ?? '-' }}</span>
           </div>
         </div>
       </section>

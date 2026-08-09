@@ -4,6 +4,11 @@
   gap: 0.5rem;
 }
 
+.notes-body--filled {
+  background: #ccf2fc;
+  border-radius: 0 0 var(--r-l) var(--r-l);
+}
+
 .error-box {
   border: 1px solid var(--danger);
   background: var(--danger-bg);

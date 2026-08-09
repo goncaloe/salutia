@@ -26,6 +26,8 @@ import com.salutia.service.ClientService;
 @RequestMapping("/api/clients")
 public class ClientsController {
 
+    private static final int PAGE_SIZE = 20;
+
     private final ClientService clientService;
 
     public ClientsController(ClientService clientService) {
@@ -35,10 +37,10 @@ public class ClientsController {
     @GetMapping
     public Page<ClientListDto> getClients(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
             @RequestParam(required = false) String search,
             @RequestParam(required = false) List<Short> statusCodes) {
-        return clientService.getClients(PageRequest.of(page, size, Sort.by("id").descending()), search, statusCodes);
+        return clientService.getClients(PageRequest.of(page, PAGE_SIZE, Sort.by("id").descending()), search,
+                statusCodes);
     }
 
     @GetMapping("/{id}")
