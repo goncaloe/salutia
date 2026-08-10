@@ -58,9 +58,53 @@ frontend/src/app/
 └── styles/       # design system: tokens CSS ligados ao sistema de temas do Angular Material
 ```
 
+## Regras de negócio: preço dos contratos
+
+O preço de um contrato não é escrito à mão — é **derivado** do plano contratado e do agregado familiar, e recalculado sempre que uma dessas dependências muda.
+
+### Tarifário (`card_prices`)
+
+Cada cartão (plano) tem escalões de preço definidos por número mínimo de pessoas:
+
+| coluna | tipo | significado |
+|---|---|---|
+| `card_id` | FK → `cards` | plano a que o escalão pertence |
+| `min_persons` | `INTEGER`, `CHECK (>= 1)` | nº mínimo de pagantes para o escalão se aplicar |
+| `price` | `NUMERIC(11, 3)` | preço **por cada** elemento pagante ativo |
+
+`UNIQUE (card_id, min_persons)` impede escalões duplicados no mesmo plano.
+
+Exemplo, para o cartão `ESS`: `1 → 9,900`, `3 → 8,500`, `5 → 7,250`. Um contrato com 4 pagantes cai no escalão de `min_persons = 3` e paga `8,500 × 4 = 34,00 €`.
+
+### Cálculo
+
+```
+pagantes = client_persons do cliente com is_paying = true AND status = 1
+escalão  = card_prices do cartão com o maior min_persons <= pagantes
+preço    = escalão.price × pagantes        (arredondado a 2 casas, HALF_UP)
+```
+
+Sem pagantes ativos — ou com um cartão sem tarifário definido — o preço é `0`.
+
+O mesmo recálculo mantém coerentes os contadores desnormalizados `clients.total_persons` e `clients.total_paying`, que deixam de poder divergir das linhas de `client_persons`.
+
+### Mudança de plano
+
+`PUT /api/clients/{id}/card` atribui a todos os beneficiários um novo número na sequência do cartão de destino (titular primeiro, portanto com o número mais baixo) e recalcula o preço com o novo tarifário. É idempotente: pedir o cartão que o cliente já tem não consome números da sequência.
+
+### Decisões arquiteturais
+
+- **Preço derivado, não editável.** O campo saiu do payload de edição de contrato. Uma única fonte de verdade — tarifário × pagantes — evita que o valor gravado divirja do que as regras produzem.
+- **`clients.card_id` obrigatório** (`NOT NULL`). Sem cartão não há tarifário aplicável, logo não haveria preço definível.
+- **Escalões em tabela, não em código.** Alterar preços é um `INSERT`/`UPDATE`, não um deploy.
+- **3 casas decimais no tarifário, 2 no total.** O preço unitário admite escalões finos sem perder precisão; o total é arredondado `HALF_UP` a 2 casas, alinhado com as restantes colunas monetárias do schema (`NUMERIC(11, 2)`) e com o valor efetivamente cobrado.
+- **Sequência de números de cartão na base de dados**, não em Java: `UPDATE cards SET card_number = card_number + 1 WHERE id = ? RETURNING card_number - 1` toma lock de linha até ao commit, serializando pedidos concorrentes sem lock aplicacional. A unicidade é garantida por `UNIQUE (card_id, card_number)`, que permite o mesmo número em planos diferentes.
+- **Recálculo explícito no serviço**, não em triggers de base de dados nem em listeners JPA (`@PostPersist` e afins). Fica visível e testável no ponto exato onde a alteração acontece, em vez de num efeito lateral implícito.
+
 ## Destaques técnicos
 
-- **Modelo de dados relacional** cobrindo o domínio de um CRM de planos de saúde (`clients`, `users`, `cards`, `client_payments`, `client_recurrents`, `companies`, `documents`, `definitions`), com tabela de dados de referência (`definitions`) já populada.
+- **Modelo de dados relacional** cobrindo o domínio de um CRM de planos de saúde (`clients`, `client_persons`, `users`, `cards`, `card_prices`, `client_payments`, `client_recurrents`, `companies`, `documents`, `definitions`), com tabela de dados de referência (`definitions`) já populada.
+- **Preço de contrato derivado** a partir de um tarifário por escalões e do número de elementos pagantes ativos, recalculado em cada alteração das suas dependências — ver [Regras de negócio](#regras-de-negócio-preço-dos-contratos).
 - **Migrations versionadas com Flyway**, aplicadas automaticamente no arranque.
 - **Filtros dinâmicos com JPA Specifications** — pesquisa e filtragem de clientes compostas em runtime a partir dos parâmetros pedidos, sem uma query fixa por combinação de filtro.
 - **Gerador de dados fake para desenvolvimento**: perfil Spring dedicado (`seed`) que popula `users`/`clients` com dados realistas em formato português (nomes, NIF com checksum válido, telefone, código postal) via DataFaker — repetível, sem afetar o arranque normal da aplicação.
@@ -92,4 +136,8 @@ npm start
 
 ## Estado atual
 
-Projeto em desenvolvimento ativo. Já implementado: base do backend (camadas, migrations, endpoints de leitura e edição de clientes) e a área de Clientes no frontend — listagem paginada e filtrável, ficha de detalhe com edição de contrato, notas, morada e beneficiários. Próximos passos: CRUD completo das restantes entidades do domínio, autenticação e testes automatizados no frontend.
+Projeto em desenvolvimento ativo. Já implementado: base do backend (camadas, migrations, endpoints de leitura e edição de clientes), o motor de preços descrito acima, e a área de Clientes no frontend — listagem paginada e filtrável, ficha de detalhe com edição de contrato, notas, morada, beneficiários e mudança de plano.
+
+Em falta no motor de preços: gestão do tarifário pela aplicação (hoje os escalões de `card_prices` são semeados pela migration e alteram-se em SQL) e, com ela, a repropagação em massa dos preços aos contratos existentes quando um escalão muda — atualmente o recálculo só é disparado por alterações no próprio cliente.
+
+Próximos passos: CRUD completo das restantes entidades do domínio, autenticação e testes automatizados no frontend.
