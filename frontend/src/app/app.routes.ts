@@ -54,6 +54,11 @@ export const routes: Routes = [
         ],
       },
       {
+        path: 'cards',
+        loadComponent: () => import('./features/cards/cards-page').then((m) => m.CardsPage),
+        data: { breadcrumb: 'Cartões' },
+      },
+      {
         path: 'users',
         loadComponent: () => import('./features/users/users-page').then((m) => m.UsersPage),
         data: { breadcrumb: 'Utilizadores' },

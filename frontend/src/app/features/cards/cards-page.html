@@ -1,0 +1,83 @@
+<div class="page">
+  <div class="page-header">
+    <h2 class="page-title">Cartões</h2>
+  </div>
+
+  @if (isLoading()) {
+    <div class="grid g-4">
+      @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+        <app-skeleton height="170px" />
+      }
+    </div>
+  } @else if (error()) {
+    <div class="error-box">
+      Não foi possível carregar os cartões. Verifica se o backend está a correr em
+      <code>http://localhost:8080</code> e se o CORS está configurado para
+      <code>http://localhost:4200</code>.
+    </div>
+  } @else {
+    <div class="grid g-4">
+      @for (tile of tiles(); track tile.card.id) {
+        <article class="card cardcard">
+          <div class="cardcard__t">
+            <span class="cardcard__m" [class]="tile.color">
+              <app-icon name="shield" />
+            </span>
+            <span style="min-width: 0">
+              <h3 style="font-size: 18px; line-height: 1.2;">{{ tile.card.name }}</h3>
+              <span class="mono muted" style="font-size: 10.5px">{{ tile.card.code }}</span>
+            </span>
+            <span class="spacer"></span>
+            @if (tile.card.status === 1) {
+              <span class="pill pill--ok">Activo</span>
+            } @else {
+              <span class="pill pill--mute">Inactivo</span>
+            }
+          </div>
+
+          <div class="row" style="align-items: baseline; gap: 5px">
+            @if (tile.basePrice != null) {
+              <b style="font-size: 22px; letter-spacing: -0.02em">{{
+                tile.basePrice | currency: 'EUR'
+              }}</b>
+              <span class="muted" style="font-size: 11.5px">/ elemento / mês</span>
+            } @else {
+              <b style="font-size: 22px; letter-spacing: -0.02em">—</b>
+            }
+          </div>
+
+          <div class="muted" style="font-size: 11.5px">
+            Ativação {{ tile.card.activationPrice ?? 0 | currency: 'EUR' }}
+          </div>
+
+          <div class="cardcard__tiers">
+            @for (tier of tile.tiers; track $index) {
+              <div>
+                @if (tier.more) {
+                  {{ tier.count }} ou mais pagantes
+                } @else {
+                  {{ tier.count }} {{ tier.count === 1 ? 'pagante' : 'pagantes' }}
+                }
+                → {{ tier.price | currency: 'EUR' }}
+              </div>
+            }
+            @if (tile.extraTiers > 0) {
+              <div class="muted">+{{ tile.extraTiers }} escalões</div>
+            }
+          </div>
+
+          <div class="cardcard__foot">
+            <button class="btn btn--sm" type="button" (click)="openEdit(tile.card)">Editar</button>
+            <button
+              class="btn btn--ghost btn--dashed btn--sm"
+              type="button"
+              (click)="openPrices(tile.card)"
+            >
+              Tarifário
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</div>

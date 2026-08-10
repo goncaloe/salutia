@@ -1,0 +1,76 @@
+<app-dialog-header>
+  Tarifário — {{ name }}
+  <span class="pill pill--warn pill--bare">Recalcula contratos</span>
+</app-dialog-header>
+
+<form [formGroup]="form" (ngSubmit)="savePrices()">
+  <mat-dialog-content class="dialog-content">
+    <p class="muted" style="margin: 0 0 14px; font-size: 12.5px; line-height: 1.5">
+      Alterar o tarifário recalcula o valor mensal dos contratos que usam este cartão.
+    </p>
+
+    <div class="tblwrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th style="width: 46%">Elementos Pagantes</th>
+            <th>Preço Mensal por Elemento</th>
+            <th style="width: 44px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (price of prices.controls; track $index; let i = $index) {
+            <tr>
+              <td>
+                <div class="row" style="gap: 4px">
+                  <input class="inp mono" [value]="i + 1" disabled />
+                  @if (i === prices.length - 1) {
+                    <span class="muted" style="font-size: 11.5px">ou mais</span>
+                  }
+                </div>
+              </td>
+              <td>
+                <input class="inp" type="number" step="0.001" min="0" [formControl]="price" />
+              </td>
+              <td>
+                @if (i === prices.length - 1) {
+                  <button
+                    class="btn btn--ghost btn--icon btn--sm btn--danger"
+                    type="button"
+                    [disabled]="prices.length <= 1"
+                    (click)="removeLastTier()"
+                    aria-label="Remover escalão"
+                  >
+                    <app-icon name="trash" />
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="row" style="margin-top: 10px">
+      <button class="btn btn--sm btn--dashed" type="button" (click)="addTier()">
+        <app-icon name="plus" />
+        Adicionar escalão
+      </button>
+    </div>
+
+    @if (saveError(); as err) {
+      <p class="err" style="margin-top: 10px">{{ err }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancelar</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      @if (saving()) {
+        A gravar...
+      } @else {
+        Guardar
+      }
+    </button>
+  </mat-dialog-actions>
+</form>

@@ -322,7 +322,8 @@ public class ClientServiceImpl implements ClientService {
                 card.getName(),
                 card.getCode(),
                 card.getActivationPrice(),
-                card.getStatus());
+                card.getStatus(),
+                List.of());
     }
 
     private ClientListDto toDto(Client client, ClientPerson mainPerson) {
