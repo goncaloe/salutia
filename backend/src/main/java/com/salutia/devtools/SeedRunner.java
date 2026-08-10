@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import com.salutia.domain.Client;
-import com.salutia.repository.ClientPersonRepository;
+import com.salutia.repository.PersonRepository;
 import com.salutia.repository.ClientRepository;
 
 @Component
@@ -21,16 +21,16 @@ public class SeedRunner implements CommandLineRunner {
     private static final Logger log = LoggerFactory.getLogger(SeedRunner.class);
 
     private final ClientRepository clientRepository;
-    private final ClientPersonRepository clientPersonRepository;
+    private final PersonRepository personRepository;
     private final FakeClientFactory fakeClientFactory;
 
     @Value("${seed.count:20}")
     private int seedCount;
 
-    public SeedRunner(ClientRepository clientRepository, ClientPersonRepository clientPersonRepository,
+    public SeedRunner(ClientRepository clientRepository, PersonRepository personRepository,
             FakeClientFactory fakeClientFactory) {
         this.clientRepository = clientRepository;
-        this.clientPersonRepository = clientPersonRepository;
+        this.personRepository = personRepository;
         this.fakeClientFactory = fakeClientFactory;
     }
 
@@ -42,10 +42,12 @@ public class SeedRunner implements CommandLineRunner {
 
             Client client = clientRepository.save(fakeClientFactory.newClient(createdAt, bankHolder));
 
-            clientPersonRepository.save(fakeClientFactory.newClientPerson(client.getId(), true, createdAt));
+            personRepository.save(
+                    fakeClientFactory.newClientPerson(client.getId(), client.getCardId(), true, createdAt));
             int secondaryCount = ThreadLocalRandom.current().nextInt(0, 4);
             for (int j = 0; j < secondaryCount; j++) {
-                clientPersonRepository.save(fakeClientFactory.newClientPerson(client.getId(), false, createdAt));
+                personRepository.save(
+                        fakeClientFactory.newClientPerson(client.getId(), client.getCardId(), false, createdAt));
             }
         }
         log.info("Seeded {} clientes fake (clients+client_persons)", seedCount);

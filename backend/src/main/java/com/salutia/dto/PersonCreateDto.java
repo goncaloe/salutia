@@ -11,7 +11,6 @@ public class PersonCreateDto {
 
     private String name;
     private String email;
-    private String cardNumber;
     private String gender;
     private LocalDate birthDate;
     private Short identType;

@@ -15,7 +15,6 @@ public class ClientDetailDto {
     private final OffsetDateTime endAt;
     private final String bankHolder;
     private final String bankName;
-    private final String bankBranch;
     private final String nib;
     private final String zipcode;
     private final String zipcode2;
@@ -24,12 +23,9 @@ public class ClientDetailDto {
     private final String location;
     private final String city;
     private final String district;
-    private final Short civilStatus;
-    private final String job;
-    private final Short totalClients;
+    private final Short totalPersons;
     private final Short totalPaying;
     private final BigDecimal price;
-    private final boolean hasCard;
     private final boolean cardSent;
     private final boolean autoRenew;
     private final String notes;
@@ -39,10 +35,10 @@ public class ClientDetailDto {
     private final List<PersonDto> persons;
 
     public ClientDetailDto(Long id, Long agentId, OffsetDateTime startAt, OffsetDateTime endAt,
-            String bankHolder, String bankName, String bankBranch, String nib, String zipcode, String zipcode2,
-            String street, String house, String location, String city, String district, Short civilStatus,
-            String job, Short totalClients, Short totalPaying, BigDecimal price,
-            boolean hasCard, boolean cardSent, boolean autoRenew, String notes,
+            String bankHolder, String bankName, String nib, String zipcode, String zipcode2,
+            String street, String house, String location, String city, String district,
+            Short totalPersons, Short totalPaying, BigDecimal price,
+            boolean cardSent, boolean autoRenew, String notes,
             OffsetDateTime createdAt, Short status, ClientCardDto card, List<PersonDto> persons) {
         this.id = id;
         this.agentId = agentId;
@@ -50,7 +46,6 @@ public class ClientDetailDto {
         this.endAt = endAt;
         this.bankHolder = bankHolder;
         this.bankName = bankName;
-        this.bankBranch = bankBranch;
         this.nib = nib;
         this.zipcode = zipcode;
         this.zipcode2 = zipcode2;
@@ -59,12 +54,9 @@ public class ClientDetailDto {
         this.location = location;
         this.city = city;
         this.district = district;
-        this.civilStatus = civilStatus;
-        this.job = job;
-        this.totalClients = totalClients;
+        this.totalPersons = totalPersons;
         this.totalPaying = totalPaying;
         this.price = price;
-        this.hasCard = hasCard;
         this.cardSent = cardSent;
         this.autoRenew = autoRenew;
         this.notes = notes;

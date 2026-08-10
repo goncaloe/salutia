@@ -18,5 +18,6 @@ public class PersonUpdateDto {
     private String identNumber;
     private String nif;
     private String phone;
+    private boolean paying;
     private Short status;
 }

@@ -33,4 +33,7 @@ public class Card {
 
     @Column(name = "status")
     private Short status;
+
+    @Column(name = "card_number")
+    private Long nextCardNumber;
 }

@@ -46,7 +46,6 @@ export class AddBeneficiaryDialog {
   protected readonly form = this.fb.nonNullable.group({
     name: this.fb.control<string | null>(null),
     email: this.fb.control<string | null>(null),
-    cardNumber: this.fb.control<string | null>(null),
     gender: this.fb.nonNullable.control(''),
     birthDate: this.fb.nonNullable.control(''),
     identType: this.fb.control<number | null>(null),
@@ -70,7 +69,6 @@ export class AddBeneficiaryDialog {
       .createPerson(this.data.clientId, {
         name: value.name,
         email: value.email,
-        cardNumber: value.cardNumber,
         gender: value.gender || null,
         birthDate: value.birthDate || null,
         identType: value.identType,

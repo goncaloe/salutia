@@ -58,6 +58,7 @@ export class EditBeneficiaryDialog {
     identNumber: this.fb.control<string | null>(this.data.person.identNumber),
     nif: this.fb.control<string | null>(this.data.person.nif),
     phone: this.fb.control<string | null>(this.data.person.phone),
+    paying: this.fb.nonNullable.control(this.data.person.paying),
     active: this.fb.nonNullable.control(this.data.person.status === 1),
   });
 
@@ -81,6 +82,7 @@ export class EditBeneficiaryDialog {
         identNumber: value.identNumber,
         nif: value.nif,
         phone: value.phone,
+        paying: value.paying,
         status: value.active ? 1 : 0,
       })
       .subscribe({

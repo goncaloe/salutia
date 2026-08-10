@@ -35,6 +35,9 @@ public class ClientPerson {
     @Column(name = "email")
     private String email;
 
+    @Column(name = "card_id")
+    private Long cardId;
+
     @Column(name = "card_number")
     private Long cardNumber;
 

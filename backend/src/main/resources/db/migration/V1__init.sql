@@ -24,8 +24,10 @@ CREATE TABLE cards (
     name              VARCHAR(255) NOT NULL DEFAULT '',
     code              VARCHAR(3)   NOT NULL DEFAULT '',
     activation_price  NUMERIC(11, 2) NOT NULL DEFAULT 0,
+    -- próximo número de cartão a atribuir a um beneficiário deste card (sequência por card)
+    card_number  BIGINT       NOT NULL DEFAULT 1
     -- 0 = inactivo, 1 = activo
-    status            SMALLINT     NOT NULL DEFAULT 0
+    status            SMALLINT     NOT NULL DEFAULT 0,
 );
 
 CREATE INDEX ON cards (code);
@@ -48,7 +50,6 @@ CREATE TABLE clients (
     end_at                 TIMESTAMPTZ,
     bank_holder            VARCHAR(64) NOT NULL DEFAULT '',
     bank_name              VARCHAR(64) NOT NULL DEFAULT '',
-    bank_branch            VARCHAR(64) NOT NULL DEFAULT '',
     nib                    VARCHAR(64) NOT NULL DEFAULT '',
     zipcode                VARCHAR(8)  NOT NULL DEFAULT '',
     zipcode2               VARCHAR(32) NOT NULL DEFAULT '',
@@ -57,12 +58,9 @@ CREATE TABLE clients (
     location               VARCHAR(64) NOT NULL DEFAULT '',
     city                   VARCHAR(64) NOT NULL DEFAULT '',
     district               VARCHAR(64) NOT NULL DEFAULT '',
-    civil_status           SMALLINT    NOT NULL DEFAULT 0,
-    job                    VARCHAR(24) NOT NULL DEFAULT '',
-    total_clients          SMALLINT    NOT NULL DEFAULT 0,
+    total_persons          SMALLINT    NOT NULL DEFAULT 0,
     total_paying           SMALLINT    NOT NULL DEFAULT 0,
     price                  NUMERIC(11, 2) NOT NULL DEFAULT 0,
-    has_card               BOOLEAN     NOT NULL DEFAULT false,
     card_id                BIGINT REFERENCES cards (id),
     card_sent              BOOLEAN     NOT NULL DEFAULT false,
     auto_renew             BOOLEAN     NOT NULL DEFAULT false,
@@ -82,6 +80,7 @@ CREATE TABLE client_persons (
     is_main                BOOLEAN     NOT NULL DEFAULT false,
     name                   VARCHAR(255) NOT NULL DEFAULT '',
     email                  VARCHAR(128) NOT NULL DEFAULT '',
+    card_id                BIGINT REFERENCES cards (id),
     card_number            BIGINT,
     gender                 VARCHAR(1)  NOT NULL DEFAULT '',
     birth_date             DATE,
@@ -92,7 +91,7 @@ CREATE TABLE client_persons (
     is_paying              BOOLEAN     NOT NULL DEFAULT false,
     status                 SMALLINT    NOT NULL DEFAULT 0,
     created_at             TIMESTAMPTZ NOT NULL DEFAULT now(),
-    UNIQUE (card_number)
+    UNIQUE (card_id, card_number)
 );
 
 CREATE INDEX ON client_persons (client_id);

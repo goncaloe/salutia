@@ -9,10 +9,9 @@ export interface Client {
   id: number;
   mainPersonName: string | null;
   nif: string | null;
-  hasCard: boolean;
   cardId: number | null;
   cardName: string | null;
-  totalClients: number | null;
+  totalPersons: number | null;
   cardSent: boolean;
   status: number | null;
 }
@@ -54,7 +53,6 @@ export interface ClientDetail {
   endAt: string | null;
   bankHolder: string | null;
   bankName: string | null;
-  bankBranch: string | null;
   nib: string | null;
   zipcode: string | null;
   zipcode2: string | null;
@@ -63,12 +61,9 @@ export interface ClientDetail {
   location: string | null;
   city: string | null;
   district: string | null;
-  civilStatus: number | null;
-  job: string | null;
-  totalClients: number | null;
+  totalPersons: number | null;
   totalPaying: number | null;
   price: number | null;
-  hasCard: boolean;
   cardSent: boolean;
   autoRenew: boolean;
   notes: string | null;
@@ -98,13 +93,13 @@ export interface ClientPersonUpdate {
   identNumber: string | null;
   nif: string | null;
   phone: string | null;
+  paying: boolean;
   status: number | null;
 }
 
 export interface ClientPersonCreate {
   name: string | null;
   email: string | null;
-  cardNumber: string | null;
   gender: string | null;
   birthDate: string | null;
   identType: number | null;

@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.salutia.domain.ClientPerson;
 
-public interface ClientPersonRepository extends JpaRepository<ClientPerson, Long> {
+public interface PersonRepository extends JpaRepository<ClientPerson, Long> {
 
     List<ClientPerson> findByClientIdOrderByMainDescIdAsc(Long clientId);
 

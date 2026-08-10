@@ -41,9 +41,6 @@ public class Client {
     @Column(name = "bank_name")
     private String bankName;
 
-    @Column(name = "bank_branch")
-    private String bankBranch;
-
     @Column(name = "nib")
     private String nib;
 
@@ -68,23 +65,14 @@ public class Client {
     @Column(name = "district")
     private String district;
 
-    @Column(name = "civil_status")
-    private Short civilStatus;
-
-    @Column(name = "job")
-    private String job;
-
-    @Column(name = "total_clients")
-    private Short totalClients;
+    @Column(name = "total_persons")
+    private Short totalPersons;
 
     @Column(name = "total_paying")
     private Short totalPaying;
 
     @Column(name = "price")
     private BigDecimal price;
-
-    @Column(name = "has_card")
-    private boolean hasCard;
 
     @Column(name = "card_id")
     private Long cardId;

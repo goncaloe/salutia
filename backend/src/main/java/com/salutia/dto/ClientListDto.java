@@ -8,22 +8,20 @@ public class ClientListDto {
     private final Long id;
     private final String mainPersonName;
     private final String nif;
-    private final boolean hasCard;
     private final Long cardId;
     private final String cardName;
-    private final Short totalClients;
+    private final Short totalPersons;
     private final boolean cardSent;
     private final Short status;
 
-    public ClientListDto(Long id, String mainPersonName, String nif, boolean hasCard, Long cardId, String cardName,
-            Short totalClients, boolean cardSent, Short status) {
+    public ClientListDto(Long id, String mainPersonName, String nif, Long cardId, String cardName,
+            Short totalPersons, boolean cardSent, Short status) {
         this.id = id;
         this.mainPersonName = mainPersonName;
         this.nif = nif;
-        this.hasCard = hasCard;
         this.cardId = cardId;
         this.cardName = cardName;
-        this.totalClients = totalClients;
+        this.totalPersons = totalPersons;
         this.cardSent = cardSent;
         this.status = status;
     }

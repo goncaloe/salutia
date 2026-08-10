@@ -27,7 +27,8 @@ import com.salutia.dto.ClientNotesDto;
 import com.salutia.dto.PersonCreateDto;
 import com.salutia.dto.PersonDto;
 import com.salutia.dto.PersonUpdateDto;
-import com.salutia.repository.ClientPersonRepository;
+import com.salutia.repository.CardRepository;
+import com.salutia.repository.PersonRepository;
 import com.salutia.repository.ClientRepository;
 import com.salutia.repository.specification.ClientSpecifications;
 
@@ -35,11 +36,14 @@ import com.salutia.repository.specification.ClientSpecifications;
 public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
-    private final ClientPersonRepository clientPersonRepository;
+    private final PersonRepository personRepository;
+    private final CardRepository cardRepository;
 
-    public ClientServiceImpl(ClientRepository clientRepository, ClientPersonRepository clientPersonRepository) {
+    public ClientServiceImpl(ClientRepository clientRepository, PersonRepository personRepository,
+            CardRepository cardRepository) {
         this.clientRepository = clientRepository;
-        this.clientPersonRepository = clientPersonRepository;
+        this.personRepository = personRepository;
+        this.cardRepository = cardRepository;
     }
 
     @Override
@@ -48,7 +52,7 @@ public class ClientServiceImpl implements ClientService {
         Page<Client> page = clientRepository.findAll(spec, pageable);
 
         List<Long> clientIds = page.getContent().stream().map(Client::getId).toList();
-        Map<Long, ClientPerson> mainPersonByClientId = clientPersonRepository
+        Map<Long, ClientPerson> mainPersonByClientId = personRepository
                 .findByClientIdInAndMainTrue(clientIds).stream()
                 .collect(Collectors.toMap(ClientPerson::getClientId, Function.identity()));
 
@@ -59,7 +63,7 @@ public class ClientServiceImpl implements ClientService {
     public ClientDetailDto getClient(Long id) {
         Client client = clientRepository.findByIdWithCard(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
-        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(id);
+        List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(id);
         return toDetailDto(client, persons);
     }
 
@@ -72,7 +76,6 @@ public class ClientServiceImpl implements ClientService {
                 client.getEndAt(),
                 client.getBankHolder(),
                 client.getBankName(),
-                client.getBankBranch(),
                 client.getNib(),
                 client.getZipcode(),
                 client.getZipcode2(),
@@ -81,12 +84,9 @@ public class ClientServiceImpl implements ClientService {
                 client.getLocation(),
                 client.getCity(),
                 client.getDistrict(),
-                client.getCivilStatus(),
-                client.getJob(),
-                client.getTotalClients(),
+                client.getTotalPersons(),
                 client.getTotalPaying(),
                 client.getPrice(),
-                client.isHasCard(),
                 client.isCardSent(),
                 client.isAutoRenew(),
                 client.getNotes(),
@@ -111,7 +111,7 @@ public class ClientServiceImpl implements ClientService {
         client.setStatus(dto.getStatus());
 
         Client saved = clientRepository.save(client);
-        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(id);
+        List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(id);
         return toDetailDto(saved, persons);
     }
 
@@ -124,7 +124,7 @@ public class ClientServiceImpl implements ClientService {
         client.setNotes(dto.getNotes());
 
         Client saved = clientRepository.save(client);
-        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(id);
+        List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(id);
         return toDetailDto(saved, persons);
     }
 
@@ -133,26 +133,30 @@ public class ClientServiceImpl implements ClientService {
     public ClientDetailDto createPerson(Long clientId, PersonCreateDto dto) {
         Client client = clientRepository.findByIdWithCard(clientId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
+        if (client.getCardId() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cliente sem cartão associado");
+        }
 
         ClientPerson person = new ClientPerson();
         person.setClientId(clientId);
         person.setMain(false);
         person.setCreatedAt(OffsetDateTime.now());
-        person.setName(dto.getName());
-        person.setEmail(dto.getEmail());
-        person.setCardNumber(parseCardNumber(dto.getCardNumber()));
-        person.setGender(dto.getGender());
+        person.setName(orEmpty(dto.getName()));
+        person.setEmail(orEmpty(dto.getEmail()));
+        person.setCardId(client.getCardId());
+        person.setCardNumber(cardRepository.assignNextCardNumber(client.getCardId()));
+        person.setGender(orEmpty(dto.getGender()));
         person.setBirthDate(dto.getBirthDate());
-        person.setIdentType(dto.getIdentType());
-        person.setIdentNumber(dto.getIdentNumber());
-        person.setNif(dto.getNif());
-        person.setPhone(dto.getPhone());
+        person.setIdentType(orZero(dto.getIdentType()));
+        person.setIdentNumber(orEmpty(dto.getIdentNumber()));
+        person.setNif(orEmpty(dto.getNif()));
+        person.setPhone(orEmpty(dto.getPhone()));
         person.setPaying(dto.isPaying());
-        person.setStatus(dto.getStatus());
+        person.setStatus(orZero(dto.getStatus()));
 
-        clientPersonRepository.save(person);
+        personRepository.save(person);
 
-        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(clientId);
+        List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(clientId);
         return toDetailDto(client, persons);
     }
 
@@ -162,26 +166,27 @@ public class ClientServiceImpl implements ClientService {
         Client client = clientRepository.findByIdWithCard(clientId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
 
-        ClientPerson person = clientPersonRepository.findById(personId)
+        ClientPerson person = personRepository.findById(personId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Beneficiário não encontrado"));
         if (!person.getClientId().equals(clientId)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Beneficiário não encontrado");
         }
 
-        person.setName(dto.getName());
-        person.setEmail(dto.getEmail());
+        person.setName(orEmpty(dto.getName()));
+        person.setEmail(orEmpty(dto.getEmail()));
         person.setCardNumber(parseCardNumber(dto.getCardNumber()));
-        person.setGender(dto.getGender());
+        person.setGender(orEmpty(dto.getGender()));
         person.setBirthDate(dto.getBirthDate());
-        person.setIdentType(dto.getIdentType());
-        person.setIdentNumber(dto.getIdentNumber());
-        person.setNif(dto.getNif());
-        person.setPhone(dto.getPhone());
-        person.setStatus(dto.getStatus());
+        person.setIdentType(orZero(dto.getIdentType()));
+        person.setIdentNumber(orEmpty(dto.getIdentNumber()));
+        person.setNif(orEmpty(dto.getNif()));
+        person.setPhone(orEmpty(dto.getPhone()));
+        person.setPaying(dto.isPaying());
+        person.setStatus(orZero(dto.getStatus()));
 
-        clientPersonRepository.save(person);
+        personRepository.save(person);
 
-        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(clientId);
+        List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(clientId);
         return toDetailDto(client, persons);
     }
 
@@ -199,7 +204,7 @@ public class ClientServiceImpl implements ClientService {
         client.setDistrict(dto.getDistrict());
 
         Client saved = clientRepository.save(client);
-        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(clientId);
+        List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(clientId);
         return toDetailDto(saved, persons);
     }
 
@@ -214,8 +219,17 @@ public class ClientServiceImpl implements ClientService {
         client.setNib(dto.getNib());
 
         Client saved = clientRepository.save(client);
-        List<ClientPerson> persons = clientPersonRepository.findByClientIdOrderByMainDescIdAsc(clientId);
+        List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(clientId);
         return toDetailDto(saved, persons);
+    }
+
+    //métodos auxiliares:
+    private String orEmpty(String value) {
+        return value != null ? value : "";
+    }
+
+    private Short orZero(Short value) {
+        return value != null ? value : (short) 0;
     }
 
     private Long parseCardNumber(String cardNumber) {
@@ -265,10 +279,9 @@ public class ClientServiceImpl implements ClientService {
                 client.getId(),
                 mainPerson != null ? mainPerson.getName() : null,
                 mainPerson != null ? mainPerson.getNif() : null,
-                client.isHasCard(),
                 client.getCardId(),
                 card != null ? card.getName() : null,
-                client.getTotalClients(),
+                client.getTotalPersons(),
                 client.isCardSent(),
                 client.getStatus());
     }

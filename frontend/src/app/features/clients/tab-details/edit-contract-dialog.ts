@@ -4,7 +4,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 import { ClientDetail, ClientsService } from '../../../services/clients-service';
-import { CLIENT_STATUS_FILTER_OPTIONS, CLIENT_STATUS_LABELS } from '../../../shared/client-status';
 import { DialogHeader } from '../../../shared/ui/dialog-header';
 
 function toDateInputValue(iso: string | null): string {
@@ -35,19 +34,12 @@ export class EditContractDialog {
   protected readonly saving = signal(false);
   protected readonly saveError = signal<string | null>(null);
 
-  protected readonly statusOptions = CLIENT_STATUS_FILTER_OPTIONS.map((code) => ({
-    value: code,
-    label: CLIENT_STATUS_LABELS[code],
-  }));
-
   protected readonly form = this.fb.nonNullable.group({
     agentId: this.fb.control<number | null>(this.data.client.agentId),
-    price: this.fb.control<number | null>(this.data.client.price),
     cardSent: this.fb.nonNullable.control(this.data.client.cardSent),
     startAt: this.fb.nonNullable.control(toDateInputValue(this.data.client.startAt)),
     endAt: this.fb.nonNullable.control(toDateInputValue(this.data.client.endAt)),
     autoRenew: this.fb.nonNullable.control(this.data.client.autoRenew),
-    status: this.fb.nonNullable.control(this.data.client.status ?? 1),
   });
 
   protected saveContract(): void {
@@ -62,12 +54,12 @@ export class EditContractDialog {
     this.clientsService
       .updateContract(this.data.client.id, {
         agentId: value.agentId,
-        price: value.price,
+        price: this.data.client.price,
         cardSent: value.cardSent,
         startAt: toOffsetDateTime(value.startAt),
         endAt: toOffsetDateTime(value.endAt),
         autoRenew: value.autoRenew,
-        status: value.status,
+        status: this.data.client.status,
       })
       .subscribe({
         next: () => {

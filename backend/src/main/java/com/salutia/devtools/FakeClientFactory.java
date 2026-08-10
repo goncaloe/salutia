@@ -15,6 +15,7 @@ import org.springframework.stereotype.Component;
 import com.salutia.domain.Client;
 import com.salutia.domain.ClientPerson;
 import com.salutia.enums.ClientStatus;
+import com.salutia.repository.CardRepository;
 
 import net.datafaker.Faker;
 
@@ -23,15 +24,14 @@ public class FakeClientFactory {
 
     private static final String[] EMAIL_DOMAINS = {"gmail.com", "hotmail.com", "outlook.pt", "sapo.pt"};
     private static final char[] MOBILE_SECOND_DIGITS = {'1', '2', '3', '6'};
-    private static final String[] JOBS = {
-            "Professor", "Enfermeiro(a)", "Engenheiro(a)", "Advogado(a)", "Motorista",
-            "Cozinheiro(a)", "Eletricista", "Comerciante", "Contabilista", "Empresario(a)",
-            "Canalizador", "Pedreiro", "Cabeleireiro(a)", "Funcionario Publico",
-            "Estudante", "Reformado(a)", "Desempregado(a)",
-    };
 
     private final Faker faker = new Faker(Locale.of("pt", "PT"));
     private final AtomicLong usernameSequence = new AtomicLong(System.currentTimeMillis() % 1_000_000);
+    private final CardRepository cardRepository;
+
+    public FakeClientFactory(CardRepository cardRepository) {
+        this.cardRepository = cardRepository;
+    }
 
     public Client newClient(OffsetDateTime createdAt, String bankHolder) {
         String city = faker.address().city();
@@ -40,7 +40,6 @@ public class FakeClientFactory {
         client.setStartAt(createdAt);
         client.setBankHolder(bankHolder);
         client.setBankName("Caixa Geral de Depósitos");
-        client.setBankBranch("Lisboa");
         client.setNib(randomNib());
         client.setZipcode(randomZipcode());
         client.setZipcode2(truncate(faker.address().city(), 32));
@@ -49,13 +48,10 @@ public class FakeClientFactory {
         client.setLocation(city);
         client.setCity(city);
         client.setDistrict(faker.address().state());
-        client.setCivilStatus((short) (ThreadLocalRandom.current().nextInt(5) + 1));
-        client.setJob(pick(JOBS));
-        client.setTotalClients((short) 1);
+        client.setTotalPersons((short) 1);
         client.setTotalPaying((short) 1);
         client.setPrice(randomPrice());
         client.setCardId((long) (ThreadLocalRandom.current().nextInt(8) + 1));
-        client.setHasCard(chance(0.90));
         client.setCardSent(chance(0.80));
         client.setAutoRenew(ThreadLocalRandom.current().nextBoolean());
         client.setNotes("");
@@ -67,7 +63,7 @@ public class FakeClientFactory {
         return client;
     }
 
-    public ClientPerson newClientPerson(Long clientId, boolean main, OffsetDateTime createdAt) {
+    public ClientPerson newClientPerson(Long clientId, Long cardId, boolean main, OffsetDateTime createdAt) {
         String firstName = faker.name().firstName();
         String lastName = faker.name().lastName();
         String username = slugify(firstName) + "." + slugify(lastName) + usernameSequence.incrementAndGet();
@@ -78,7 +74,10 @@ public class FakeClientFactory {
         person.setCreatedAt(createdAt);
         person.setName(firstName + " " + lastName);
         person.setEmail(username + "@" + pick(EMAIL_DOMAINS));
-        person.setCardNumber(chance(0.90) ? randomCardNumber() : null);
+        if (cardId != null) {
+            person.setCardId(cardId);
+            person.setCardNumber(cardRepository.assignNextCardNumber(cardId));
+        }
         person.setGender(ThreadLocalRandom.current().nextBoolean() ? "M" : "F");
         person.setBirthDate(randomBirthDate());
         person.setIdentType((short) (ThreadLocalRandom.current().nextInt(3) + 1));
@@ -116,10 +115,6 @@ public class FakeClientFactory {
         // IBAN válido (checksum real) gerado pelo datafaker para PT; NIB = os 21 dígitos
         // depois do prefixo "PT" + 2 dígitos de checksum do IBAN.
         return faker.finance().iban("PT").substring(4);
-    }
-
-    private Long randomCardNumber() {
-        return ThreadLocalRandom.current().nextLong(1_000_000_000L, 9_999_999_999L);
     }
 
     private boolean chance(double probabilityTrue) {
