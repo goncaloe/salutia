@@ -54,7 +54,6 @@ export class EditContractDialog {
     this.clientsService
       .updateContract(this.data.client.id, {
         agentId: value.agentId,
-        price: this.data.client.price,
         cardSent: value.cardSent,
         startAt: toOffsetDateTime(value.startAt),
         endAt: toOffsetDateTime(value.endAt),

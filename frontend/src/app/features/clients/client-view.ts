@@ -9,6 +9,7 @@ import { ClientStatusBadgeVariantPipe, ClientStatusLabelPipe } from '../../share
 import { Avatar } from '../../shared/ui/avatar';
 import { Icon } from '../../shared/ui/icon';
 import { StatusChip } from '../../shared/ui/status-chip';
+import { ChangeCardDialog } from './tab-details/change-card-dialog';
 import { EditContractDialog } from './tab-details/edit-contract-dialog';
 
 @Component({
@@ -61,6 +62,16 @@ export class ClientView {
     this.matDialog.open(EditContractDialog, {
       data: { client },
       width: '560px',
+      maxWidth: '90vw',
+    });
+  }
+
+  protected openChangeCard(): void {
+    const client = this.client();
+    if (!client) return;
+    this.matDialog.open(ChangeCardDialog, {
+      data: { client },
+      width: '520px',
       maxWidth: '90vw',
     });
   }

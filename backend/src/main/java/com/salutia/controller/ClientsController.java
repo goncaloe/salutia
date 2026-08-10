@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.salutia.dto.ClientAddressDto;
 import com.salutia.dto.ClientBankDto;
+import com.salutia.dto.ClientCardUpdateDto;
 import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
@@ -81,5 +82,10 @@ public class ClientsController {
     @PutMapping("/{clientId}/bank")
     public ClientDetailDto updateBank(@PathVariable Long clientId, @RequestBody ClientBankDto dto) {
         return clientService.updateBank(clientId, dto);
+    }
+
+    @PutMapping("/{clientId}/card")
+    public ClientDetailDto updateCard(@PathVariable Long clientId, @RequestBody ClientCardUpdateDto dto) {
+        return clientService.updateCard(clientId, dto);
     }
 }

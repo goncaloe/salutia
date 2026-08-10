@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 
 import com.salutia.dto.ClientAddressDto;
 import com.salutia.dto.ClientBankDto;
+import com.salutia.dto.ClientCardUpdateDto;
 import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
@@ -31,4 +32,6 @@ public interface ClientService {
     ClientDetailDto updateAddress(Long clientId, ClientAddressDto dto);
 
     ClientDetailDto updateBank(Long clientId, ClientBankDto dto);
+
+    ClientDetailDto updateCard(Long clientId, ClientCardUpdateDto dto);
 }

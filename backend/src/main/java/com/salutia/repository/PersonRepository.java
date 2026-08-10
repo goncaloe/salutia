@@ -11,4 +11,8 @@ public interface PersonRepository extends JpaRepository<ClientPerson, Long> {
     List<ClientPerson> findByClientIdOrderByMainDescIdAsc(Long clientId);
 
     List<ClientPerson> findByClientIdInAndMainTrue(List<Long> clientIds);
+
+    int countByClientId(Long clientId);
+
+    int countByClientIdAndPayingTrueAndStatus(Long clientId, Short status);
 }

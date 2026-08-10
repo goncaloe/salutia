@@ -24,11 +24,7 @@
     </div>
     <span class="spacer"></span>
     <div class="row" style="gap: 7px; align-self: flex-start; margin-top: 1px">
-      <button
-        class="btn btn--sm is-disabled tip"
-        data-tip="Sem permissão para esta acção"
-        type="button"
-      >
+      <button class="btn btn--sm" type="button" (click)="openChangeCard()">
         <app-icon name="shield" />
         Alterar plano
       </button>

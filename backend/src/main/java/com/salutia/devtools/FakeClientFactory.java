@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 import com.salutia.domain.Client;
 import com.salutia.domain.ClientPerson;
 import com.salutia.enums.ClientStatus;
-import com.salutia.repository.CardRepository;
+import com.salutia.repository.CardNumberRepository;
 
 import net.datafaker.Faker;
 
@@ -27,10 +27,10 @@ public class FakeClientFactory {
 
     private final Faker faker = new Faker(Locale.of("pt", "PT"));
     private final AtomicLong usernameSequence = new AtomicLong(System.currentTimeMillis() % 1_000_000);
-    private final CardRepository cardRepository;
+    private final CardNumberRepository cardNumberRepository;
 
-    public FakeClientFactory(CardRepository cardRepository) {
-        this.cardRepository = cardRepository;
+    public FakeClientFactory(CardNumberRepository cardNumberRepository) {
+        this.cardNumberRepository = cardNumberRepository;
     }
 
     public Client newClient(OffsetDateTime createdAt, String bankHolder) {
@@ -48,9 +48,13 @@ public class FakeClientFactory {
         client.setLocation(city);
         client.setCity(city);
         client.setDistrict(faker.address().state());
-        client.setTotalPersons((short) 1);
-        client.setTotalPaying((short) 1);
-        client.setPrice(randomPrice());
+        // totalPersons/totalPaying/price arrancam a 0: são derivados e o SeedRunner recalcula-os
+        // depois de criar os beneficiários. Têm de ir com um valor não nulo aqui porque as colunas
+        // são NOT NULL sem default ao nível do JPA (o DEFAULT do schema só se aplica quando a
+        // coluna é omitida do INSERT, não quando o Hibernate envia NULL explícito).
+        client.setTotalPersons((short) 0);
+        client.setTotalPaying((short) 0);
+        client.setPrice(BigDecimal.ZERO.setScale(2));
         client.setCardId((long) (ThreadLocalRandom.current().nextInt(8) + 1));
         client.setCardSent(chance(0.80));
         client.setAutoRenew(ThreadLocalRandom.current().nextBoolean());
@@ -76,7 +80,7 @@ public class FakeClientFactory {
         person.setEmail(username + "@" + pick(EMAIL_DOMAINS));
         if (cardId != null) {
             person.setCardId(cardId);
-            person.setCardNumber(cardRepository.assignNextCardNumber(cardId));
+            person.setCardNumber(cardNumberRepository.assignNextCardNumber(cardId));
         }
         person.setGender(ThreadLocalRandom.current().nextBoolean() ? "M" : "F");
         person.setBirthDate(randomBirthDate());
@@ -128,11 +132,6 @@ public class FakeClientFactory {
     private String randomMobilePhone() {
         char second = MOBILE_SECOND_DIGITS[ThreadLocalRandom.current().nextInt(MOBILE_SECOND_DIGITS.length)];
         return "9" + second + faker.number().digits(7);
-    }
-
-    private BigDecimal randomPrice() {
-        double value = ThreadLocalRandom.current().nextDouble(15.0, 120.0);
-        return BigDecimal.valueOf(Math.round(value * 100) / 100.0);
     }
 
     private String pick(String[] values) {

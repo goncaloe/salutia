@@ -1,6 +1,5 @@
 package com.salutia.dto;
 
-import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
 import lombok.Getter;
@@ -11,7 +10,6 @@ import lombok.Setter;
 public class ClientContractDto {
 
     private Long agentId;
-    private BigDecimal price;
     private boolean cardSent;
     private OffsetDateTime startAt;
     private OffsetDateTime endAt;

@@ -25,23 +25,54 @@ CREATE TABLE cards (
     code              VARCHAR(3)   NOT NULL DEFAULT '',
     activation_price  NUMERIC(11, 2) NOT NULL DEFAULT 0,
     -- próximo número de cartão a atribuir a um beneficiário deste card (sequência por card)
-    card_number  BIGINT       NOT NULL DEFAULT 1
+    card_number  BIGINT       NOT NULL DEFAULT 1,
     -- 0 = inactivo, 1 = activo
-    status            SMALLINT     NOT NULL DEFAULT 0,
+    status            SMALLINT     NOT NULL DEFAULT 0
 );
 
 CREATE INDEX ON cards (code);
 CREATE INDEX ON cards (status);
 
-INSERT INTO cards (name, code, activation_price, status) VALUES
-    ('Essencial', 'ESS', 0.00, 1),
-    ('Família', 'FAM', 15.00, 1),
-    ('Premium', 'PRM', 25.00, 1),
-    ('Sénior', 'SEN', 10.00, 1),
-    ('Saúde Total', 'TOT', 35.00, 1),
-    ('Estudante', 'EST', 0.00, 1),
-    ('Empresarial', 'EMP', 20.00, 1),
-    ('Clássico', 'CLA', 12.50, 0);
+INSERT INTO cards (name, code, activation_price, card_number, status) VALUES
+    ('Essencial', 'ESS', 0.00, 100000, 1),
+    ('Família', 'FAM', 15.00, 200000, 1),
+    ('Premium', 'PRM', 25.00, 300000, 1),
+    ('Sénior', 'SEN', 10.00, 400000, 1),
+    ('Saúde Total', 'TOT', 35.00, 500000, 1),
+    ('Estudante', 'EST', 0.00, 600000, 1),
+    ('Empresarial', 'EMP', 20.00, 700000, 1),
+    ('Clássico', 'CLA', 12.50, 800000, 0);
+
+-- Tarifário por cartão: preço por elemento pagante ativo, em escalões por nº mínimo de
+-- pagantes. O escalão aplicável a um cliente é o de maior min_persons <= nº de pagantes ativos.
+CREATE TABLE card_prices (
+    id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    card_id      BIGINT   NOT NULL REFERENCES cards (id),
+    -- nº mínimo de elementos pagantes ativos a partir do qual este escalão se aplica
+    min_persons  INTEGER  NOT NULL CHECK (min_persons >= 1),
+    -- preço por cada elemento pagante ativo
+    price        NUMERIC(11, 3) NOT NULL DEFAULT 0,
+    UNIQUE (card_id, min_persons)
+);
+
+-- Sem CREATE INDEX ON card_prices (card_id): o índice do UNIQUE acima já tem card_id como
+-- coluna inicial e serve as pesquisas por cartão.
+
+-- Seed dos escalões para os 8 cartões acima. Os ids de cards são GENERATED ALWAYS AS IDENTITY,
+-- por isso a ligação é feita por code, nunca assumindo ids literais.
+INSERT INTO card_prices (card_id, min_persons, price)
+SELECT c.id, v.min_persons, v.price
+FROM cards c
+JOIN (VALUES
+    ('ESS', 1, 9.900), ('ESS', 3, 8.500), ('ESS', 5, 7.250),
+    ('FAM', 1, 14.500), ('FAM', 3, 12.000), ('FAM', 5, 9.750),
+    ('PRM', 1, 24.900), ('PRM', 3, 21.500), ('PRM', 5, 18.250),
+    ('SEN', 1, 12.500), ('SEN', 3, 10.750), ('SEN', 5, 9.000),
+    ('TOT', 1, 34.900), ('TOT', 3, 30.000), ('TOT', 5, 26.500),
+    ('EST', 1, 6.500),
+    ('EMP', 1, 18.900), ('EMP', 5, 16.250), ('EMP', 10, 13.500),
+    ('CLA', 1, 11.250)
+) AS v (code, min_persons, price) ON v.code = c.code;
 
 CREATE TABLE clients (
     id                     BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -61,7 +92,7 @@ CREATE TABLE clients (
     total_persons          SMALLINT    NOT NULL DEFAULT 0,
     total_paying           SMALLINT    NOT NULL DEFAULT 0,
     price                  NUMERIC(11, 2) NOT NULL DEFAULT 0,
-    card_id                BIGINT REFERENCES cards (id),
+    card_id                BIGINT NOT NULL REFERENCES cards (id),
     card_sent              BOOLEAN     NOT NULL DEFAULT false,
     auto_renew             BOOLEAN     NOT NULL DEFAULT false,
     notes                  TEXT        NOT NULL DEFAULT '',

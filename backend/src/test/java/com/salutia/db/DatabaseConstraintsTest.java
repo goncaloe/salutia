@@ -1,5 +1,7 @@
 package com.salutia.db;
 
+import java.math.BigDecimal;
+
 import com.salutia.TestcontainersConfiguration;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -84,8 +86,44 @@ class DatabaseConstraintsTest {
         }).doesNotThrowAnyException();
     }
 
+    @Test
+    void clientsRequireCard() {
+        assertThatExceptionOfType(DataIntegrityViolationException.class)
+                .isThrownBy(() -> jdbcTemplate.update("INSERT INTO clients DEFAULT VALUES"));
+    }
+
+    @Test
+    void cardPricesRejectsMinPersonsBelowZero() {
+        long cardId = insertCard();
+
+        assertThatExceptionOfType(DataIntegrityViolationException.class)
+                .isThrownBy(() -> insertCardPrice(cardId, 0, new BigDecimal("10.000")));
+    }
+
+    @Test
+    void cardPricesRejectsDuplicateMinPersonsForSameCard() {
+        long cardId = insertCard();
+        insertCardPrice(cardId, 1, new BigDecimal("10.000"));
+
+        assertThatExceptionOfType(DataIntegrityViolationException.class)
+                .isThrownBy(() -> insertCardPrice(cardId, 1, new BigDecimal("12.000")));
+    }
+
+    @Test
+    void cardPricesAllowsSameMinPersonsForDifferentCards() {
+        long cardIdA = insertCard();
+        long cardIdB = insertCard();
+
+        assertThatCode(() -> {
+            insertCardPrice(cardIdA, 1, new BigDecimal("10.000"));
+            insertCardPrice(cardIdB, 1, new BigDecimal("12.000"));
+        }).doesNotThrowAnyException();
+    }
+
     private long insertClient() {
-        return jdbcTemplate.queryForObject("INSERT INTO clients DEFAULT VALUES RETURNING id", Long.class);
+        long cardId = insertCard();
+        return jdbcTemplate.queryForObject(
+                "INSERT INTO clients (card_id) VALUES (?) RETURNING id", Long.class, cardId);
     }
 
     private void insertPerson(long clientId, boolean isMain, String name) {
@@ -108,5 +146,11 @@ class DatabaseConstraintsTest {
         jdbcTemplate.update(
                 "INSERT INTO client_persons (client_id, card_id, card_number, name) VALUES (?, ?, ?, ?)",
                 clientId, cardId, cardNumber, name);
+    }
+
+    private void insertCardPrice(long cardId, int minPersons, BigDecimal price) {
+        jdbcTemplate.update(
+                "INSERT INTO card_prices (card_id, min_persons, price) VALUES (?, ?, ?)",
+                cardId, minPersons, price);
     }
 }

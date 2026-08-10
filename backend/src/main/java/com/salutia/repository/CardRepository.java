@@ -1,23 +1,12 @@
 package com.salutia.repository;
 
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.stereotype.Repository;
+import java.util.List;
 
-@Repository
-public class CardRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
 
-    private final JdbcTemplate jdbcTemplate;
+import com.salutia.domain.Card;
 
-    public CardRepository(JdbcTemplate jdbcTemplate) {
-        this.jdbcTemplate = jdbcTemplate;
-    }
+public interface CardRepository extends JpaRepository<Card, Long> {
 
-    // Avança a sequência do card de forma atómica: o UPDATE toma lock de linha até ao
-    // commit, serializando pedidos concorrentes para o mesmo cardId.
-    public Long assignNextCardNumber(Long cardId) {
-        return jdbcTemplate.queryForObject(
-                "UPDATE cards SET card_number = card_number + 1 "
-                        + "WHERE id = ? RETURNING card_number - 1",
-                Long.class, cardId);
-    }
+    List<Card> findAllByOrderByNameAsc();
 }

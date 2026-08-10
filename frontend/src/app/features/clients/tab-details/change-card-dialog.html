@@ -1,0 +1,37 @@
+<app-dialog-header>
+  Alterar Plano
+  <span class="pill pill--warn pill--bare">Renumera e recalcula</span>
+</app-dialog-header>
+
+<form [formGroup]="form" (ngSubmit)="saveCard()">
+  <mat-dialog-content class="dialog-content">
+    <p class="muted" style="margin: 0 0 14px; font-size: 12.5px; line-height: 1.5">
+      Esta ação atribui novos números de cartão a todos os beneficiários e recalcula o preço do
+      contrato de acordo com o tarifário do novo cartão.
+    </p>
+
+    <label class="field">
+      <span>Cartão</span>
+      <select class="inp" formControlName="cardId">
+        @for (card of cardOptions(); track card.id) {
+          <option [value]="card.id">{{ card.name }}</option>
+        }
+      </select>
+    </label>
+
+    @if (saveError(); as err) {
+      <p class="err" style="margin-top: 10px">{{ err }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancelar</button>
+    <button matButton="filled" type="submit" [disabled]="saving()">
+      @if (saving()) {
+        A gravar...
+      } @else {
+        Guardar
+      }
+    </button>
+  </mat-dialog-actions>
+</form>

@@ -75,7 +75,6 @@ export interface ClientDetail {
 
 export interface ClientContractUpdate {
   agentId: number | null;
-  price: number | null;
   cardSent: boolean;
   startAt: string | null;
   endAt: string | null;
@@ -212,6 +211,12 @@ export class ClientsService {
   updateBank(clientId: number, payload: ClientBankUpdate): Observable<ClientDetail> {
     return this.http
       .put<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/bank`, payload)
+      .pipe(tap((updated) => this.clientDetail.set(updated)));
+  }
+
+  updateCard(clientId: number, cardId: number): Observable<ClientDetail> {
+    return this.http
+      .put<ClientDetail>(`${CLIENTS_API_URL}/${clientId}/card`, { cardId })
       .pipe(tap((updated) => this.clientDetail.set(updated)));
   }
 

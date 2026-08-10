@@ -31,7 +31,7 @@ public class ClientDetailDto {
     private final String notes;
     private final OffsetDateTime createdAt;
     private final Short status;
-    private final ClientCardDto card;
+    private final CardDto card;
     private final List<PersonDto> persons;
 
     public ClientDetailDto(Long id, Long agentId, OffsetDateTime startAt, OffsetDateTime endAt,
@@ -39,7 +39,7 @@ public class ClientDetailDto {
             String street, String house, String location, String city, String district,
             Short totalPersons, Short totalPaying, BigDecimal price,
             boolean cardSent, boolean autoRenew, String notes,
-            OffsetDateTime createdAt, Short status, ClientCardDto card, List<PersonDto> persons) {
+            OffsetDateTime createdAt, Short status, CardDto card, List<PersonDto> persons) {
         this.id = id;
         this.agentId = agentId;
         this.startAt = startAt;

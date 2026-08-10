@@ -17,9 +17,10 @@ import org.springframework.web.server.ResponseStatusException;
 import com.salutia.domain.Card;
 import com.salutia.domain.Client;
 import com.salutia.domain.ClientPerson;
+import com.salutia.dto.CardDto;
 import com.salutia.dto.ClientAddressDto;
 import com.salutia.dto.ClientBankDto;
-import com.salutia.dto.ClientCardDto;
+import com.salutia.dto.ClientCardUpdateDto;
 import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
@@ -27,6 +28,7 @@ import com.salutia.dto.ClientNotesDto;
 import com.salutia.dto.PersonCreateDto;
 import com.salutia.dto.PersonDto;
 import com.salutia.dto.PersonUpdateDto;
+import com.salutia.repository.CardNumberRepository;
 import com.salutia.repository.CardRepository;
 import com.salutia.repository.PersonRepository;
 import com.salutia.repository.ClientRepository;
@@ -38,12 +40,17 @@ public class ClientServiceImpl implements ClientService {
     private final ClientRepository clientRepository;
     private final PersonRepository personRepository;
     private final CardRepository cardRepository;
+    private final CardNumberRepository cardNumberRepository;
+    private final ClientPricingService pricingService;
 
     public ClientServiceImpl(ClientRepository clientRepository, PersonRepository personRepository,
-            CardRepository cardRepository) {
+            CardRepository cardRepository, CardNumberRepository cardNumberRepository,
+            ClientPricingService pricingService) {
         this.clientRepository = clientRepository;
         this.personRepository = personRepository;
         this.cardRepository = cardRepository;
+        this.cardNumberRepository = cardNumberRepository;
+        this.pricingService = pricingService;
     }
 
     @Override
@@ -68,7 +75,12 @@ public class ClientServiceImpl implements ClientService {
     }
 
     private ClientDetailDto toDetailDto(Client client, List<ClientPerson> persons) {
-        Card card = client.getCard();
+        return toDetailDto(client, client.getCard(), persons);
+    }
+
+    // Sobrecarga que recebe o Card já carregado, para usar em fluxos onde client.getCard()
+    // ainda aponta para o cartão antigo (card_id é insertable = false, updatable = false).
+    private ClientDetailDto toDetailDto(Client client, Card card, List<ClientPerson> persons) {
         return new ClientDetailDto(
                 client.getId(),
                 client.getAgentId(),
@@ -103,7 +115,6 @@ public class ClientServiceImpl implements ClientService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
 
         client.setAgentId(dto.getAgentId());
-        client.setPrice(dto.getPrice());
         client.setCardSent(dto.isCardSent());
         client.setStartAt(dto.getStartAt());
         client.setEndAt(dto.getEndAt());
@@ -133,9 +144,6 @@ public class ClientServiceImpl implements ClientService {
     public ClientDetailDto createPerson(Long clientId, PersonCreateDto dto) {
         Client client = clientRepository.findByIdWithCard(clientId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
-        if (client.getCardId() == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cliente sem cartão associado");
-        }
 
         ClientPerson person = new ClientPerson();
         person.setClientId(clientId);
@@ -144,7 +152,7 @@ public class ClientServiceImpl implements ClientService {
         person.setName(orEmpty(dto.getName()));
         person.setEmail(orEmpty(dto.getEmail()));
         person.setCardId(client.getCardId());
-        person.setCardNumber(cardRepository.assignNextCardNumber(client.getCardId()));
+        person.setCardNumber(cardNumberRepository.assignNextCardNumber(client.getCardId()));
         person.setGender(orEmpty(dto.getGender()));
         person.setBirthDate(dto.getBirthDate());
         person.setIdentType(orZero(dto.getIdentType()));
@@ -154,7 +162,11 @@ public class ClientServiceImpl implements ClientService {
         person.setPaying(dto.isPaying());
         person.setStatus(orZero(dto.getStatus()));
 
-        personRepository.save(person);
+        // flush antes do recálculo: o count seguinte tem de ver esta linha na mesma transação
+        personRepository.saveAndFlush(person);
+
+        pricingService.recalculate(client);
+        clientRepository.save(client);
 
         List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(clientId);
         return toDetailDto(client, persons);
@@ -184,7 +196,11 @@ public class ClientServiceImpl implements ClientService {
         person.setPaying(dto.isPaying());
         person.setStatus(orZero(dto.getStatus()));
 
-        personRepository.save(person);
+        // flush antes do recálculo: paying/status podem ter mudado e o count tem de ver a alteração
+        personRepository.saveAndFlush(person);
+
+        pricingService.recalculate(client);
+        clientRepository.save(client);
 
         List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(clientId);
         return toDetailDto(client, persons);
@@ -221,6 +237,42 @@ public class ClientServiceImpl implements ClientService {
         Client saved = clientRepository.save(client);
         List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(clientId);
         return toDetailDto(saved, persons);
+    }
+
+    @Override
+    @Transactional
+    public ClientDetailDto updateCard(Long clientId, ClientCardUpdateDto dto) {
+        Client client = clientRepository.findByIdWithCard(clientId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente não encontrado"));
+
+        Long newCardId = dto.getCardId();
+        if (newCardId == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cartão obrigatório");
+        }
+
+        Card newCard = cardRepository.findById(newCardId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cartão não encontrado"));
+
+        List<ClientPerson> persons = personRepository.findByClientIdOrderByMainDescIdAsc(clientId);
+
+        // idempotente: já é este o cartão, não mexe em nada nem queima números da sequência
+        if (newCardId.equals(client.getCardId())) {
+            return toDetailDto(client, newCard, persons);
+        }
+
+        client.setCardId(newCardId);
+
+        // titular primeiro (findByClientIdOrderByMainDescIdAsc), fica com o número mais baixo
+        for (ClientPerson person : persons) {
+            person.setCardId(newCardId);
+            person.setCardNumber(cardNumberRepository.assignNextCardNumber(newCardId));
+        }
+        personRepository.saveAllAndFlush(persons);
+
+        pricingService.recalculate(client);
+        Client saved = clientRepository.save(client);
+
+        return toDetailDto(saved, newCard, persons);
     }
 
     //métodos auxiliares:
@@ -261,11 +313,11 @@ public class ClientServiceImpl implements ClientService {
                 person.getCreatedAt());
     }
 
-    private ClientCardDto toCardDto(Card card) {
+    private CardDto toCardDto(Card card) {
         if (card == null) {
             return null;
         }
-        return new ClientCardDto(
+        return new CardDto(
                 card.getId(),
                 card.getName(),
                 card.getCode(),
