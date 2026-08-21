@@ -1,3 +1,24 @@
+# Perfil de desenvolvimento: liga ao PostgreSQL alojado no Supabase em vez do
+# contentor local do docker-compose.yml. O perfil por omissão (application.yml)
+# continua a apontar para localhost, tal como os testes com Testcontainers.
+#
+#   cd backend && mvn spring-boot:run "-Dspring-boot.run.profiles=dev"
+#
+# As credenciais vivem em backend/.env, fora do controlo de versões — ver .env.example.
+spring:
+  config:
+    import:
+      # ./ quando se corre a partir de backend/, ./backend/ quando se corre da raiz
+      - optional:file:./.env[.properties]
+      - optional:file:./backend/.env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+
 logging:
   level:
     com.salutia: DEBUG

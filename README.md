@@ -134,6 +134,25 @@ npm install
 npm start
 ```
 
+### Em alternativa ao Docker: base de dados num host externo (perfil `dev`)
+
+O perfil `dev` aponta o backend para um PostgreSQL alojado num host externo em vez do
+contentor local, dispensando o passo 1. As credenciais ficam em `backend/.env`,
+que está no `.gitignore` e nunca é versionado:
+
+```bash
+cd backend
+cp .env.example .env      # preencher com os dados de conexão ao PostgreSQL  
+mvn spring-boot:run "-Dspring-boot.run.profiles=dev"
+
+# com dados fake, acumulando os dois perfis
+mvn spring-boot:run "-Dspring-boot.run.profiles=dev,seed" "-Dspring-boot.run.arguments=--seed.count=50"
+```
+
+As migrations do Flyway são aplicadas ao PostgreSQL externo no arranque, tal como acontece
+com o Postgres local. Os testes de integração continuam a usar Testcontainers e
+não são afetados por este perfil.
+
 ## Estado atual
 
 Projeto em desenvolvimento ativo. Já implementado: base do backend (camadas, migrations, endpoints de leitura e edição de clientes), o motor de preços descrito acima, e a área de Clientes no frontend — listagem paginada e filtrável, ficha de detalhe com edição de contrato, notas, morada, beneficiários e mudança de plano.
