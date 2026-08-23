@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
 
 import { ClientsService } from '../../services/clients-service';
@@ -22,7 +21,6 @@ import { StatusChip } from '../../shared/ui/status-chip';
     RouterLink,
     MatMenuModule,
     MatCheckboxModule,
-    MatTableModule,
     Icon,
     Pager,
     Skeleton,
@@ -44,16 +42,6 @@ export class ClientsList {
   protected readonly searchTerm = this.clientsService.searchTerm;
   protected readonly statusFilter = this.clientsService.statusFilter;
   protected readonly statusFilterOptions = CLIENT_STATUS_FILTER_OPTIONS;
-
-  protected readonly displayedColumns = [
-    'contractNumber',
-    'name',
-    'nif',
-    'card',
-    'dependents',
-    'cardSent',
-    'status',
-  ];
 
   protected contractNumber(id: number): string {
     return `N-${id}`;

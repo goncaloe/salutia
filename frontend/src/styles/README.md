@@ -6,11 +6,11 @@ o protótipo, não os defaults do Material.
 
 ## Ficheiros
 
-| Ficheiro | Papel |
-| --- | --- |
-| `_tokens.scss` | Tokens do design em cru (`--bg`, `--fg`, `--accent`, `--r-m`, `--nav-w`, `--top-h`, …), copiados de `crm.css`. Valores light em `:root`, dark em `:root[data-theme='dark']`. |
-| `_material-bridge.scss` | Mapeia esses tokens nos tokens de sistema `--mat-sys-*` emitidos por `mat.theme()` em `styles.scss`. |
-| `_base.scss`, `_components.scss`, `_utilities.scss` | Classes utilitárias escritas à mão, portadas de `crm.css` (`.card`, `.btn`, `.pill`, `.tab`, `.dl`, `.fact`, `.facts`, `.money`, `.bitem`, `.eyebrow`, …). |
+| Ficheiro                                            | Papel                                                                                                                                                                        |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_tokens.scss`                                      | Tokens do design em cru (`--bg`, `--fg`, `--accent`, `--r-m`, `--nav-w`, `--top-h`, …), copiados de `crm.css`. Valores light em `:root`, dark em `:root[data-theme='dark']`. |
+| `_material-bridge.scss`                             | Mapeia esses tokens nos tokens de sistema `--mat-sys-*` emitidos por `mat.theme()` em `styles.scss`.                                                                         |
+| `_base.scss`, `_components.scss`, `_utilities.scss` | Classes utilitárias escritas à mão, portadas de `crm.css` (`.card`, `.btn`, `.pill`, `.tab`, `.dl`, `.fact`, `.facts`, `.money`, `.bitem`, `.eyebrow`, …).                   |
 
 As classes utilitárias são usadas como CSS simples nos templates, lado a lado com componentes
 Material. É intencional, não legado por limpar.
@@ -25,8 +25,7 @@ Material. É intencional, não legado por limpar.
   nos tokens do design e os `--mat-sys-*` seguem sozinhos.
 - **(b) densidade/alturas** — a density-scale resolve em build-time e não é alcançável por
   `--mat-sys-*`; usam-se os mixins `mat.form-field-overrides()`, `mat.button-overrides()`,
-  `mat.table-overrides()`, `mat.toolbar-overrides()`, `mat.list-overrides()`, que dão `@error`
-  em nome de token inválido.
+  `mat.toolbar-overrides()`, `mat.list-overrides()`, que dão `@error` em nome de token inválido.
 - **(c) conflitos de papel** — resolvidos ao nível do componente, não do sistema.
 - **(d) patches por seletor** — casos sem token nenhum, corrigidos apontando às classes
   estruturais do próprio Material (`.mdc-list-item`, `.cdk-overlay-dark-backdrop`). Ler este

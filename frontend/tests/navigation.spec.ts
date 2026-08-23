@@ -16,3 +16,18 @@ test('navega para a lista de clientes através do menu lateral', async ({ page }
   await expect(page).toHaveURL(/\/clients$/);
   await expect(page.getByRole('heading', { name: 'Lista de Clientes' })).toBeVisible();
 });
+
+test('a lista de clientes é anunciada como tabela', async ({ page }) => {
+  await page.goto('/clients');
+
+  await expect(page.getByRole('table')).toBeVisible();
+});
+
+test('uma linha da tabela de clientes navega para o cliente correspondente', async ({ page }) => {
+  await page.goto('/clients');
+
+  const firstRow = page.getByRole('table').getByRole('row').nth(1);
+  await firstRow.getByRole('link').click();
+
+  await expect(page).toHaveURL(/\/clients\/\d+$/);
+});
