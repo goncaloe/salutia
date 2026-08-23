@@ -22,6 +22,6 @@ logs/
 .playwright-cli
 .claude
 .agents
-/skills-lock.json
-/CLAUDE.md
-/AGENTS.md
+skills-lock.json
+CLAUDE.md
+AGENTS.md
