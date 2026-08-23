@@ -47,6 +47,8 @@ escalem da mesma maneira. Valores novos seguem a mesma escala.
 
 Dois sistemas convivem por desenho:
 
-- `<app-icon name="…">` (`src/app/shared/ui/icon.ts`) — SVGs inline portados 1:1 do conjunto de
-  `crm.js`, usados onde as classes portadas (`.btn`, `.pill`, `.tab`) esperam um `svg`.
+- `<app-icon name="…">` (`src/app/shared/ui/icon.ts`) — SVGs inline, na maioria portados 1:1 do
+  conjunto de `crm.js`; os glifos que `crm.js` não cobre vêm diretamente do Lucide (mesma
+  linhagem), normalizados para o mesmo `viewBox`/traço. Usados onde as classes portadas (`.btn`,
+  `.pill`, `.tab`) esperam um `svg`.
 - `<mat-icon>` — Material Symbols, usado dentro de componentes Material (menus, listas, diálogos).
