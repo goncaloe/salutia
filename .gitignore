@@ -21,3 +21,7 @@ logs/
 .vscode
 .playwright-cli
 .claude
+.agents
+/skills-lock.json
+/CLAUDE.md
+/AGENTS.md
