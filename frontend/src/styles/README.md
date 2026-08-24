@@ -25,7 +25,7 @@ Material. É intencional, não legado por limpar.
   nos tokens do design e os `--mat-sys-*` seguem sozinhos.
 - **(b) densidade/alturas** — a density-scale resolve em build-time e não é alcançável por
   `--mat-sys-*`; usam-se os mixins `mat.form-field-overrides()`, `mat.button-overrides()`,
-  `mat.toolbar-overrides()`, `mat.list-overrides()`, que dão `@error` em nome de token inválido.
+  `mat.toolbar-overrides()`, que dão `@error` em nome de token inválido.
 - **(c) conflitos de papel** — resolvidos ao nível do componente, não do sistema.
 - **(d) patches por seletor** — casos sem token nenhum, corrigidos apontando às classes
   estruturais do próprio Material (`.mdc-list-item`, `.cdk-overlay-dark-backdrop`). Ler este
@@ -50,4 +50,4 @@ Dois sistemas convivem por desenho:
   conjunto de `crm.js`; os glifos que `crm.js` não cobre vêm diretamente do Lucide (mesma
   linhagem), normalizados para o mesmo `viewBox`/traço. Usados onde as classes portadas (`.btn`,
   `.pill`, `.tab`) esperam um `svg`.
-- `<mat-icon>` — Material Symbols, usado dentro de componentes Material (menus, listas, diálogos).
+- `<mat-icon>` — Material Symbols, usado dentro de componentes Material (menus, diálogos).

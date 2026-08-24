@@ -189,25 +189,6 @@
   )
 );
 
-// mat-nav-list (menu lateral) — bate com .nav__item de docs/design/assets/crm.css:163-179.
-// A forma do item activo (pill 9999px) não é alcançável por token nenhum — corrigida
-// directamente na classe estrutural do MDC em nav-main.scss.
-@include mat.list-overrides(
-  (
-    active-indicator-shape: var(--r-m),
-    list-item-one-line-container-height: 38px,
-    list-item-leading-icon-size: 20px,
-    list-item-leading-icon-start-space: 8px,
-    list-item-leading-icon-end-space: 9px,
-    list-item-label-text-size: 14.3px,
-    list-item-label-text-weight: 500,
-    list-item-label-text-color: var(--fg-2),
-    list-item-leading-icon-color: var(--fg-2),
-    list-item-hover-label-text-color: var(--fg),
-    list-item-hover-leading-icon-color: var(--fg),
-  )
-);
-
 :root {
   // icon-button: alinha com o sistema de controlos de 28px (density mixin cap a 24px, por
   // isso o token final aplica-se directamente).

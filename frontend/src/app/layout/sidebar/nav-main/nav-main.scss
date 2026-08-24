@@ -1,3 +1,4 @@
+// bate com .nav__scroll de docs/design/assets/crm.css:157.
 :host {
   display: block;
   flex: 1;
@@ -6,29 +7,44 @@
   padding: 8px 8px 16px;
 }
 
-a.active {
-  --mat-list-list-item-container-color: var(--mat-sys-secondary-container);
-  --mat-list-list-item-label-text-color: var(--mat-sys-on-secondary-container);
-  --mat-list-list-item-leading-icon-color: var(--mat-sys-on-secondary-container);
+// bate com .nav__item de docs/design/assets/crm.css:163-175. font-size ×1.1 (ver
+// styles/README.md); gap/padding/height/ícone ficam no valor literal do protótipo.
+a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 30px;
+  padding: 0 8px;
+  margin-bottom: 1px;
+  border-radius: var(--r-m);
+  color: var(--fg-2);
+  text-decoration: none;
+  font-size: 14.3px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background 0.12s,
+    color 0.12s;
 
-  // .mdc-list-item__primary-text tem a sua própria regra de font-weight (ligada ao token
-  // list-item-label-text-weight) — sobrepor no <a> pai não chega, o filho tem de ser visado.
-  .mdc-list-item__primary-text {
-    font-weight: 550;
+  app-icon svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    opacity: 0.8;
   }
-}
 
-// padding-right (16px por omissão) não tem token — só é alcançável com mais especificidade
-// do que a regra .mdc-list-item do Material. A forma do item (pill 9999px) já vem certa por
-// token — active-indicator-shape em _material-bridge.scss.
-.mdc-list-item.mdc-list-item--with-leading-icon {
-  padding-right: 8px;
-}
+  &:hover {
+    background: var(--surface-3);
+    color: var(--fg);
+  }
 
-.mat-icon {
-  opacity: 0.8;
-}
+  &[aria-current='page'] {
+    background: var(--accent-dim);
+    color: var(--accent-str);
+    font-weight: 550;
 
-a.active .mat-icon {
-  opacity: 1;
+    app-icon svg {
+      opacity: 1;
+    }
+  }
 }

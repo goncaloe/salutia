@@ -1,14 +1,13 @@
-<mat-nav-list>
+<nav aria-label="Navegação principal">
   @for (item of items(); track item.url) {
     <a
-      mat-list-item
       [routerLink]="item.url"
       routerLinkActive
       #rla="routerLinkActive"
-      [class.active]="rla.isActive"
+      [attr.aria-current]="rla.isActive ? 'page' : null"
     >
-      <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-      <span matListItemTitle>{{ item.title }}</span>
+      <app-icon [name]="item.icon" />
+      <span>{{ item.title }}</span>
     </a>
   }
-</mat-nav-list>
+</nav>

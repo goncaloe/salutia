@@ -17,6 +17,12 @@ test('navega para a lista de clientes através do menu lateral', async ({ page }
   await expect(page.getByRole('heading', { name: 'Lista de Clientes' })).toBeVisible();
 });
 
+test('a barra lateral é anunciada como navegação', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('navigation', { name: 'Navegação principal' })).toBeVisible();
+});
+
 test('a lista de clientes é anunciada como tabela', async ({ page }) => {
   await page.goto('/clients');
 
