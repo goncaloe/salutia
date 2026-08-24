@@ -182,13 +182,6 @@
   )
 );
 
-@include mat.toolbar-overrides(
-  (
-    standard-height: var(--top-h),
-    mobile-height: var(--top-h),
-  )
-);
-
 :root {
   // icon-button: alinha com o sistema de controlos de 28px (density mixin cap a 24px, por
   // isso o token final aplica-se directamente).

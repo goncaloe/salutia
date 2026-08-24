@@ -23,6 +23,12 @@ test('a barra lateral é anunciada como navegação', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Navegação principal' })).toBeVisible();
 });
 
+test('o cabeçalho é anunciado como banner', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('banner')).toBeVisible();
+});
+
 test('a lista de clientes é anunciada como tabela', async ({ page }) => {
   await page.goto('/clients');
 

@@ -1,6 +1,11 @@
-<mat-toolbar class="header-toolbar">
-  <button matIconButton (click)="toggleSidenav.emit()" aria-label="Alternar menu">
-    <mat-icon>menu</mat-icon>
+<header>
+  <button
+    class="btn btn--ghost btn--icon btn--sm"
+    type="button"
+    (click)="toggleSidenav.emit()"
+    aria-label="Alternar menu"
+  >
+    <app-icon name="menu" />
   </button>
   <mat-divider vertical />
   <nav class="breadcrumb">
@@ -16,4 +21,4 @@
   </nav>
 
   <span class="demo-badge">Dados de demonstração</span>
-</mat-toolbar>
+</header>
