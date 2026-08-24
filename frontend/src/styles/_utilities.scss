@@ -21,7 +21,7 @@
 }
 
 .eyebrow {
-  font-size: 12px;
+  font-size: var(--text-12);
   font-weight: 590;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -32,7 +32,7 @@
   height: 1px;
   background: var(--border);
   border: 0;
-  margin: 12px 0;
+  margin: var(--space-12) 0;
 }
 
 .hr--v {
@@ -44,7 +44,7 @@
 .row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .wrap {
@@ -58,12 +58,12 @@
 .stack-v {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-10);
 }
 
 .grid {
   display: grid;
-  gap: 12px;
+  gap: var(--space-12);
 }
 
 .g-2 {
@@ -103,7 +103,8 @@
 }
 
 .page {
-  padding: 16px 18px 40px;
+  padding: var(--space-16) calc(var(--space-16) + var(--space-2))
+    calc(var(--space-24) + var(--space-16));
 }
 
 .page-header {
@@ -139,9 +140,9 @@
   bottom: calc(100% + 5px);
   left: 50%;
   transform: translateX(-50%);
-  padding: 4px 7px;
+  padding: var(--space-4) var(--space-6);
   border-radius: 4px;
-  font-size: 12px;
+  font-size: var(--text-12);
   background: var(--fg);
   color: var(--bg);
   white-space: nowrap;

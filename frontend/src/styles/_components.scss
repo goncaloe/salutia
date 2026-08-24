@@ -13,14 +13,14 @@
 .card__h {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-12);
   border-bottom: 1px solid var(--border);
   min-height: 38px;
 
   h2,
   h3 {
-    font-size: 14px;
+    font-size: var(--text-14);
     font-weight: 590;
     letter-spacing: 0;
   }
@@ -29,12 +29,12 @@
     margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-6);
   }
 }
 
 .card__b {
-  padding: 12px;
+  padding: var(--space-12);
 }
 
 .card__b--flush {
@@ -46,14 +46,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--space-6);
   height: 28px;
-  padding: 0 10px;
+  padding: 0 var(--space-10);
   border-radius: var(--r-m);
   border: 1px solid var(--border-str);
   background: var(--surface);
   color: var(--fg);
-  font-size: 14px;
+  font-size: var(--text-14);
   font-weight: 550;
   letter-spacing: 0.01em;
   cursor: pointer;
@@ -126,8 +126,8 @@
 
 .btn--sm {
   height: 24px;
-  padding: 0 7px;
-  font-size: 12.5px;
+  padding: 0 var(--space-6);
+  font-size: var(--text-12);
 
   svg,
   app-icon svg {
@@ -175,11 +175,11 @@
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-4);
   height: 19px;
-  padding: 0 7px;
+  padding: 0 var(--space-6);
   border-radius: 999px;
-  font-size: 12px;
+  font-size: var(--text-12);
   font-weight: 590;
   letter-spacing: 0.015em;
   white-space: nowrap;
@@ -251,7 +251,7 @@
   flex: none;
   display: grid;
   place-items: center;
-  font-size: 11.5px;
+  font-size: var(--text-11);
   font-weight: 620;
   letter-spacing: 0.02em;
   background: var(--surface-3);
@@ -262,13 +262,13 @@
 .avatar--sm {
   width: 20px;
   height: 20px;
-  font-size: 10px;
+  font-size: var(--text-11);
 }
 
 .avatar--lg {
   width: 40px;
   height: 40px;
-  font-size: 16.5px;
+  font-size: var(--text-17);
 }
 
 .avatar--accent {
@@ -280,7 +280,7 @@
 // ---------- tabs ----------
 .tabs {
   display: flex;
-  gap: 2px;
+  gap: var(--space-2);
   //border-bottom: 1px solid var(--border);
   overflow-x: auto;
   scrollbar-width: none;
@@ -294,12 +294,12 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   height: 36px;
-  padding: 0 11px;
+  padding: 0 var(--space-10);
   border: 0;
   background: transparent;
-  font-size: 14.5px;
+  font-size: var(--text-14);
   font-weight: 550;
   color: var(--muted);
   cursor: pointer;
@@ -335,9 +335,9 @@
 }
 
 .tab__c {
-  font-size: 11.5px;
+  font-size: var(--text-11);
   font-weight: 590;
-  padding: 1px 5px;
+  padding: var(--space-2) var(--space-4);
   border-radius: 999px;
   background: var(--surface-3);
   color: var(--muted);
@@ -353,18 +353,18 @@
   display: grid;
   grid-template-columns: 148px 1fr;
   gap: 0;
-  font-size: 14.5px;
+  font-size: var(--text-14);
 
   dt {
     color: var(--muted);
-    padding: 6px 0;
+    padding: var(--space-6) 0;
     border-bottom: 1px solid var(--border);
-    font-size: 13.5px;
+    font-size: var(--text-14);
   }
 
   dd {
     margin: 0;
-    padding: 6px 0;
+    padding: var(--space-6) 0;
     border-bottom: 1px solid var(--border);
     font-weight: 500;
   }
@@ -379,12 +379,12 @@
 .field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-4);
   min-width: 0;
 
   > label,
   > span {
-    font-size: 12px;
+    font-size: var(--text-12);
     font-weight: 550;
     letter-spacing: 0.07em;
     color: var(--muted);
@@ -394,12 +394,12 @@
 
 .inp {
   height: 28px;
-  padding: 0 8px;
+  padding: 0 var(--space-8);
   width: 100%;
   background: var(--surface);
   border: 1px solid var(--border-str);
   border-radius: var(--r-m);
-  font-size: 14.3px;
+  font-size: var(--text-14);
   transition:
     border-color 0.12s,
     box-shadow 0.12s;
@@ -428,14 +428,14 @@
 
 textarea.inp {
   height: auto;
-  padding: 6px 8px;
+  padding: var(--space-6) var(--space-8);
   resize: vertical;
   line-height: 1.5;
 }
 
 select.inp {
   appearance: none;
-  padding-right: 24px;
+  padding-right: var(--space-24);
   cursor: pointer;
   background-image:
     linear-gradient(45deg, transparent 50%, currentColor 50%),
@@ -450,16 +450,16 @@ select.inp {
 }
 
 .hint {
-  font-size: 12px;
+  font-size: var(--text-12);
   color: var(--muted);
 }
 
 .err {
-  font-size: 12px;
+  font-size: var(--text-12);
   color: var(--danger);
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-4);
 }
 
 .inp.is-err {
@@ -482,9 +482,9 @@ select.inp {
 .tbar {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-6);
   flex-wrap: wrap;
-  padding: 8px 12px;
+  padding: var(--space-8) var(--space-12);
   border-bottom: 1px solid var(--border);
 }
 
@@ -508,20 +508,20 @@ select.inp {
   }
 
   .inp {
-    padding-left: 27px;
+    padding-left: calc(var(--space-24) + var(--space-2));
   }
 }
 
 .fchip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--space-4);
   height: 28px;
-  padding: 0 7px 0 9px;
+  padding: 0 var(--space-6) 0 var(--space-8);
   border-radius: var(--r-m);
   border: 1px dashed var(--border-str);
   background: var(--surface);
-  font-size: 13px;
+  font-size: var(--text-13);
   font-weight: 500;
   color: var(--fg-2);
   cursor: pointer;
@@ -563,7 +563,7 @@ select.inp {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 14px;
+  font-size: var(--text-14);
 
   th {
     position: sticky;
@@ -571,19 +571,19 @@ select.inp {
     z-index: 2;
     background: var(--surface-2);
     text-align: left;
-    font-size: 12px;
+    font-size: var(--text-12);
     font-weight: 590;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--muted);
-    padding: 0 10px;
+    padding: 0 var(--space-10);
     height: 34px;
     white-space: nowrap;
     border-bottom: 1px solid var(--border);
   }
 
   td {
-    padding: 0 10px;
+    padding: 0 var(--space-10);
     height: var(--row-h);
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
@@ -622,11 +622,11 @@ select.inp {
 .pager {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   flex-wrap: wrap;
-  padding: 8px 12px;
+  padding: var(--space-8) var(--space-12);
   border-top: 1px solid var(--border);
-  font-size: 13px;
+  font-size: var(--text-13);
   color: var(--muted);
 }
 
@@ -636,7 +636,7 @@ select.inp {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   min-width: 0;
 }
 
@@ -646,19 +646,19 @@ select.inp {
 
 .pager__n {
   display: flex;
-  gap: 3px;
+  gap: var(--space-2);
   align-items: center;
   justify-content: center;
 
   button {
     min-width: 26px;
     height: 26px;
-    padding: 0 6px;
+    padding: 0 var(--space-6);
     border-radius: var(--r-s);
     border: 1px solid transparent;
     background: transparent;
     color: var(--fg-2);
-    font-size: 13px;
+    font-size: var(--text-13);
     font-weight: 550;
     cursor: pointer;
     font-variant-numeric: tabular-nums;
@@ -688,13 +688,13 @@ select.inp {
 
   .gap {
     color: var(--muted);
-    padding: 0 2px;
+    padding: 0 var(--space-2);
   }
 }
 
 // ---------- estado vazio (docs/design/assets/crm.css:725-727) ----------
 .empty {
-  padding: 40px 20px;
+  padding: calc(var(--space-24) + var(--space-16)) var(--space-20);
   text-align: center;
   color: var(--muted);
 
@@ -703,15 +703,15 @@ select.inp {
     width: 26px;
     height: 26px;
     opacity: 0.5;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-8);
   }
 
   b {
     display: block;
     color: var(--fg);
-    font-size: 14.5px;
+    font-size: var(--text-14);
     font-weight: 550;
-    margin-bottom: 3px;
+    margin-bottom: var(--space-2);
   }
 }
 
@@ -719,7 +719,7 @@ select.inp {
 .facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px 18px;
+  gap: var(--space-14) calc(var(--space-16) + var(--space-2));
 }
 
 .facts--2 {
@@ -728,11 +728,11 @@ select.inp {
 
 .fact {
   .eyebrow {
-    margin-bottom: 3px;
+    margin-bottom: var(--space-2);
   }
 
   .fact__value {
-    font-size: 15px;
+    font-size: var(--text-15);
     font-weight: 500;
   }
 }
@@ -747,16 +747,16 @@ select.inp {
 .money {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-16);
   flex-wrap: wrap;
-  padding: 10px 12px;
+  padding: var(--space-10) var(--space-12);
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--r-m);
 }
 
 .money__v {
-  font-size: 17.5px;
+  font-size: var(--text-17);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -767,23 +767,23 @@ select.inp {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 2px;
-  font-size: 13px;
+  gap: var(--space-2);
+  font-size: var(--text-13);
 }
 
 // ---------- lista de verificação do estado do processo (docs/design/cliente-detalhe.html:63-65) ----------
 .checks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 22px;
+  gap: 0 calc(var(--space-20) + var(--space-2));
 }
 
 .check {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14.5px;
-  padding: 8px 0;
+  gap: var(--space-8);
+  font-size: var(--text-14);
+  padding: var(--space-8) 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -809,8 +809,8 @@ select.inp {
 .bitem {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 13px 12px;
+  gap: var(--space-14);
+  padding: var(--space-12) var(--space-12);
   border-bottom: 1px solid var(--border);
   transition: background 0.1s;
 
@@ -831,26 +831,26 @@ select.inp {
 .bitem__top {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   flex-wrap: wrap;
 }
 
 .bitem__nome {
-  font-size: 15px;
+  font-size: var(--text-15);
   font-weight: 590;
 }
 
 .bitem__num {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13.75px;
+  gap: var(--space-6);
+  font-size: var(--text-14);
   font-weight: 550;
   color: var(--fg);
 
   .mono {
-    font-size: 14.5px;
-    padding: 1px 7px;
+    font-size: var(--text-14);
+    padding: var(--space-2) var(--space-6);
     border-radius: var(--r-m);
     background: color-mix(in oklab, var(--info) 11%, var(--surface));
     color: var(--info);
@@ -859,23 +859,23 @@ select.inp {
 }
 
 .bitem__meta {
-  font-size: 13px;
+  font-size: var(--text-13);
   color: var(--muted);
-  margin-top: 3px;
+  margin-top: var(--space-2);
 }
 
 .bitem__cts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5px 18px;
-  margin-top: 8px;
-  font-size: 13px;
+  gap: var(--space-4) calc(var(--space-16) + var(--space-2));
+  margin-top: var(--space-8);
+  font-size: var(--text-13);
 }
 
 .bitem__ct {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-6);
   min-width: 0;
 
   span {
@@ -896,7 +896,7 @@ select.inp {
 .bitem__acts {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-8);
   flex: none;
 }
 
@@ -904,7 +904,7 @@ select.inp {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 5px;
+  gap: var(--space-4);
 }
 
 @media (max-width: 760px) {
@@ -921,14 +921,14 @@ select.inp {
 .demo-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
+  gap: var(--space-4);
+  font-size: var(--text-11);
   font-weight: 550;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--warn);
   background: var(--warn-bg);
   border: 1px solid color-mix(in oklab, var(--warn) 30%, transparent);
-  padding: 3px 7px;
+  padding: var(--space-2) var(--space-6);
   border-radius: 999px;
 }
