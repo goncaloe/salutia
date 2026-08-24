@@ -35,9 +35,15 @@
       <mat-menu #statusMenu="matMenu">
         @for (code of statusFilterOptions; track code) {
           <button mat-menu-item (click)="$event.stopPropagation()">
-            <mat-checkbox [checked]="isStatusSelected(code)" (change)="toggleStatus(code)">
-              {{ code | clientStatusLabel }}
-            </mat-checkbox>
+            <label class="row">
+              <input
+                class="chk"
+                type="checkbox"
+                [checked]="isStatusSelected(code)"
+                (change)="toggleStatus(code)"
+              />
+              <span>{{ code | clientStatusLabel }}</span>
+            </label>
           </button>
         }
       </mat-menu>

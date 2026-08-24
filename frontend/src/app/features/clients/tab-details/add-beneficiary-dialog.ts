@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 import { ClientsService } from '../../../services/clients-service';
@@ -26,7 +25,7 @@ export interface AddBeneficiaryDialogData {
 
 @Component({
   selector: 'app-add-beneficiary-dialog',
-  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule, DialogHeader],
+  imports: [ReactiveFormsModule, MatDialogModule, DialogHeader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './add-beneficiary-dialog.html',
   styleUrl: './beneficiary-dialog.scss',

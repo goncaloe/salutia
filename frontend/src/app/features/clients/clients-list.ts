@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatMenuModule } from '@angular/material/menu';
 import { RouterLink } from '@angular/router';
 
@@ -20,7 +19,6 @@ import { StatusChip } from '../../shared/ui/status-chip';
   imports: [
     RouterLink,
     MatMenuModule,
-    MatCheckboxModule,
     Icon,
     Pager,
     Skeleton,

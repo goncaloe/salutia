@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 import { Card, CardsService } from '../../services/cards-service';
@@ -12,7 +11,7 @@ export interface EditCardDialogData {
 
 @Component({
   selector: 'app-edit-card-dialog',
-  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule, DialogHeader],
+  imports: [ReactiveFormsModule, MatDialogModule, DialogHeader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './edit-card-dialog.html',
   styleUrl: './edit-card-dialog.scss',

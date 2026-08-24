@@ -24,8 +24,8 @@ Material. É intencional, não legado por limpar.
   um único token do design, escrito uma só vez, por isso o bloco dark de `_tokens.scss` só mexe
   nos tokens do design e os `--mat-sys-*` seguem sozinhos.
 - **(b) densidade/alturas** — a density-scale resolve em build-time e não é alcançável por
-  `--mat-sys-*`; usam-se os mixins `mat.form-field-overrides()`, `mat.button-overrides()`,
-  que dão `@error` em nome de token inválido.
+  `--mat-sys-*`; usa-se o mixin `mat.form-field-overrides()`, que dá `@error` em nome de token
+  inválido.
 - **(c) conflitos de papel** — resolvidos ao nível do componente, não do sistema.
 - **(d) patches por seletor** — casos sem token nenhum, corrigidos apontando às classes
   estruturais do próprio Material (`.mdc-list-item`, `.cdk-overlay-dark-backdrop`). Ler este

@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 
 import { ClientDetail, ClientsService } from '../../../services/clients-service';
@@ -12,7 +11,7 @@ export interface EditNotesDialogData {
 
 @Component({
   selector: 'app-edit-notes-dialog',
-  imports: [ReactiveFormsModule, MatButtonModule, MatDialogModule, DialogHeader],
+  imports: [ReactiveFormsModule, MatDialogModule, DialogHeader],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './edit-notes-dialog.html',
   styleUrl: './edit-notes-dialog.scss',

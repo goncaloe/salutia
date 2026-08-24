@@ -161,27 +161,6 @@
   )
 );
 
-@include mat.button-overrides(
-  (
-    filled-container-height: 28px,
-    outlined-container-height: 28px,
-    protected-container-height: 28px,
-    text-container-height: 28px,
-    tonal-container-height: 28px,
-    filled-horizontal-padding: 10px,
-    outlined-horizontal-padding: 10px,
-    protected-horizontal-padding: 10px,
-    text-horizontal-padding: 10px,
-    text-with-icon-horizontal-padding: 10px,
-    tonal-horizontal-padding: 10px,
-    filled-container-shape: var(--r-m),
-    outlined-container-shape: var(--r-m),
-    protected-container-shape: var(--r-m),
-    text-container-shape: var(--r-m),
-    tonal-container-shape: var(--r-m),
-  )
-);
-
 :root {
   // icon-button: alinha com o sistema de controlos de 28px (density mixin cap a 24px, por
   // isso o token final aplica-se directamente).

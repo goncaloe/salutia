@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { MatDividerModule } from '@angular/material/divider';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 
@@ -8,7 +7,7 @@ import { Icon } from '../../shared/ui/icon';
 
 @Component({
   selector: 'app-site-header',
-  imports: [MatDividerModule, RouterLink, Icon],
+  imports: [RouterLink, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './site-header.html',
   styleUrl: './site-header.scss',

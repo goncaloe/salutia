@@ -64,8 +64,8 @@
   </mat-dialog-content>
 
   <mat-dialog-actions align="end">
-    <button matButton type="button" mat-dialog-close>Cancelar</button>
-    <button matButton="filled" type="submit" [disabled]="saving()">
+    <button class="btn btn--ghost" type="button" mat-dialog-close>Cancelar</button>
+    <button class="btn btn--primary" type="submit" [disabled]="saving()">
       @if (saving()) {
         A gravar...
       } @else {
