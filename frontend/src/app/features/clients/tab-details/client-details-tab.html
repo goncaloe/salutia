@@ -36,20 +36,20 @@
               <div class="eyebrow">Cartão</div>
               <span class="fact__value">{{ c.card?.name ?? '-' }}</span>
             </div>
-            <div class="fact" style="grid-column: span 2">
+            <div class="fact fact--span2">
               <div class="eyebrow">Data do contrato</div>
               <span class="fact__value"
                 >{{ c.startAt | date: 'dd/MM/yyyy' }} — {{ c.endAt | date: 'dd/MM/yyyy' }}</span
               >
               @if (c.autoRenew) {
-                <span class="pill pill--mute pill--bare" style="font-weight: 500; margin-left: 6px">
+                <span class="pill pill--mute pill--bare fact__renewal-pill">
                   Renovável
                 </span>
               }
             </div>
           </div>
 
-          <div class="money" style="margin-top: 16px">
+          <div class="money">
             <div>
               <div class="eyebrow">Valor do contrato</div>
               <div class="money__v">{{ c.price ?? 0 | currency: 'EUR' }}</div>
@@ -61,7 +61,7 @@
           </div>
 
           <hr class="hr" />
-          <div class="eyebrow" style="margin-bottom: 6px">Estado do processo</div>
+          <div class="eyebrow">Estado do processo</div>
           <div class="checks">
             <div class="check">
               <span>Pedido pelo cliente</span>
@@ -174,7 +174,7 @@
         </div>
         <div class="card__b" [class.has-notes]="c.notes">
           @if (c.notes) {
-            <p style="margin: 0; white-space: pre-wrap; font-size: 13.75px; line-height: 1.55">
+            <p class="notes-text">
               {{ c.notes }}
             </p>
           } @else {
@@ -196,21 +196,21 @@
             </button>
           </span>
         </div>
-        <div class="card__b stack-v" style="gap: 9px">
+        <div class="card__b stack-v">
           <div class="row">
-            <span class="muted" style="font-size: 13.2px">Entidade</span>
+            <span class="muted easypay__label">Entidade</span>
             <span class="spacer"></span>
             <span class="mono num">21098</span>
           </div>
           <div class="row">
-            <span class="muted" style="font-size: 13.2px">Referência MB</span>
+            <span class="muted easypay__label">Referência MB</span>
             <span class="spacer"></span>
             <span class="mono num">510965004</span>
           </div>
-          <div class="row" style="padding-top: 9px; border-top: 1px solid var(--border)">
-            <span class="muted" style="font-size: 13.2px">Valor a pagar</span>
+          <div class="row easypay__total">
+            <span class="muted easypay__label">Valor a pagar</span>
             <span class="spacer"></span>
-            <b class="num" style="font-size: 16.5px">23,41 €</b>
+            <b class="num easypay__value">23,41 €</b>
           </div>
         </div>
       </section>
@@ -228,7 +228,7 @@
             </button>
           </span>
         </div>
-        <div class="card__b stack-v" style="gap: 13px">
+        <div class="card__b stack-v bank-fields">
           <div class="fact">
             <div class="eyebrow">Titular</div>
             <span class="fact__value">{{ c.bankHolder ?? '-' }}</span>

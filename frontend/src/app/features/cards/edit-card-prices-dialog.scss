@@ -1,3 +1,13 @@
-// .field/.inp/.tbl/.pill/.dialog__content/.dialog__actions/.tblwrap--dialog são globais
-// (src/styles/_components.scss) — este ficheiro fica vazio de propósito, continua referenciado
-// por styleUrl.
+// .field/.inp/.tbl/.pill/.dialog__content/.dialog__actions/.dialog__lead/.tblwrap--dialog são
+// globais (src/styles/_components.scss).
+.tier-row {
+  gap: var(--space-4);
+}
+
+.tier-row__hint {
+  font-size: var(--text-12);
+}
+
+.tier-add {
+  margin-top: var(--space-10);
+}

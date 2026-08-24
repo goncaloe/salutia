@@ -1,2 +1,4 @@
-// .field/.inp/.dialog__content/.dialog__actions são globais (src/styles/_components.scss) —
-// este ficheiro fica vazio de propósito, continua referenciado por styleUrl.
+// .field/.inp/.dialog__content/.dialog__actions são globais (src/styles/_components.scss).
+.field-stack {
+  gap: var(--space-14);
+}

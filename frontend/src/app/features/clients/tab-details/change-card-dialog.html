@@ -5,7 +5,7 @@
 
 <form [formGroup]="form" (ngSubmit)="saveCard()">
   <mat-dialog-content class="dialog__content">
-    <p class="muted" style="margin: 0 0 14px; font-size: 12.5px; line-height: 1.5">
+    <p class="muted dialog__lead">
       Esta ação atribui novos números de cartão a todos os beneficiários e recalcula o preço do
       contrato de acordo com o tarifário do novo cartão.
     </p>
@@ -20,7 +20,7 @@
     </label>
 
     @if (saveError(); as err) {
-      <p class="err" style="margin-top: 10px">{{ err }}</p>
+      <p class="err">{{ err }}</p>
     }
   </mat-dialog-content>
 

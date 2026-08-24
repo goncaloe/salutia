@@ -2,7 +2,7 @@
 
 <form [formGroup]="form" (ngSubmit)="saveBank()">
   <mat-dialog-content class="dialog__content">
-    <div class="stack-v" style="gap: 13px">
+    <div class="stack-v field-stack">
       <label class="field">
         <span>Titular</span>
         <input class="inp" formControlName="bankHolder" />
@@ -20,7 +20,7 @@
     </div>
 
     @if (saveError(); as err) {
-      <p class="err" style="margin-top: 10px">{{ err }}</p>
+      <p class="err">{{ err }}</p>
     }
   </mat-dialog-content>
 

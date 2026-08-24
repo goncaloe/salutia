@@ -6,7 +6,7 @@
 <form [formGroup]="form" (ngSubmit)="saveCard()">
   <mat-dialog-content class="dialog__content">
     <div class="grid g-2">
-      <label class="field" style="grid-column: span 2">
+      <label class="field field--span2">
         <span>Nome</span>
         <input
           class="inp"
@@ -40,7 +40,7 @@
     </div>
 
     @if (saveError(); as err) {
-      <p class="err" style="margin-top: 10px">{{ err }}</p>
+      <p class="err">{{ err }}</p>
     }
   </mat-dialog-content>
 

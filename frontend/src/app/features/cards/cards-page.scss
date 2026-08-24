@@ -62,3 +62,30 @@
   display: flex;
   gap: var(--space-4);
 }
+
+.cardcard__name {
+  font-size: var(--text-17);
+  line-height: 1.2;
+}
+
+.cardcard__code {
+  font-size: var(--text-11);
+}
+
+.cardcard__price {
+  align-items: baseline;
+  gap: var(--space-6);
+}
+
+.cardcard__price-value {
+  font-size: var(--text-22);
+  letter-spacing: -0.02em;
+}
+
+.cardcard__price-unit {
+  font-size: var(--text-12);
+}
+
+.cardcard__activation {
+  font-size: var(--text-12);
+}

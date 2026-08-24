@@ -2,7 +2,7 @@
   <div class="chead__id">
     <app-avatar size="lg" tone="accent" [initials]="headerInitials()" />
     <div style="min-width: 0">
-      <div class="row wrap" style="gap: 8px">
+      <div class="row wrap">
         <h1>{{ mainPersonName() ?? (isLoading() ? 'A carregar…' : 'N-' + clientId) }}</h1>
         @if (client(); as c) {
           <app-status-chip [tone]="c.status | clientStatusBadgeVariant">
@@ -23,7 +23,7 @@
       </div>
     </div>
     <span class="spacer"></span>
-    <div class="row" style="gap: 7px; align-self: flex-start; margin-top: 1px">
+    <div class="row chead__actions" style="align-self: flex-start">
       <button class="btn btn--sm" type="button" (click)="openChangeCard()">
         <app-icon name="shield" />
         Alterar plano
