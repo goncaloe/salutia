@@ -154,7 +154,7 @@
 }
 
 // ---------- (b) densidade/alturas — density-scale resolve em build-time, não é alcançável por
-// --mat-sys-*; usam-se os mixins mat.<componente>-overrides(), que dão @error em nome inválido ----------
+// --mat-sys-*; usa-se o mixin mat.form-field-overrides(), que dá @error em nome inválido ----------
 @include mat.form-field-overrides(
   (
     container-height: 28px,
