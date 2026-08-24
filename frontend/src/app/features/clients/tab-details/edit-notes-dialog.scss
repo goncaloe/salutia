@@ -4,11 +4,11 @@
 // docs/design/assets/crm.css:603-604 (.modal__b/.modal__f) — padding no fundo do
 // conteúdo para não tocar na barra de ações, que replica o fundo/borda dessa barra.
 .mat-mdc-dialog-content {
-  padding-bottom: 14px;
+  padding-bottom: var(--space-14);
 }
 
 .mat-mdc-dialog-actions {
-  padding: 10px 14px;
+  padding: var(--space-10) var(--space-14);
   border-top: 1px solid var(--border);
   background: var(--surface-2);
   border-radius: 0 0 12px 12px;

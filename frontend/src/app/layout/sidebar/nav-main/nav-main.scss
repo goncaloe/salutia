@@ -4,7 +4,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 8px 8px 16px;
+  padding: var(--space-8) var(--space-8) var(--space-16);
 }
 
 // bate com .nav__item de docs/design/assets/crm.css:163-175. font-size ×1.1 (ver
@@ -12,14 +12,14 @@
 a {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: var(--space-8);
   height: 30px;
-  padding: 0 8px;
-  margin-bottom: 1px;
+  padding: 0 var(--space-8);
+  margin-bottom: var(--space-2);
   border-radius: var(--r-m);
   color: var(--fg-2);
   text-decoration: none;
-  font-size: 14.3px;
+  font-size: var(--text-14);
   font-weight: 500;
   white-space: nowrap;
   transition:

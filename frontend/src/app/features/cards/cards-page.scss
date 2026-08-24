@@ -1,15 +1,15 @@
 // Portado de docs/design/apolices.html:9-13 (.planocard) — sem cursor: grab, não há reordenação.
 .cardcard {
-  padding: 12px;
+  padding: var(--space-12);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: var(--space-8);
 }
 
 .cardcard__t {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .cardcard__m {
@@ -53,14 +53,14 @@
 .cardcard__tiers {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 11.5px;
+  gap: var(--space-2);
+  font-size: var(--text-11);
 }
 
 .cardcard__foot {
   margin-top: auto;
   display: flex;
-  gap: 5px;
+  gap: var(--space-4);
 }
 
 // mesmo estado de erro de clients-list (clients-list.scss:7-14)
@@ -69,6 +69,6 @@
   background: var(--danger-bg);
   color: var(--danger);
   border-radius: var(--r-m);
-  padding: 10px 12px;
-  font-size: 13px;
+  padding: var(--space-10) var(--space-12);
+  font-size: var(--text-14);
 }

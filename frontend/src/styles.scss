@@ -7,9 +7,9 @@
 
 html {
   color-scheme: light;
-  // Tamanho de letra base 10% maior (equivalente ao efeito tipográfico de um zoom
-  // de 110% no browser); os componentes que usam rem escalam a partir daqui.
-  font-size: 110%;
+  // Raiz tipográfica a 100% (16px). Os tokens de tipografía son px absolutos, polo
+  // que ningún valor da escala depende da raiz; 1rem volta a valer 16px.
+  font-size: 100%;
 
   @include mat.theme(
     (

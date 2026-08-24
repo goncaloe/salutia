@@ -7,9 +7,9 @@
 header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-10);
   height: var(--top-h);
-  padding: 0 14px;
+  padding: 0 var(--space-14);
   border-bottom: 1px solid var(--border);
 }
 
@@ -24,11 +24,11 @@ header {
 .breadcrumb-list {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-8);
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.875rem;
+  font-size: var(--text-14);
 }
 
 .breadcrumb-item a {

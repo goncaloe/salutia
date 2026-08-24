@@ -37,10 +37,12 @@ sem `!important`.
 
 ## Escala tipográfica
 
-Todos os `font-size` base destes ficheiros são ×1.1 face aos valores literais do ficheiro de
-design (o `13px` do design é `14.3px` aqui). É um aumento global deliberado para bater com 110%
-de zoom do browser; `html` leva `font-size: 110%` em `styles.scss` para que os estilos em `rem`
-escalem da mesma maneira. Valores novos seguem a mesma escala.
+Os tokens de tipografia e espazamento (`_tokens.scss`) levan os valores do design tal como estan
+(`--text-*`: 11/12/13/14/15/17/22 px; `--space-*`: paso de 2 px). A raiz tipografica esta a 100%
+(16px), e o `1rem` volta a valer 16px. A regra antiga "todos os `font-size` son x1.1 do design"
+foi abolida: os `rem` escritos asumindo raiz de 16px convertironse ao degrau correcto da escala e
+non queda ningún `rem` en `font-size`/`padding`/`margin`/`gap`. Valores novos usan os tokens,
+nunca px cru fora do ficheiro de tokens.
 
 ## Ícones
 

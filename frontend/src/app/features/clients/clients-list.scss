@@ -1,7 +1,7 @@
 .skeleton-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 .error-box {
@@ -9,6 +9,6 @@
   background: var(--danger-bg);
   color: var(--danger);
   border-radius: var(--r-m);
-  padding: 10px 12px;
-  font-size: 13px;
+  padding: var(--space-10) var(--space-12);
+  font-size: var(--text-14);
 }

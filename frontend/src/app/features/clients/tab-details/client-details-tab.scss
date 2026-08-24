@@ -1,7 +1,7 @@
 .skeleton-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 .notes-body--filled {
@@ -14,8 +14,8 @@
   background: var(--danger-bg);
   color: var(--danger);
   border-radius: var(--r-m);
-  padding: 1rem;
-  font-size: 0.875rem;
+  padding: var(--space-16);
+  font-size: var(--text-14);
 }
 
 // docs/design/cliente-detalhe.html:115 — replica o hack de colapso de
@@ -23,7 +23,7 @@
 .details-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-12);
 
   @media (max-width: 1020px) {
     grid-template-columns: minmax(0, 1fr);

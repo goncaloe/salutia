@@ -111,7 +111,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-16);
 }
 
 .page-title-block {
@@ -120,7 +120,7 @@
 }
 
 .page-title {
-  font-size: 1.5rem;
+  font-size: var(--text-22);
   font-weight: 700;
   margin: 0;
 }

@@ -1,6 +1,6 @@
 // Fonte: docs/design/cliente-detalhe.html:8-17 (<style> inline do design).
 .chead {
-  padding: 14px 18px 0;
+  padding: var(--space-14) calc(var(--space-16) + var(--space-2)) 0;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   position: sticky;
@@ -11,15 +11,15 @@
 .chead__id {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-12);
   flex-wrap: wrap;
-  margin-bottom: 4px;
+  margin-bottom: var(--space-4);
 }
 
 .chead__sub {
-  gap: 10px;
-  font-size: 13.2px;
-  margin-top: 2px;
+  gap: var(--space-10);
+  font-size: var(--text-13);
+  margin-top: var(--space-2);
 }
 
 .chead__dot {
