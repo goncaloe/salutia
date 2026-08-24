@@ -1,25 +1,35 @@
 # Design system
 
-Estes ficheiros são a ponte entre o protótipo estático em `../../../docs/design/`
-(`assets/crm.css`, `assets/crm.js`) e o Angular Material. A referência visual canónica é
-o protótipo, não os defaults do Material.
+A referência visual autoritativa da aplicação são estes ficheiros — não o protótipo estático em
+`../../../docs/design/` (`assets/crm.css`, `assets/crm.js`). O protótipo é um esboço não-normativo,
+mantido apenas para os ecrãs que ainda não foram construídos (ver `docs/design/DESIGN-HANDOFF.md`).
 
 ## Ficheiros
 
-| Ficheiro                                            | Papel                                                                                                                                                                        |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `_tokens.scss`                                      | Tokens do design em cru (`--bg`, `--fg`, `--accent`, `--r-m`, `--nav-w`, `--top-h`, …), copiados de `crm.css`. Valores light em `:root`, dark em `:root[data-theme='dark']`. |
-| `_material-bridge.scss`                             | Mapeia esses tokens nos tokens de sistema `--mat-sys-*` emitidos por `mat.theme()` em `styles.scss`.                                                                         |
-| `_base.scss`, `_components.scss`, `_utilities.scss` | Classes utilitárias escritas à mão, portadas de `crm.css` (`.card`, `.btn`, `.pill`, `.tab`, `.dl`, `.fact`, `.facts`, `.money`, `.bitem`, `.eyebrow`, …).                   |
+| Ficheiro                                            | Papel                                                                                                                                                  |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_tokens.scss`                                      | Tokens do design em cru (`--bg`, `--fg`, `--accent`, `--r-m`, `--nav-w`, `--top-h`, …). Valores light em `:root`, dark em `:root[data-theme='dark']`. |
+| `_material-bridge.scss`                             | Mapeia esses tokens nos tokens de sistema `--mat-sys-*` emitidos por `mat.theme()` em `styles.scss`.                                                  |
+| `_base.scss`, `_components.scss`, `_utilities.scss` | Classes utilitárias escritas à mão (`.card`, `.btn`, `.pill`, `.tab`, `.dl`, `.fact`, `.facts`, `.money`, `.bitem`, `.eyebrow`, …).                   |
 
 As classes utilitárias são usadas como CSS simples nos templates, lado a lado com componentes
 Material. É intencional, não legado por limpar.
 
-## A ponte para o Material
+## Lei de fronteira: Material vs. CSS próprio
 
-Só três componentes Material sobrevivem neste projeto — `MatDialog`, `MatMenu`, `MatSidenav` — e
-`_material-bridge.scss` cobre exclusivamente o que eles realmente consomem, não a totalidade da
-paleta emitida por `mat.theme()`:
+O Angular Material entra apenas pelo comportamento que traz — nunca pela aparência. Onde a
+contribuição é só aparência, ganha a classe CSS própria.
+
+**Corolário**: estilizar um componente Material faz-se pondo-lhe uma classe própria no template e
+visando essa classe — nunca o seletor interno dele (`.mat-mdc-*`, `.mdc-*`, `.cdk-*`). É o que
+`.dialog__content`/`.dialog__actions` fazem: aplicadas diretamente em
+`<mat-dialog-content>`/`<mat-dialog-actions>` no template, substituem o alvo aos seletores internos
+do Material em vez de os visar.
+
+Só três componentes sobrevivem neste projeto — `MatDialog`, `MatMenu`, `MatSidenav` — porque trazem
+overlay, gestão de foco ou semântica que não vale a pena reimplementar. `_material-bridge.scss`
+cobre exclusivamente o que estes três realmente consomem, não a totalidade da paleta emitida por
+`mat.theme()`:
 
 - **11 tokens de sistema de cor e forma**, declarados à mão em `:root`. Cada `--mat-sys-*` aponta
   para um único token do design, escrito uma só vez, por isso o bloco dark de `_tokens.scss` só
@@ -30,22 +40,71 @@ paleta emitida por `mat.theme()`:
   — só dialog e menu precisam de override; sidenav fica nos defaults dos tokens de sistema acima.
   Estes mixins dão `@error` em nome de token inválido em build-time, ao contrário de uma CSS var
   crua, que falha em silêncio numa renomeação.
-- **Um único patch por seletor**, a exceção conhecida: `.cdk-overlay-dark-backdrop`, cuja cor está
-  hardcoded em `@angular/cdk/overlay` sem token nenhum por trás.
+- **Um único patch por seletor** — a exceção conhecida, ver [Exceções conhecidas](#exceções-conhecidas) abaixo.
 
 Tudo — os `--mat-sys-*` e os mixins de override — é declarado dentro de `:root` (especificidade
 0,1,0), que ganha sobre o `html { @include mat.theme(...) }` (0,0,1) independentemente da ordem
 das folhas de estilo, sem `!important`. Um mixin de override chamado fora de qualquer seletor cai
 em `html` por omissão; chamá-lo dentro de `:root { }` é o que lhe dá a mesma vitória.
 
-## Escala tipográfica
+## Vocabulário de classes
 
-Os tokens de tipografia e espazamento (`_tokens.scss`) levan os valores do design tal como estan
-(`--text-*`: 11/12/13/14/15/17/22 px; `--space-*`: paso de 2 px). A raiz tipografica esta a 100%
-(16px), e o `1rem` volta a valer 16px. A regra antiga "todos os `font-size` son x1.1 do design"
-foi abolida: os `rem` escritos asumindo raiz de 16px convertironse ao degrau correcto da escala e
-non queda ningún `rem` en `font-size`/`padding`/`margin`/`gap`. Valores novos usan os tokens,
-nunca px cru fora do ficheiro de tokens.
+Três famílias, mutuamente exclusivas — não existe classe fora delas.
+
+- **Componente — BEM.** `bloco`, `bloco__elemento`, `bloco--modificador`,
+  `bloco__elemento--modificador`. Blocos multi-palavra em kebab são válidos (`.dialog-header`,
+  `.dialog-header__title`).
+- **Utilitário — lista fechada**, declarada exclusivamente em `_utilities.scss` (`.row`, `.grid`,
+  `.g-2`…`.g-5`, `.muted`, `.hr`, …). Não segue BEM e não se inventa fora dessa lista.
+- **Estado — sempre com prefixo `is-` ou `has-`** (`.is-disabled`, `.is-on`, `.is-err`).
+
+As abreviaturas existentes mantêm-se por decisão explícita — os nomes curtos de tabela (`.tbl`),
+input (`.inp`), toolbar (`.tbar`), checkbox (`.chk`) e lista de definição (`.dl`) não são
+expandidos.
+
+## As duas escalas
+
+Tipografia e espaçamento são tokens (`_tokens.scss`).
+
+- **Tipografia**, 7 degraus: `--text-11` … `--text-22` (11 / 12 / 13 / 14 / 15 / 17 / 22 px).
+- **Espaçamento**, passo de 2px: `--space-2` … `--space-24`.
+
+`font-size`, `padding`, `margin` e `gap` referenciam sempre um destes tokens — nunca px cru fora de
+`_tokens.scss`. `width`/`height` pontuais (dimensões de ícone, altura de um item de navegação) ficam
+fora desta regra: usam px cru quando não há degrau da escala que sirva.
+
+A raiz tipográfica está a 100% (16px) — `1rem` vale 16px em toda a aplicação. Não existe regra de
+multiplicador: um valor "×1.1" ou copiado da escala Tailwind (`0.875rem`, `0.75rem`) não corresponde
+a nenhum degrau próprio e não deve ser usado.
+
+## Regra de colocação: global ou local
+
+Por contagem de consumidores, sendo o consumidor uma pasta de topo — cada pasta de funcionalidade
+conta uma, e o layout e o partilhado contam uma cada.
+
+- **2 ou mais consumidores → global**, em `_components.scss` (ou `_base.scss`/`_utilities.scss`
+  conforme o caso).
+- **1 consumidor → local**, no SCSS do próprio componente.
+- **Isentos**: utilitários, e modificadores de um bloco que já é global — um modificador pertence
+  ao seu bloco e não se separa dele.
+- **Corolário inegociável**: uma classe global nunca é redefinida localmente.
+
+## Estilos inline
+
+Permitidos só para geometria pontual, por allowlist fechada de propriedades: `grid-column`,
+`grid-row`, `width`, `min-width`, `max-width`, `height`, `flex`, `align-self`, `justify-self`,
+`order`. Tudo o resto — nomeadamente `font-size`, `margin`, `padding`, `gap`, `color`, `background`,
+`border` — é proibido em `style=` e passa a classe ou a token. Bindings dinâmicos (`[style.x]` com
+valor vindo de um `input`) continuam permitidos.
+
+Coluna dupla de grelha num bloco `.field` usa o modificador `.field--span2`, não geometria inline
+repetida.
+
+## Exceções conhecidas
+
+| Seletor                      | Ficheiro                | Motivo                                                                                                                                                                                   |
+| ---------------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.cdk-overlay-dark-backdrop` | `_material-bridge.scss` | A cor está hardcoded em `@angular/cdk/overlay`, sem token de tema por trás — não há mixin nem `--mat-sys-*` que a alcance. É o único seletor interno de Material/CDK visado no projeto. |
 
 ## Ícones
 

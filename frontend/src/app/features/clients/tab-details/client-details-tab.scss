@@ -16,8 +16,8 @@
   line-height: 1.55;
 }
 
-// docs/design/cliente-detalhe.html:115 — replica o hack de colapso de
-// .tabpanel > .grid:not([class*=" g-"]) do crm.css:767-769 numa media query própria.
+// colapsa a duas colunas para uma abaixo de 1020px — a mesma largura a partir da qual o painel de
+// detalhe deixa de ter espaço para as duas colunas lado a lado sem espremer o texto.
 .details-grid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -28,7 +28,7 @@
   }
 }
 
-// ---------- pares etiqueta/valor (docs/design/cliente-detalhe.html:20-23) ----------
+// ---------- pares etiqueta/valor ----------
 // 1 consumidor (features/clients) — local.
 .facts {
   display: grid;
@@ -66,7 +66,7 @@
   }
 }
 
-// ---------- bloco de valor monetário (docs/design/cliente-detalhe.html:25-31) ----------
+// ---------- bloco de valor monetário ----------
 // 1 consumidor (features/clients) — local.
 .money {
   display: flex;
@@ -96,7 +96,7 @@
   font-size: var(--text-13);
 }
 
-// ---------- lista de verificação do estado do processo (docs/design/cliente-detalhe.html:63-65) ----------
+// ---------- lista de verificação do estado do processo ----------
 // 1 consumidor (features/clients) — local.
 .checks {
   display: grid;
@@ -118,7 +118,7 @@
   border-bottom: 0;
 }
 
-// ---------- pagamentos Easypay (docs/design/cliente-detalhe.html) ----------
+// ---------- pagamentos Easypay ----------
 // 1 consumidor (features/clients) — local.
 .easypay__label {
   font-size: var(--text-13);

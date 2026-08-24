@@ -1,4 +1,3 @@
-// bate com .nav__scroll de docs/design/assets/crm.css:157.
 :host {
   display: block;
   flex: 1;
@@ -7,8 +6,6 @@
   padding: var(--space-8) var(--space-8) var(--space-16);
 }
 
-// bate com .nav__item de docs/design/assets/crm.css:163-175. font-size ×1.1 (ver
-// styles/README.md); gap/padding/height/ícone ficam no valor literal do protótipo.
 a {
   display: flex;
   align-items: center;

@@ -27,7 +27,7 @@ describe('Pager', () => {
   }
 
   // com 20 itens fixos por página, 20 registos dão 1 página só, por isso os saltos
-  // só são verificáveis com totais maiores (docs/design/assets/crm.js:719-723).
+  // só são verificáveis com totais maiores.
   describe('sequência de páginas', () => {
     it('mostra todas as páginas quando cabem sem saltos', () => {
       expect(sequence(create(40, 1))).toBe('1 2');

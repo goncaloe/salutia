@@ -4,8 +4,8 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { Icon } from './icon';
 
 /**
- * Cabeçalho de mat-dialog — markup e medidas de docs/design/assets/crm.js:282-288 (.modal__h):
- * padding 12px 14px, borda inferior e botão de fecho .btn--ghost.btn--icon.btn--sm à direita.
+ * Cabeçalho de mat-dialog: padding 12px 14px, borda inferior e botão de fecho
+ * .btn--ghost.btn--icon.btn--sm à direita.
  *
  *     <app-dialog-header>Editar Contrato</app-dialog-header>
  *     <app-dialog-header>

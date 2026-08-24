@@ -8,8 +8,8 @@ const ELLIPSIS = '…';
 export const PAGE_SIZE = 20;
 
 /**
- * Barra de paginação partilhada — markup e comportamento de docs/design/assets/crm.js:714-743.
- * Os estilos (.pager*) ficam locais: nenhum outro ficheiro visa estas classes directamente.
+ * Barra de paginação partilhada. Os estilos (.pager*) ficam locais: nenhum outro ficheiro visa
+ * estas classes directamente.
  *
  * `page` é two-way: liga-se directamente ao signal do serviço, sem adaptação — repara que
  * se liga o signal, não o seu valor.
@@ -148,8 +148,7 @@ export class Pager {
     Math.max(1, Math.ceil(this.total() / PAGE_SIZE)),
   );
 
-  // páginas próximas da actual + primeira/última, com "…" a preencher os saltos
-  // (docs/design/assets/crm.js:719-723).
+  // páginas próximas da actual + primeira/última, com "…" a preencher os saltos.
   protected readonly pageNumbers = computed(() => {
     const pages = this.totalPages();
     const current = this.page();
