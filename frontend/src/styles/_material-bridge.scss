@@ -83,10 +83,12 @@
 // sem token de tema nenhum por trás — não há mixin nem --mat-sys-* que o alcance. É o único
 // seletor interno de Material/CDK visado neste projeto; todo o resto acima passa por tokens de
 // sistema ou pelos mixins oficiais de override.
+// stylelint-disable-next-line selector-class-pattern -- única exceção documentada acima
 .cdk-overlay-dark-backdrop {
   background: oklch(22% 0.02 240 / 0.38);
 }
 
+// stylelint-disable-next-line selector-class-pattern -- única exceção documentada acima
 :root[data-theme='dark'] .cdk-overlay-dark-backdrop {
   background: oklch(8% 0.01 250 / 0.6);
 }

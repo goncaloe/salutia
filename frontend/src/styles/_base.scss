@@ -102,8 +102,11 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  // stylelint-disable declaration-no-important -- única exceção conhecida: só !important vence
+  // qualquer especificidade concorrente e para animação/transição em toda a árvore, sem exceção.
   * {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+  // stylelint-enable declaration-no-important
 }

@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "lint:style": "stylelint \"src/**/*.scss\" && eslint \"src/**/*.html\""
   },
   "private": true,
   "packageManager": "npm@11.12.1",
@@ -25,14 +26,18 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular-eslint/template-parser": "21.4.0",
     "@angular/build": "^21.2.19",
     "@angular/cli": "^21.2.19",
     "@angular/compiler-cli": "^21.2.0",
     "@playwright/test": "^1.62.1",
     "@types/node": "^26.2.0",
+    "eslint": "10.9.1",
     "jsdom": "^28.0.0",
     "postcss": "^8.5.3",
+    "postcss-scss": "4.0.9",
     "prettier": "^3.8.1",
+    "stylelint": "17.14.1",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
   }

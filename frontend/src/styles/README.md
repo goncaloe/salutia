@@ -102,9 +102,22 @@ repetida.
 
 ## Exceções conhecidas
 
-| Seletor                      | Ficheiro                | Motivo                                                                                                                                                                                   |
-| ---------------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.cdk-overlay-dark-backdrop` | `_material-bridge.scss` | A cor está hardcoded em `@angular/cdk/overlay`, sem token de tema por trás — não há mixin nem `--mat-sys-*` que a alcance. É o único seletor interno de Material/CDK visado no projeto. |
+| Seletor / declaração                     | Ficheiro                 | Motivo                                                                                                                                                                                   |
+| ------------------------------------------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.cdk-overlay-dark-backdrop`               | `_material-bridge.scss` | A cor está hardcoded em `@angular/cdk/overlay`, sem token de tema por trás — não há mixin nem `--mat-sys-*` que a alcance. É o único seletor interno de Material/CDK visado no projeto. |
+| `!important` em `prefers-reduced-motion` | `_base.scss`             | Só `!important` garante que a animação/transição para em toda a árvore, independentemente da especificidade de quem a declarou. Único `!important` do projeto.                        |
+
+Ambas marcadas inline com `stylelint-disable`/`stylelint-disable-next-line`, não com configuração
+global — a regra fica estrita em todo o resto do código.
+
+## Lint
+
+`npm run lint:style` corre, num único comando: **stylelint** sobre o SCSS (nomes de classe fora da
+convenção, seletores internos do Material/CDK, `!important`, `px` cru em `font-size`/`padding`/
+`margin`/`gap` fora de `_tokens.scss`) e **`@angular-eslint`** sobre os templates (allowlist de
+`style=`, ver [Estilos inline](#estilos-inline)). Config em `.stylelintrc.json` e
+`eslint.config.js`. Execução manual — decisão explícita não adicionar hook de pre-commit nem
+integração contínua.
 
 ## Ícones
 
