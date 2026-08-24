@@ -1,88 +1,40 @@
-// Ponte entre os tokens do design (src/styles/_tokens.scss) e os tokens de sistema
-// --mat-sys-* emitidos por `mat.theme()` em styles.scss. Declarada em :root (especificidade
-// 0,1,0), que ganha sobre o `html { @include mat.theme(...) }` (especificidade 0,0,1)
-// independentemente da ordem das folhas de estilo — sem !important.
+// Ponte entre os tokens do design (src/styles/_tokens.scss) e o Angular Material. Cobre só os
+// tokens de sistema --mat-sys-* que os três componentes Material sobreviventes (MatDialog,
+// MatMenu, MatSidenav) realmente consomem — não a totalidade da paleta emitida por
+// `mat.theme()` em styles.scss. Cada --mat-sys-* aponta para um único token do design, escrito
+// uma só vez: o bloco dark em _tokens.scss só mexe nos tokens do design e os --mat-sys-* seguem
+// automaticamente.
 //
-// Cada --mat-sys-* aponta para um único token do design, escrito uma só vez: o bloco dark em
-// _tokens.scss só mexe nos tokens do design e os --mat-sys-* seguem automaticamente.
+// Tudo aqui — os --mat-sys-* e os mixins mat.<componente>-overrides() — é declarado dentro de
+// :root (especificidade 0,1,0), que ganha sobre o `html { @include mat.theme(...) }`
+// (especificidade 0,0,1) independentemente da ordem das folhas de estilo, sem !important. Os
+// mixins de override caem em `html` por omissão quando chamados fora de qualquer seletor
+// (`current-selector-or-root()` do Material); chamá-los dentro de `:root { }` é o que lhes dá a
+// mesma vitória de especificidade.
 @use '@angular/material' as mat;
 
 :root {
-  // ---------- (a) cor — cobertura total dos tokens de cor emitidos por mat.theme() ----------
-  --mat-sys-background: var(--bg);
-  --mat-sys-on-background: var(--fg);
+  // ---------- cor — só os papéis que os três sobreviventes pintam no ecrã ----------
+  --mat-sys-background: var(--bg); // sidenav: sidenav-content-background-color
+  --mat-sys-on-background: var(--fg); // sidenav: sidenav-content-text-color
 
-  --mat-sys-surface: var(--surface);
-  --mat-sys-on-surface: var(--fg);
-  --mat-sys-on-surface-variant: var(--muted);
-  --mat-sys-surface-variant: var(--surface-2);
-  --mat-sys-surface-bright: var(--surface);
-  --mat-sys-surface-dim: var(--bg);
-  --mat-sys-surface-tint: var(--accent);
-  --mat-sys-surface-container: var(--surface-2);
-  --mat-sys-surface-container-low: var(--surface);
-  --mat-sys-surface-container-lowest: var(--surface);
-  --mat-sys-surface-container-high: var(--surface-3);
-  --mat-sys-surface-container-highest: var(--surface-3);
-  --mat-sys-inverse-surface: var(--fg);
-  --mat-sys-inverse-on-surface: var(--surface);
+  --mat-sys-surface: var(--surface); // dialog: container-color · sidenav: container-background-color
+  --mat-sys-on-surface: var(--fg); // dialog: subhead-color · menu: item-label-text-color
+  --mat-sys-on-surface-variant: var(--muted); // dialog: supporting-text-color · menu: item-icon-color · sidenav: container-text-color
+  --mat-sys-surface-variant: var(--surface-2); // shared/ui/skeleton.ts (placeholder de carregamento)
+  --mat-sys-surface-container: var(--surface-2); // menu: container-color
 
-  --mat-sys-outline: var(--border-str);
-  --mat-sys-outline-variant: var(--border);
-
-  --mat-sys-primary: var(--accent);
-  --mat-sys-on-primary: var(--accent-fg);
-  --mat-sys-primary-container: var(--accent-dim);
-  --mat-sys-on-primary-container: var(--accent-str);
-  --mat-sys-primary-fixed: var(--accent-dim);
-  --mat-sys-primary-fixed-dim: var(--accent-brd);
-  --mat-sys-on-primary-fixed: var(--accent-str);
-  --mat-sys-on-primary-fixed-variant: var(--accent-str);
-  --mat-sys-inverse-primary: var(--accent-fg);
-
-  // segundo canal de acento: usado pelo anel de focus. Sem uma segunda cor no design,
-  // segue o accent — evita um azul Material a destoar do verde da marca.
-  --mat-sys-secondary: var(--accent);
-  --mat-sys-on-secondary: var(--accent-fg);
-  --mat-sys-secondary-container: var(--accent-dim);
-  --mat-sys-on-secondary-container: var(--accent-str);
-  --mat-sys-secondary-fixed: var(--accent-dim);
-  --mat-sys-secondary-fixed-dim: var(--accent-brd);
-  --mat-sys-on-secondary-fixed: var(--accent-str);
-  --mat-sys-on-secondary-fixed-variant: var(--accent-str);
-
-  --mat-sys-tertiary: var(--accent);
-  --mat-sys-on-tertiary: var(--accent-fg);
-  --mat-sys-tertiary-container: var(--accent-dim);
-  --mat-sys-on-tertiary-container: var(--accent-str);
-  --mat-sys-tertiary-fixed: var(--accent-dim);
-  --mat-sys-tertiary-fixed-dim: var(--accent-brd);
-  --mat-sys-on-tertiary-fixed: var(--accent-str);
-  --mat-sys-on-tertiary-fixed-variant: var(--accent-str);
-
-  --mat-sys-error: var(--danger);
-  --mat-sys-on-error: var(--accent-fg);
-  --mat-sys-error-container: var(--danger-bg);
-  --mat-sys-on-error-container: var(--danger);
-
-  // scrim/shadow/neutral*: literais fixos (não seguem o tema) — cor de sombreamento e de
-  // mistura, não superfícies visíveis directamente. --mat-sys-shadow é inócuo (cozido em
-  // Sass-time nos box-shadow pré-computados); mantém-se aqui só para não deixar hex M3 por trás.
-  --mat-sys-scrim: oklch(20% 0.02 240);
-  --mat-sys-shadow: oklch(20% 0.02 240);
-  --mat-sys-neutral10: var(--fg);
+  // sidenav: scrim-color — cor fixa de mistura por trás do overlay, não superfície visível
+  // directamente.
   --mat-sys-neutral-variant20: var(--fg-2);
 
-  // ---------- tipografia — só as escalas efectivamente consumidas por componentes activos ----------
-  // body-large: texto de input/select/list (form-field, select trigger, mat-list)
-  --mat-sys-body-large: 400 14px/1.4 var(--font-body);
-  --mat-sys-body-large-font: var(--font-body);
-  --mat-sys-body-large-line-height: 1.4;
-  --mat-sys-body-large-size: 14px;
-  --mat-sys-body-large-tracking: normal;
-  --mat-sys-body-large-weight: 400;
+  // ---------- forma — nunca corner-full; só os degraus que os sobreviventes pedem ----------
+  --mat-sys-corner-extra-small: var(--r-s); // menu: container-shape
+  --mat-sys-corner-large: var(--r-l); // sidenav: container-shape
+  --mat-sys-corner-extra-large: var(--r-l); // papel-base de dialog: container-shape (sobreposto abaixo pelo mixin de overrides)
 
-  // body-medium: checkbox/tabela/dialog supporting text/list supporting text
+  // ---------- tipografia — só as três escalas que os sobreviventes consomem ----------
+  // body-medium: texto de apoio do mat-dialog
   --mat-sys-body-medium: 400 14px/1.4 var(--font-body);
   --mat-sys-body-medium-font: var(--font-body);
   --mat-sys-body-medium-line-height: 1.4;
@@ -90,15 +42,7 @@
   --mat-sys-body-medium-tracking: normal;
   --mat-sys-body-medium-weight: 400;
 
-  // body-small: hint/subscript do form-field, paginator
-  --mat-sys-body-small: 400 12px/1.4 var(--font-body);
-  --mat-sys-body-small-font: var(--font-body);
-  --mat-sys-body-small-line-height: 1.4;
-  --mat-sys-body-small-size: 12.1px;
-  --mat-sys-body-small-tracking: normal;
-  --mat-sys-body-small-weight: 400;
-
-  // label-large: rótulo dos botões Material e dos itens de menu — bate com .btn do design
+  // label-large: rótulo dos itens do mat-menu — bate com .btn do design
   --mat-sys-label-large: 550 13.75px/1 var(--font-body);
   --mat-sys-label-large-font: var(--font-body);
   --mat-sys-label-large-line-height: 1;
@@ -106,25 +50,7 @@
   --mat-sys-label-large-tracking: 0.01em;
   --mat-sys-label-large-weight: 550;
 
-  // title-small: sem consumidores depois de a lista de clientes deixar de usar mat-table
-  // (issue #4) — mantém-se por robustez, com o estilo de referência da secção (a
-  // linguagem de .tab do design), para não deixar nada por cobrir.
-  --mat-sys-title-small: 550 14px/1.3 var(--font-body);
-  --mat-sys-title-small-font: var(--font-body);
-  --mat-sys-title-small-line-height: 1.3;
-  --mat-sys-title-small-size: 14px;
-  --mat-sys-title-small-tracking: normal;
-  --mat-sys-title-small-weight: 550;
-
-  // title-large: mat-card-title (sem consumidores após a Fase 3/4, mantém-se por robustez)
-  --mat-sys-title-large: 590 17.6px/1.3 var(--font-display);
-  --mat-sys-title-large-font: var(--font-display);
-  --mat-sys-title-large-line-height: 1.3;
-  --mat-sys-title-large-size: 17.6px;
-  --mat-sys-title-large-tracking: -0.008em;
-  --mat-sys-title-large-weight: 590;
-
-  // headline-small: título dos mat-dialog (h2 mat-dialog-title) — bate com .modal__h h2
+  // headline-small: título do mat-dialog (h2 mat-dialog-title) — bate com .modal__h h2
   --mat-sys-headline-small: 590 16px/1.3 var(--font-display);
   --mat-sys-headline-small-font: var(--font-display);
   --mat-sys-headline-small-line-height: 1.3;
@@ -132,57 +58,31 @@
   --mat-sys-headline-small-tracking: normal;
   --mat-sys-headline-small-weight: 590;
 
-  // ---------- forma — NUNCA corner-full (9999px, partilhado por botões e icon-buttons/avatares) ----------
-  --mat-sys-corner-none: 0;
-  --mat-sys-corner-extra-small: var(--r-s);
-  --mat-sys-corner-small: var(--r-s);
-  --mat-sys-corner-medium: var(--r-m);
-  --mat-sys-corner-large: var(--r-l);
-  --mat-sys-corner-extra-large: var(--r-l);
+  // ---------- tokens de componente — mixins oficiais, não CSS vars cruas ----------
+  // mat.<componente>-overrides() valida o nome do token em build-time (@error em nome inválido);
+  // a var crua falhava em silêncio numa renomeação. Só dialog e menu precisam de overrides de
+  // componente — sidenav fica inteiramente nos defaults dos tokens de sistema acima.
+  @include mat.dialog-overrides(
+    (
+      // elevation.get-box-shadow(N) da paleta de origem, não var(--mat-sys-levelN): a sombra é um
+      // literal cozido em Sass-time no componente, por isso tem de ser substituída directamente.
+      container-elevation-shadow: var(--shadow-3),
+      container-shape: 12px,
+    )
+  );
 
-  // ---------- elevação — box-shadow completo, não número (--mat-sys-shadow já cozido em Sass) ----------
-  --mat-sys-level0: none;
-  --mat-sys-level1: var(--shadow-1);
-  --mat-sys-level2: var(--shadow-1);
-  --mat-sys-level3: var(--shadow-2);
-  --mat-sys-level4: var(--shadow-2);
-  --mat-sys-level5: var(--shadow-3);
-
-  // as *-state-layer-opacity ficam nos valores M3 por omissão (0.08/0.12/0.12/0.16): já são
-  // números sem unidade e o design não define uma escala própria — trocar por percentagem
-  // (ex. 8%) parte todos os estados hover/focus/pressed, por isso não se tocam aqui.
+  @include mat.menu-overrides(
+    (
+      container-elevation-shadow: var(--shadow-2),
+    )
+  );
 }
 
-// ---------- (b) densidade/alturas — density-scale resolve em build-time, não é alcançável por
-// --mat-sys-*; usa-se o mixin mat.form-field-overrides(), que dá @error em nome inválido ----------
-@include mat.form-field-overrides(
-  (
-    container-height: 28px,
-  )
-);
-
-:root {
-  // icon-button: alinha com o sistema de controlos de 28px (density mixin cap a 24px, por
-  // isso o token final aplica-se directamente).
-  --mat-icon-button-state-layer-size: 28px;
-
-  // ---------- (c) conflitos de papel — resolvidos ao nível de componente, não de sistema ----------
-  // surface-variant: sys → fundo do form-field filled; divisórias de tabs/menu pedem o
-  // tom de linha (--border), não o tom de superfície.
-  --mat-tab-divider-color: var(--border);
-  --mat-menu-divider-color: var(--border);
-
-  // ---------- (d) patches por seletor — sem token disponível ----------
-  // menu/select "elevation-shadow" e dialog "elevation-shadow" são literais
-  // elevation.get-box-shadow(N) cozidos em Sass-time, não var(--mat-sys-levelN); têm de ser
-  // substituídos directamente.
-  --mat-menu-container-elevation-shadow: var(--shadow-2);
-  --mat-select-container-elevation-shadow: var(--shadow-2);
-  --mat-dialog-container-elevation-shadow: var(--shadow-3);
-  --mat-dialog-container-shape: 12px;
-}
-
-// .cdk-overlay-dark-backdrop tem rgba(0,0,0,.32) hardcoded em @angular/cdk/overlay/_index.scss.
+// ---------- patch por seletor — única exceção conhecida, sem token disponível ----------
+// .cdk-overlay-dark-backdrop tem rgba(0,0,0,.32) hardcoded em @angular/cdk/overlay/_index.scss,
+// sem token de tema nenhum por trás — não há mixin nem --mat-sys-* que o alcance. É o único
+// seletor interno de Material/CDK visado neste projeto; todo o resto acima passa por tokens de
+// sistema ou pelos mixins oficiais de override.
 .cdk-overlay-dark-backdrop {
   background: oklch(22% 0.02 240 / 0.38);
 }

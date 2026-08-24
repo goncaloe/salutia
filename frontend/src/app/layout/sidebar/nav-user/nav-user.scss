@@ -13,7 +13,9 @@
   text-align: left;
 
   &:hover {
-    background: var(--mat-sys-surface-container-high);
+    // token do design direto, não --mat-sys-surface-container-high: esse papel saiu da ponte
+    // Material (fora dos 11 tokens sobreviventes).
+    background: var(--surface-3);
   }
 }
 

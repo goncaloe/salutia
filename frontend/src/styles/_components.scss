@@ -265,14 +265,17 @@
   font-size: var(--text-14);
 }
 
+// tokens do design diretos, não --mat-sys-primary-container/-secondary-container: esses papéis
+// saíram da ponte Material (fora dos 11 tokens sobreviventes). Os dois tons resolvem para o mesmo
+// par de tokens porque o design não tem um segundo acento — já era assim através da ponte.
 .avatar--primary {
-  background: var(--mat-sys-primary-container);
-  color: var(--mat-sys-on-primary-container);
+  background: var(--accent-dim);
+  color: var(--accent-str);
 }
 
 .avatar--accent {
-  background: var(--mat-sys-secondary-container);
-  color: var(--mat-sys-on-secondary-container);
+  background: var(--accent-dim);
+  color: var(--accent-str);
 }
 
 // ---------- listas def ----------

@@ -17,23 +17,26 @@ Material. É intencional, não legado por limpar.
 
 ## A ponte para o Material
 
-`_material-bridge.scss` está dividido em quatro blocos comentados, por ordem crescente de
-"quanto é preciso forçar":
+Só três componentes Material sobrevivem neste projeto — `MatDialog`, `MatMenu`, `MatSidenav` — e
+`_material-bridge.scss` cobre exclusivamente o que eles realmente consomem, não a totalidade da
+paleta emitida por `mat.theme()`:
 
-- **(a) cor** — cobertura total dos tokens de cor de `mat.theme()`. Cada `--mat-sys-*` aponta para
-  um único token do design, escrito uma só vez, por isso o bloco dark de `_tokens.scss` só mexe
-  nos tokens do design e os `--mat-sys-*` seguem sozinhos.
-- **(b) densidade/alturas** — a density-scale resolve em build-time e não é alcançável por
-  `--mat-sys-*`; usa-se o mixin `mat.form-field-overrides()`, que dá `@error` em nome de token
-  inválido.
-- **(c) conflitos de papel** — resolvidos ao nível do componente, não do sistema.
-- **(d) patches por seletor** — casos sem token nenhum, corrigidos apontando às classes
-  estruturais do próprio Material (`.mdc-list-item`, `.cdk-overlay-dark-backdrop`). Ler este
-  bloco antes de assumir que algo não é sobreponível.
+- **11 tokens de sistema de cor e forma**, declarados à mão em `:root`. Cada `--mat-sys-*` aponta
+  para um único token do design, escrito uma só vez, por isso o bloco dark de `_tokens.scss` só
+  mexe nos tokens do design e os `--mat-sys-*` seguem sozinhos. Decisão explícita: não convertidos
+  para o mixin de overrides de sistema.
+- **3 escalas tipográficas** (`headline-small`, `body-medium`, `label-large`), pela mesma razão.
+- **Tokens de componente pelos mixins oficiais** `mat.dialog-overrides()` e `mat.menu-overrides()`
+  — só dialog e menu precisam de override; sidenav fica nos defaults dos tokens de sistema acima.
+  Estes mixins dão `@error` em nome de token inválido em build-time, ao contrário de uma CSS var
+  crua, que falha em silêncio numa renomeação.
+- **Um único patch por seletor**, a exceção conhecida: `.cdk-overlay-dark-backdrop`, cuja cor está
+  hardcoded em `@angular/cdk/overlay` sem token nenhum por trás.
 
-A ponte é declarada em `:root` (especificidade 0,1,0), que ganha sobre o
-`html { @include mat.theme(...) }` (0,0,1) independentemente da ordem das folhas de estilo —
-sem `!important`.
+Tudo — os `--mat-sys-*` e os mixins de override — é declarado dentro de `:root` (especificidade
+0,1,0), que ganha sobre o `html { @include mat.theme(...) }` (0,0,1) independentemente da ordem
+das folhas de estilo, sem `!important`. Um mixin de override chamado fora de qualquer seletor cai
+em `html` por omissão; chamá-lo dentro de `:root { }` é o que lhe dá a mesma vitória.
 
 ## Escala tipográfica
 
