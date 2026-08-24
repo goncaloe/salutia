@@ -17,7 +17,7 @@
 }
 
 // bate com .nav__mark de docs/design/assets/crm.css:143-148.
-.brand-icon {
+.brand__icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -36,7 +36,7 @@
   }
 }
 
-.brand-text {
+.brand__text {
   display: flex;
   flex-direction: column;
   line-height: 1.1;
@@ -44,7 +44,7 @@
 }
 
 // bate com .nav__name de docs/design/assets/crm.css:149-152.
-.brand-title {
+.brand__title {
   font-family: var(--font-display);
   font-size: var(--text-15);
   font-weight: 620;
@@ -53,7 +53,7 @@
 }
 
 // bate com .nav__name small de docs/design/assets/crm.css:153-156.
-.brand-subtitle {
+.brand__subtitle {
   font-size: var(--text-11);
   font-weight: 500;
   color: var(--mat-sys-on-surface-variant);

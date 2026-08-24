@@ -1,4 +1,4 @@
-.nav-user-trigger {
+.nav-user__trigger {
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -17,7 +17,7 @@
   }
 }
 
-.nav-user-info {
+.nav-user__info {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -25,7 +25,7 @@
   line-height: 1.2;
 }
 
-.nav-user-name {
+.nav-user__name {
   font-size: var(--text-14);
   font-weight: 500;
   white-space: nowrap;
@@ -33,7 +33,7 @@
   text-overflow: ellipsis;
 }
 
-.nav-user-email {
+.nav-user__email {
   font-size: var(--text-12);
   color: var(--mat-sys-on-surface-variant);
   white-space: nowrap;
@@ -44,7 +44,7 @@
 // nos dois casos abaixo a classe/atributo fica no próprio <app-icon> (é o host, não um wrapper
 // que o contenha), por isso o seletor é ::ng-deep svg — sem "app-icon" à frente, ao contrário do
 // caso "wrapper" usado noutros componentes (ver styles/README.md).
-.nav-user-caret,
+.nav-user__caret,
 [matMenuItemIcon] {
   flex-shrink: 0;
 
@@ -54,7 +54,7 @@
   }
 }
 
-.nav-user-caret {
+.nav-user__caret {
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -65,7 +65,7 @@
   margin-right: var(--space-12);
 }
 
-.nav-user-menu-header {
+.nav-user__menu-header {
   display: flex;
   align-items: center;
   gap: var(--space-8);

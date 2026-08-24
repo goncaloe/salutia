@@ -4,7 +4,7 @@
 </app-dialog-header>
 
 <form [formGroup]="form" (ngSubmit)="saveCard()">
-  <mat-dialog-content class="dialog-content">
+  <mat-dialog-content class="dialog__content">
     <p class="muted" style="margin: 0 0 14px; font-size: 12.5px; line-height: 1.5">
       Esta ação atribui novos números de cartão a todos os beneficiários e recalcula o preço do
       contrato de acordo com o tarifário do novo cartão.
@@ -24,7 +24,7 @@
     }
   </mat-dialog-content>
 
-  <mat-dialog-actions align="end">
+  <mat-dialog-actions class="dialog__actions" align="end">
     <button class="btn btn--ghost" type="button" mat-dialog-close>Cancelar</button>
     <button class="btn btn--primary" type="submit" [disabled]="saving()">
       @if (saving()) {

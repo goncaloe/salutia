@@ -9,7 +9,7 @@ export const PAGE_SIZE = 20;
 
 /**
  * Barra de paginação partilhada — markup e comportamento de docs/design/assets/crm.js:714-743.
- * Os estilos (.pager*) são globais, em src/styles/_components.scss.
+ * Os estilos (.pager*) ficam locais: nenhum outro ficheiro visa estas classes directamente.
  *
  * `page` é two-way: liga-se directamente ao signal do serviço, sem adaptação — repara que
  * se liga o signal, não o seu valor.
@@ -21,6 +21,80 @@ export const PAGE_SIZE = 20;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon],
   host: { class: 'pager' },
+  styles: `
+    .pager {
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      flex-wrap: wrap;
+      padding: var(--space-8) var(--space-12);
+      border-top: 1px solid var(--border);
+      font-size: var(--text-13);
+      color: var(--muted);
+    }
+
+    // três colunas de largura igual: o grupo central fica sempre centrado na
+    // barra, independentemente da largura do conteúdo lateral.
+    .pager__side {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      min-width: 0;
+    }
+
+    .pager__side--end {
+      justify-content: flex-end;
+    }
+
+    .pager__n {
+      display: flex;
+      gap: var(--space-2);
+      align-items: center;
+      justify-content: center;
+
+      button {
+        min-width: 26px;
+        height: 26px;
+        padding: 0 var(--space-6);
+        border-radius: var(--r-s);
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--fg-2);
+        font-size: var(--text-13);
+        font-weight: 550;
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+
+        &:hover {
+          background: var(--surface-3);
+        }
+
+        &[aria-current='page'] {
+          background: var(--surface);
+          border-color: var(--border-str);
+          color: var(--fg);
+          box-shadow: var(--shadow-1);
+        }
+
+        &[disabled] {
+          opacity: 0.35;
+          pointer-events: none;
+        }
+
+        svg,
+        app-icon svg {
+          width: 13px;
+          height: 13px;
+        }
+      }
+
+      .gap {
+        color: var(--muted);
+        padding: 0 var(--space-2);
+      }
+    }
+  `,
   template: `
     <div class="pager__side">
       <span>Página {{ page() }} de {{ totalPages() }}</span>

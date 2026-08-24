@@ -107,25 +107,25 @@
     calc(var(--space-24) + var(--space-16));
 }
 
-.page-header {
+.page__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: var(--space-16);
 }
 
-.page-title-block {
+.page__title-block {
   display: flex;
   flex-direction: column;
 }
 
-.page-title {
+.page__title {
   font-size: var(--text-22);
   font-weight: 700;
   margin: 0;
 }
 
-.page-subtitle {
+.page__subtitle {
   color: var(--muted);
   margin: 0;
 }

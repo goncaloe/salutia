@@ -1,6 +1,6 @@
-// Componentes globais do design system — portados de docs/design/assets/crm.css e do
-// <style> inline de docs/design/cliente-detalhe.html:8-73 (.facts/.money/.checks/.bitem
-// não estão no crm.css). Reutilizáveis por qualquer página futura.
+// Componentes globais do design system — portados de docs/design/assets/crm.css.
+// Classes com 2+ consumidores (pasta de topo); as de consumidor único vivem no ficheiro do
+// próprio componente (ver styles/README.md).
 
 // ---------- cards ----------
 .card {
@@ -151,15 +151,11 @@
 
 // [disabled] é o atributo nativo (bloqueia tudo, incluindo o hover); .is-disabled é o estado
 // "soft" usado nos botões sem permissão/API — fica interactivo ao :hover de propósito, para o
-// tooltip .tip (data-tip) continuar a aparecer.
+// tooltip .tip (data-tip) continuar a aparecer. A opacidade/cursor de base do estado já vêm
+// de .is-disabled (utilitário, _utilities.scss); aqui fica só o que é específico do .btn.
 .btn[disabled] {
   opacity: 0.45;
   pointer-events: none;
-}
-
-.btn.is-disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
 }
 
 .btn--primary.is-disabled:hover {
@@ -244,108 +240,39 @@
 }
 
 // ---------- avatar ----------
+// 2 consumidores (features/clients, layout) — global.
 .avatar {
-  width: 24px;
-  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   border-radius: 50%;
-  flex: none;
-  display: grid;
-  place-items: center;
-  font-size: var(--text-11);
-  font-weight: 620;
-  letter-spacing: 0.02em;
-  background: var(--surface-3);
-  color: var(--fg-2);
   border: 1px solid var(--border);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
 }
 
 .avatar--sm {
-  width: 20px;
-  height: 20px;
-  font-size: var(--text-11);
+  width: 32px;
+  height: 32px;
+  font-size: var(--text-12);
 }
 
 .avatar--lg {
   width: 40px;
   height: 40px;
-  font-size: var(--text-17);
+  font-size: var(--text-14);
+}
+
+.avatar--primary {
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
 }
 
 .avatar--accent {
-  background: var(--accent);
-  color: var(--accent-fg);
-  border-color: transparent;
-}
-
-// ---------- tabs ----------
-.tabs {
-  display: flex;
-  gap: var(--space-2);
-  //border-bottom: 1px solid var(--border);
-  overflow-x: auto;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.tab {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  height: 36px;
-  padding: 0 var(--space-10);
-  border: 0;
-  background: transparent;
-  font-size: var(--text-14);
-  font-weight: 550;
-  color: var(--muted);
-  cursor: pointer;
-  white-space: nowrap;
-  text-decoration: none;
-
-  svg,
-  app-icon svg {
-    width: 14px;
-    height: 14px;
-    opacity: 0.85;
-  }
-
-  &:hover {
-    color: var(--fg);
-    background: var(--surface-2);
-  }
-
-  &[aria-selected='true'] {
-    color: var(--fg);
-
-    &::after {
-      content: '';
-      position: absolute;
-      left: 6px;
-      right: 6px;
-      bottom: 0;
-      height: 2px;
-      background: var(--accent);
-      border-radius: 2px 2px 0 0;
-    }
-  }
-}
-
-.tab__c {
-  font-size: var(--text-11);
-  font-weight: 590;
-  padding: var(--space-2) var(--space-4);
-  border-radius: 999px;
-  background: var(--surface-3);
-  color: var(--muted);
-
-  .tab[aria-selected='true'] & {
-    background: var(--accent-dim);
-    color: var(--accent-str);
-  }
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
 }
 
 // ---------- listas def ----------
@@ -478,81 +405,16 @@ select.inp {
   margin: 0;
 }
 
-// ---------- toolbar / filtros (docs/design/assets/crm.css:434-455) ----------
-.tbar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  flex-wrap: wrap;
-  padding: var(--space-8) var(--space-12);
-  border-bottom: 1px solid var(--border);
-}
-
-.tbar__search {
-  position: relative;
-  flex: none;
-  width: 240px;
-  display: flex;
-  align-items: center;
-
-  svg,
-  app-icon svg {
-    position: absolute;
-    left: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 14px;
-    height: 14px;
-    color: var(--muted);
-    pointer-events: none;
-  }
-
-  .inp {
-    padding-left: calc(var(--space-24) + var(--space-2));
-  }
-}
-
-.fchip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  height: 28px;
-  padding: 0 var(--space-6) 0 var(--space-8);
-  border-radius: var(--r-m);
-  border: 1px dashed var(--border-str);
-  background: var(--surface);
-  font-size: var(--text-13);
-  font-weight: 500;
-  color: var(--fg-2);
-  cursor: pointer;
-
-  &:hover {
-    border-color: var(--muted);
-    background: var(--surface-2);
-  }
-
-  svg,
-  app-icon svg {
-    width: 12px;
-    height: 12px;
-  }
-
-  &.is-on {
-    border-style: solid;
-    border-color: var(--accent-brd);
-    background: var(--accent-dim);
-    color: var(--accent-str);
-  }
-
-  b {
-    font-weight: 590;
-  }
-}
-
 // ---------- tabela (docs/design/assets/crm.css:461-495) ----------
 .tblwrap {
   overflow: auto;
   min-height: 0;
+}
+
+// dialogs com tabela larga (ex. tarifário por escalão): cap a altura ao espaço restante depois
+// do cabeçalho do diálogo e da barra de ações, para o th sticky não empurrar o modal inteiro.
+.tblwrap--dialog {
+  max-height: calc(70vh - 130px);
 }
 
 // prefixado com .tblwrap: a tabela do Angular Material define ".mat-mdc-table
@@ -619,77 +481,21 @@ select.inp {
   }
 }
 
-.pager {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  flex-wrap: wrap;
-  padding: var(--space-8) var(--space-12);
+// ---------- diálogos ----------
+// bate com .modal__b/.modal__f do protótipo. Substitui o alvo aos seletores internos do
+// Material (.mat-mdc-dialog-content/.mat-mdc-dialog-actions): os templates aplicam estas
+// classes próprias a <mat-dialog-content>/<mat-dialog-actions> em vez de visar a implementação.
+// 2+ consumidores (features/cards, features/clients) — global.
+.dialog__content {
+  max-height: 70vh;
+  padding-bottom: var(--space-14);
+}
+
+.dialog__actions {
+  padding: var(--space-10) var(--space-14);
   border-top: 1px solid var(--border);
-  font-size: var(--text-13);
-  color: var(--muted);
-}
-
-// três colunas de largura igual: o grupo central fica sempre centrado na
-// barra, independentemente da largura do conteúdo lateral.
-.pager__side {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  min-width: 0;
-}
-
-.pager__side--end {
-  justify-content: flex-end;
-}
-
-.pager__n {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-  justify-content: center;
-
-  button {
-    min-width: 26px;
-    height: 26px;
-    padding: 0 var(--space-6);
-    border-radius: var(--r-s);
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--fg-2);
-    font-size: var(--text-13);
-    font-weight: 550;
-    cursor: pointer;
-    font-variant-numeric: tabular-nums;
-
-    &:hover {
-      background: var(--surface-3);
-    }
-
-    &[aria-current='page'] {
-      background: var(--surface);
-      border-color: var(--border-str);
-      color: var(--fg);
-      box-shadow: var(--shadow-1);
-    }
-
-    &[disabled] {
-      opacity: 0.35;
-      pointer-events: none;
-    }
-
-    svg,
-    app-icon svg {
-      width: 13px;
-      height: 13px;
-    }
-  }
-
-  .gap {
-    color: var(--muted);
-    padding: 0 var(--space-2);
-  }
+  background: var(--surface-2);
+  border-radius: 0 0 12px 12px;
 }
 
 // ---------- estado vazio (docs/design/assets/crm.css:725-727) ----------
@@ -715,220 +521,13 @@ select.inp {
   }
 }
 
-// ---------- pares etiqueta/valor (docs/design/cliente-detalhe.html:20-23) ----------
-.facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-14) calc(var(--space-16) + var(--space-2));
-}
-
-.facts--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.fact {
-  .eyebrow {
-    margin-bottom: var(--space-2);
-  }
-
-  .fact__value {
-    font-size: var(--text-15);
-    font-weight: 500;
-  }
-}
-
-@media (max-width: 980px) {
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-// ---------- bloco de valor monetário (docs/design/cliente-detalhe.html:25-31) ----------
-.money {
-  display: flex;
-  align-items: center;
-  gap: var(--space-16);
-  flex-wrap: wrap;
-  padding: var(--space-10) var(--space-12);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+// ---------- estado de erro ----------
+// 2+ consumidores (features/cards, features/clients) — global.
+.error-box {
+  border: 1px solid var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
   border-radius: var(--r-m);
-}
-
-.money__v {
-  font-size: var(--text-17);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-}
-
-.money__calc {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-2);
-  font-size: var(--text-13);
-}
-
-// ---------- lista de verificação do estado do processo (docs/design/cliente-detalhe.html:63-65) ----------
-.checks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 calc(var(--space-20) + var(--space-2));
-}
-
-.check {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
+  padding: var(--space-10) var(--space-12);
   font-size: var(--text-14);
-  padding: var(--space-8) 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.checks .check:nth-last-child(-n + 2) {
-  border-bottom: 0;
-}
-
-@media (max-width: 980px) {
-  .checks {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .checks .check:nth-last-child(-n + 2) {
-    border-bottom: 1px solid var(--border);
-  }
-
-  .checks .check:last-child {
-    border-bottom: 0;
-  }
-}
-
-// ---------- lista de beneficiários (docs/design/cliente-detalhe.html:33-61) ----------
-.bitem {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-14);
-  padding: var(--space-12) var(--space-12);
-  border-bottom: 1px solid var(--border);
-  transition: background 0.1s;
-
-  &:last-child {
-    border-bottom: 0;
-  }
-
-  &:hover {
-    background: var(--surface-2);
-  }
-}
-
-.bitem__main {
-  flex: 1;
-  min-width: 0;
-}
-
-.bitem__top {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  flex-wrap: wrap;
-}
-
-.bitem__nome {
-  font-size: var(--text-15);
-  font-weight: 590;
-}
-
-.bitem__num {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-6);
-  font-size: var(--text-14);
-  font-weight: 550;
-  color: var(--fg);
-
-  .mono {
-    font-size: var(--text-14);
-    padding: var(--space-2) var(--space-6);
-    border-radius: var(--r-m);
-    background: color-mix(in oklab, var(--info) 11%, var(--surface));
-    color: var(--info);
-    border: 1px solid color-mix(in oklab, var(--info) 26%, transparent);
-  }
-}
-
-.bitem__meta {
-  font-size: var(--text-13);
-  color: var(--muted);
-  margin-top: var(--space-2);
-}
-
-.bitem__cts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4) calc(var(--space-16) + var(--space-2));
-  margin-top: var(--space-8);
-  font-size: var(--text-13);
-}
-
-.bitem__ct {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-6);
-  min-width: 0;
-
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  svg,
-  app-icon svg {
-    width: 13px;
-    height: 13px;
-    flex: none;
-    color: var(--muted);
-  }
-}
-
-.bitem__acts {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-8);
-  flex: none;
-}
-
-.bitem__tags {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-4);
-}
-
-@media (max-width: 760px) {
-  .bitem {
-    flex-wrap: wrap;
-  }
-
-  .bitem__cts {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-// ---------- diversos ----------
-.demo-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  font-size: var(--text-11);
-  font-weight: 550;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--warn);
-  background: var(--warn-bg);
-  border: 1px solid color-mix(in oklab, var(--warn) 30%, transparent);
-  padding: var(--space-2) var(--space-6);
-  border-radius: 999px;
 }

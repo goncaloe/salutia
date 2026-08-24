@@ -1,7 +1,7 @@
 <app-dialog-header>{{ hasNotes() ? 'Editar nota interna' : 'Adicionar nota interna' }}</app-dialog-header>
 
 <form [formGroup]="form" (ngSubmit)="saveNotes()">
-  <mat-dialog-content>
+  <mat-dialog-content class="dialog__content">
     <label class="field">
       <span>Nota</span>
       <textarea
@@ -18,7 +18,7 @@
     }
   </mat-dialog-content>
 
-  <mat-dialog-actions align="end">
+  <mat-dialog-actions class="dialog__actions" align="end">
     <button class="btn btn--ghost" type="button" mat-dialog-close>Cancelar</button>
     <button class="btn btn--primary" type="submit" [disabled]="saving()">
       @if (saving()) {

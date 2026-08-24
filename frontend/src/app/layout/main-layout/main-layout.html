@@ -1,15 +1,15 @@
-<mat-sidenav-container class="layout-container">
+<mat-sidenav-container class="layout__container">
   <mat-sidenav
     #sidenav
-    class="layout-sidenav"
+    class="layout__sidenav"
     [mode]="isHandset() ? 'over' : 'side'"
     [opened]="!isHandset()"
   >
     <app-sidebar />
   </mat-sidenav>
-  <mat-sidenav-content class="layout-content">
+  <mat-sidenav-content class="layout__content">
     <app-site-header (toggleSidenav)="sidenav.toggle()" />
-    <main class="layout-main">
+    <main class="layout__main">
       <router-outlet />
     </main>
   </mat-sidenav-content>

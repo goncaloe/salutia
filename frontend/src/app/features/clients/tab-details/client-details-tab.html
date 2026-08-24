@@ -172,7 +172,7 @@
             </button>
           </span>
         </div>
-        <div class="card__b" [class.notes-body--filled]="c.notes">
+        <div class="card__b" [class.has-notes]="c.notes">
           @if (c.notes) {
             <p style="margin: 0; white-space: pre-wrap; font-size: 13.75px; line-height: 1.55">
               {{ c.notes }}

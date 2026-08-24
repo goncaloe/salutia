@@ -62,13 +62,3 @@
   display: flex;
   gap: var(--space-4);
 }
-
-// mesmo estado de erro de clients-list (clients-list.scss:7-14)
-.error-box {
-  border: 1px solid var(--danger);
-  background: var(--danger-bg);
-  color: var(--danger);
-  border-radius: var(--r-m);
-  padding: var(--space-10) var(--space-12);
-  font-size: var(--text-14);
-}

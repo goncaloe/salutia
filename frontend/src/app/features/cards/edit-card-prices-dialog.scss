@@ -1,20 +1,3 @@
-// .field/.inp/.tbl/.pill são globais (src/styles/_components.scss); este ficheiro fica com o
-// que é mesmo específico do diálogo.
-.dialog-content {
-  max-height: 70vh;
-  padding-bottom: var(--space-14);
-}
-
-// docs/design/assets/crm.css:604 (.modal__f) — mesmo fundo/borda da barra de ações do modal.
-.mat-mdc-dialog-actions {
-  padding: var(--space-10) var(--space-14);
-  border-top: 1px solid var(--border);
-  background: var(--surface-2);
-  border-radius: 0 0 12px 12px;
-}
-
-// o EMP tem 10 escalões: o cabeçalho sticky da .tbl precisa de um scroll container próprio,
-// senão esticava o modal e perdia o th fixo enquanto o mat-dialog-content rola.
-.tblwrap {
-  max-height: calc(70vh - 130px);
-}
+// .field/.inp/.tbl/.pill/.dialog__content/.dialog__actions/.tblwrap--dialog são globais
+// (src/styles/_components.scss) — este ficheiro fica vazio de propósito, continua referenciado
+// por styleUrl.

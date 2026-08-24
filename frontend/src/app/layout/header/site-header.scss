@@ -21,7 +21,7 @@ header {
   }
 }
 
-.breadcrumb-list {
+.breadcrumb__list {
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -31,7 +31,7 @@ header {
   font-size: var(--text-14);
 }
 
-.breadcrumb-item a {
+.breadcrumb__item a {
   color: var(--muted);
   text-decoration: none;
 
@@ -40,16 +40,30 @@ header {
   }
 }
 
-.breadcrumb-separator {
+.breadcrumb__separator {
   color: var(--border-str);
 }
 
-.breadcrumb-page {
+.breadcrumb__page {
   color: var(--fg);
   font-weight: 550;
 }
 
+// 1 consumidor (layout) — local. Modifica a posição (margin-left/flex) e traz o resto da
+// aparência que antes vivia em global (_components.scss).
 .demo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
   margin-left: auto;
   flex: none;
+  font-size: var(--text-11);
+  font-weight: 550;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border: 1px solid color-mix(in oklab, var(--warn) 30%, transparent);
+  padding: var(--space-2) var(--space-6);
+  border-radius: 999px;
 }

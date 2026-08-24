@@ -1,7 +1,7 @@
 <app-dialog-header>Editar Dados Bancários</app-dialog-header>
 
 <form [formGroup]="form" (ngSubmit)="saveBank()">
-  <mat-dialog-content class="dialog-content">
+  <mat-dialog-content class="dialog__content">
     <div class="stack-v" style="gap: 13px">
       <label class="field">
         <span>Titular</span>
@@ -24,7 +24,7 @@
     }
   </mat-dialog-content>
 
-  <mat-dialog-actions align="end">
+  <mat-dialog-actions class="dialog__actions" align="end">
     <button class="btn btn--ghost" type="button" mat-dialog-close>Cancelar</button>
     <button class="btn btn--primary" type="submit" [disabled]="saving()">
       @if (saving()) {

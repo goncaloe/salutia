@@ -1,2 +1,113 @@
-// .bitem* é global (src/styles/_components.scss) — este ficheiro fica vazio de propósito,
-// continua referenciado por styleUrl.
+// ---------- lista de beneficiários (docs/design/cliente-detalhe.html:33-61) ----------
+// 1 consumidor (features/clients) — local. .bitem vive no :host (ver host: { class: 'bitem' }
+// em beneficiary-item.ts).
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-14);
+  padding: var(--space-12) var(--space-12);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &:hover {
+    background: var(--surface-2);
+  }
+}
+
+.bitem__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.bitem__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.bitem__nome {
+  font-size: var(--text-15);
+  font-weight: 590;
+}
+
+.bitem__num {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-size: var(--text-14);
+  font-weight: 550;
+  color: var(--fg);
+
+  .mono {
+    font-size: var(--text-14);
+    padding: var(--space-2) var(--space-6);
+    border-radius: var(--r-m);
+    background: color-mix(in oklab, var(--info) 11%, var(--surface));
+    color: var(--info);
+    border: 1px solid color-mix(in oklab, var(--info) 26%, transparent);
+  }
+}
+
+.bitem__meta {
+  font-size: var(--text-13);
+  color: var(--muted);
+  margin-top: var(--space-2);
+}
+
+.bitem__cts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) calc(var(--space-16) + var(--space-2));
+  margin-top: var(--space-8);
+  font-size: var(--text-13);
+}
+
+.bitem__ct {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  svg,
+  app-icon svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    color: var(--muted);
+  }
+}
+
+.bitem__acts {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  flex: none;
+}
+
+.bitem__tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-4);
+}
+
+@media (max-width: 760px) {
+  :host {
+    flex-wrap: wrap;
+  }
+
+  .bitem__cts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

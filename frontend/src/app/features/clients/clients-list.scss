@@ -1,14 +1,78 @@
+// ---------- toolbar / filtros (docs/design/assets/crm.css:434-455) ----------
+// 1 consumidor (features/clients) — local.
+.tbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  padding: var(--space-8) var(--space-12);
+  border-bottom: 1px solid var(--border);
+}
+
+.tbar__search {
+  position: relative;
+  flex: none;
+  width: 240px;
+  display: flex;
+  align-items: center;
+
+  svg,
+  app-icon svg {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .inp {
+    padding-left: calc(var(--space-24) + var(--space-2));
+  }
+}
+
+.fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 28px;
+  padding: 0 var(--space-6) 0 var(--space-8);
+  border-radius: var(--r-m);
+  border: 1px dashed var(--border-str);
+  background: var(--surface);
+  font-size: var(--text-13);
+  font-weight: 500;
+  color: var(--fg-2);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--muted);
+    background: var(--surface-2);
+  }
+
+  svg,
+  app-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  &.is-on {
+    border-style: solid;
+    border-color: var(--accent-brd);
+    background: var(--accent-dim);
+    color: var(--accent-str);
+  }
+
+  b {
+    font-weight: 590;
+  }
+}
+
+// ---------- skeleton de lista ----------
 .skeleton-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
-}
-
-.error-box {
-  border: 1px solid var(--danger);
-  background: var(--danger-bg);
-  color: var(--danger);
-  border-radius: var(--r-m);
-  padding: var(--space-10) var(--space-12);
-  font-size: var(--text-14);
 }

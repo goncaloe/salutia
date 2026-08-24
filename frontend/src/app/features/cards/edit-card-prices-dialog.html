@@ -4,12 +4,12 @@
 </app-dialog-header>
 
 <form [formGroup]="form" (ngSubmit)="savePrices()">
-  <mat-dialog-content class="dialog-content">
+  <mat-dialog-content class="dialog__content">
     <p class="muted" style="margin: 0 0 14px; font-size: 12.5px; line-height: 1.5">
       Alterar o tarifário recalcula o valor mensal dos contratos que usam este cartão.
     </p>
 
-    <div class="tblwrap">
+    <div class="tblwrap tblwrap--dialog">
       <table class="tbl">
         <thead>
           <tr>
@@ -63,7 +63,7 @@
     }
   </mat-dialog-content>
 
-  <mat-dialog-actions align="end">
+  <mat-dialog-actions class="dialog__actions" align="end">
     <button class="btn btn--ghost" type="button" mat-dialog-close>Cancelar</button>
     <button class="btn btn--primary" type="submit" [disabled]="saving()">
       @if (saving()) {

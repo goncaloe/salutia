@@ -43,3 +43,74 @@
   }
 }
 */
+
+// ---------- tabs ----------
+// 1 consumidor (features/clients) — local.
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 36px;
+  padding: 0 var(--space-10);
+  border: 0;
+  background: transparent;
+  font-size: var(--text-14);
+  font-weight: 550;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+
+  svg,
+  app-icon svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0.85;
+  }
+
+  &:hover {
+    color: var(--fg);
+    background: var(--surface-2);
+  }
+
+  &[aria-selected='true'] {
+    color: var(--fg);
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px 2px 0 0;
+    }
+  }
+}
+
+.tab__c {
+  font-size: var(--text-11);
+  font-weight: 590;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--muted);
+
+  .tab[aria-selected='true'] & {
+    background: var(--accent-dim);
+    color: var(--accent-str);
+  }
+}

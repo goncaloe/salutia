@@ -19,7 +19,7 @@ import { Icon } from './icon';
   imports: [MatDialogModule, Icon],
   host: { class: 'dialog-header' },
   template: `
-    <h2 mat-dialog-title><ng-content /></h2>
+    <h2 mat-dialog-title class="dialog-header__title"><ng-content /></h2>
     <button
       class="btn btn--ghost btn--icon btn--sm"
       type="button"
@@ -38,10 +38,9 @@ import { Icon } from './icon';
       border-bottom: 1px solid var(--border);
     }
 
-    // .mat-mdc-dialog-title não tem margin/padding próprios alcançáveis por token — a
-    // especificidade do atributo de encapsulamento deste componente é que garante a
-    // sobreposição às regras estruturais do Material (mesmo padrão de nav-main.scss).
-    .mat-mdc-dialog-title {
+    // classe própria em vez de visar o seletor interno .mat-mdc-dialog-title: não tem
+    // margin/padding próprios alcançáveis por token.
+    .dialog-header__title {
       flex: 1;
       display: flex;
       align-items: center;

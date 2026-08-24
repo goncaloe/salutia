@@ -1,7 +1,7 @@
 <app-dialog-header>Editar Beneficiário</app-dialog-header>
 
 <form [formGroup]="form" (ngSubmit)="saveBeneficiary()">
-  <mat-dialog-content class="dialog-content">
+  <mat-dialog-content class="dialog__content">
     <div class="grid g-2">
       <label class="field">
         <span>Nome</span>
@@ -72,7 +72,7 @@
     }
   </mat-dialog-content>
 
-  <mat-dialog-actions align="end">
+  <mat-dialog-actions class="dialog__actions" align="end">
     <button class="btn btn--ghost" type="button" mat-dialog-close>Cancelar</button>
     <button class="btn btn--primary" type="submit" [disabled]="saving()">
       @if (saving()) {

@@ -1,19 +1,19 @@
 @let u = user();
-<button class="nav-user-trigger" [matMenuTriggerFor]="menu">
+<button class="nav-user__trigger" [matMenuTriggerFor]="menu">
   <app-avatar [initials]="_initials()" />
-  <span class="nav-user-info">
-    <span class="nav-user-name">{{ u.name }}</span>
-    <span class="nav-user-email">{{ u.email }}</span>
+  <span class="nav-user__info">
+    <span class="nav-user__name">{{ u.name }}</span>
+    <span class="nav-user__email">{{ u.email }}</span>
   </span>
-  <app-icon name="unfoldMore" class="nav-user-caret" />
+  <app-icon name="unfoldMore" class="nav-user__caret" />
 </button>
 
 <mat-menu #menu="matMenu" xPosition="after">
-  <div class="nav-user-menu-header">
+  <div class="nav-user__menu-header">
     <app-avatar [initials]="_initials()" />
-    <span class="nav-user-info">
-      <span class="nav-user-name">{{ u.name }}</span>
-      <span class="nav-user-email">{{ u.email }}</span>
+    <span class="nav-user__info">
+      <span class="nav-user__name">{{ u.name }}</span>
+      <span class="nav-user__email">{{ u.email }}</span>
     </span>
   </div>
   <hr class="hr" />
