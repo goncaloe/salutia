@@ -41,9 +41,28 @@
   text-overflow: ellipsis;
 }
 
-.nav-user-caret {
+// nos dois casos abaixo a classe/atributo fica no próprio <app-icon> (é o host, não um wrapper
+// que o contenha), por isso o seletor é ::ng-deep svg — sem "app-icon" à frente, ao contrário do
+// caso "wrapper" usado noutros componentes (ver styles/README.md).
+.nav-user-caret,
+[matMenuItemIcon] {
   flex-shrink: 0;
+
+  ::ng-deep svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.nav-user-caret {
   color: var(--mat-sys-on-surface-variant);
+}
+
+// mat-menu-item projeta só <mat-icon>/[matMenuItemIcon] no slot de ícone; app-icon usa o
+// atributo para cair no mesmo slot. Tamanho e espaçamento replicam o que .mat-icon receberia
+// de Material por omissão (menu.mjs: --mat-menu-item-icon-size 24px, --mat-menu-item-spacing 12px).
+[matMenuItemIcon] {
+  margin-right: 12px;
 }
 
 .nav-user-menu-header {

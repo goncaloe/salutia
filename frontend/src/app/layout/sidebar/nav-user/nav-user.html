@@ -5,7 +5,7 @@
     <span class="nav-user-name">{{ u.name }}</span>
     <span class="nav-user-email">{{ u.email }}</span>
   </span>
-  <mat-icon class="nav-user-caret">unfold_more</mat-icon>
+  <app-icon name="unfoldMore" class="nav-user-caret" />
 </button>
 
 <mat-menu #menu="matMenu" xPosition="after">
@@ -18,25 +18,25 @@
   </div>
   <hr class="hr" />
   <button mat-menu-item>
-    <mat-icon>star</mat-icon>
+    <app-icon matMenuItemIcon name="star" />
     <span>Passar a Pro</span>
   </button>
   <hr class="hr" />
   <button mat-menu-item>
-    <mat-icon>verified</mat-icon>
+    <app-icon matMenuItemIcon name="verified" />
     <span>Conta</span>
   </button>
   <button mat-menu-item>
-    <mat-icon>credit_card</mat-icon>
+    <app-icon matMenuItemIcon name="creditCard" />
     <span>Faturação</span>
   </button>
   <button mat-menu-item>
-    <mat-icon>notifications</mat-icon>
+    <app-icon matMenuItemIcon name="bell" />
     <span>Notificações</span>
   </button>
   <hr class="hr" />
   <button mat-menu-item>
-    <mat-icon>logout</mat-icon>
+    <app-icon matMenuItemIcon name="logout" />
     <span>Terminar Sessão</span>
   </button>
 </mat-menu>

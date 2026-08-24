@@ -44,10 +44,14 @@ escalem da mesma maneira. Valores novos seguem a mesma escala.
 
 ## Ícones
 
-Dois sistemas convivem por desenho:
-
-- `<app-icon name="…">` (`src/app/shared/ui/icon.ts`) — SVGs inline, na maioria portados 1:1 do
-  conjunto de `crm.js`; os glifos que `crm.js` não cobre vêm diretamente do Lucide (mesma
-  linhagem), normalizados para o mesmo `viewBox`/traço. Usados onde as classes portadas (`.btn`,
-  `.pill`, `.tab`) esperam um `svg`.
-- `<mat-icon>` — Material Symbols, usado dentro de componentes Material (menus, diálogos).
+Um único sistema, sem dependência de rede: `<app-icon name="…">` (`src/app/shared/ui/icon.ts`) —
+SVGs inline, na maioria portados 1:1 do conjunto de `crm.js`; os glifos que `crm.js` não cobre vêm
+diretamente do Lucide (mesma linhagem), normalizados para o mesmo `viewBox`/traço. Usado tanto
+onde as classes portadas (`.btn`, `.pill`, `.tab`) esperam um `svg`, como dentro de componentes
+Material (menus, diálogos) — nesse caso o `<svg>` fica no template do próprio `app-icon`
+(encapsulamento próprio), por isso o dimensionamento a partir do componente que o envolve precisa
+de `::ng-deep app-icon svg { … }` (seletor a partir de um wrapper que contém o `<app-icon>`) ou,
+quando é o próprio `<app-icon>` que leva a classe/atributo de contexto, `::ng-deep svg { … }` (sem
+"app-icon" à frente, já que o `<app-icon>` é o host, não um antepassado do seletor). Em
+`mat-menu-item`, o atributo `matMenuItemIcon` no `app-icon`
+substitui o `<mat-icon>` no seletor de projeção de conteúdo do slot de ícone.

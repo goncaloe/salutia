@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 
 import { Avatar } from '../../../shared/ui/avatar';
+import { Icon } from '../../../shared/ui/icon';
 
 @Component({
   selector: 'app-nav-user',
-  imports: [Avatar, MatMenuModule, MatIconModule],
+  imports: [Avatar, MatMenuModule, Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './nav-user.html',
   styleUrl: './nav-user.scss',
