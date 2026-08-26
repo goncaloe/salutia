@@ -20,9 +20,8 @@ export const PAGE_SIZE = 20;
   selector: 'app-pager',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [Icon],
-  host: { class: 'pager' },
   styles: `
-    .pager {
+    :host {
       display: flex;
       align-items: center;
       gap: var(--space-8);
