@@ -290,43 +290,10 @@
 }
 
 // tokens do design diretos, não --mat-sys-primary-container/-secondary-container: esses papéis
-// saíram da ponte Material (fora dos 11 tokens sobreviventes). Os dois tons resolvem para o mesmo
-// par de tokens porque o design não tem um segundo acento — já era assim através da ponte.
+// saíram da ponte Material (fora dos 11 tokens sobreviventes).
 .avatar--primary {
   background: var(--accent-dim);
   color: var(--accent-str);
-}
-
-.avatar--accent {
-  background: var(--accent-dim);
-  color: var(--accent-str);
-}
-
-// ---------- listas def ----------
-.dl {
-  display: grid;
-  grid-template-columns: 148px 1fr;
-  gap: 0;
-  font-size: var(--text-14);
-
-  dt {
-    color: var(--muted);
-    padding: var(--space-6) 0;
-    border-bottom: 1px solid var(--border);
-    font-size: var(--text-14);
-  }
-
-  dd {
-    margin: 0;
-    padding: var(--space-6) 0;
-    border-bottom: 1px solid var(--border);
-    font-weight: 500;
-  }
-
-  > :nth-last-child(1),
-  > :nth-last-child(2) {
-    border-bottom: 0;
-  }
 }
 
 // ---------- formulário ----------
@@ -526,7 +493,7 @@ select.inp {
   padding: var(--space-10) var(--space-14);
   border-top: 1px solid var(--border);
   background: var(--surface-2);
-  border-radius: 0 0 12px 12px;
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
 }
 
 .dialog__lead {

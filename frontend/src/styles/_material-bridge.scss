@@ -57,7 +57,7 @@
       // elevation.get-box-shadow(N) da paleta de origem, não var(--mat-sys-levelN): a sombra é um
       // literal cozido em Sass-time no componente, por isso tem de ser substituída directamente.
       container-elevation-shadow: var(--shadow-3),
-      container-shape: 12px,
+      container-shape: var(--r-xl),
     )
   );
 }

@@ -10,7 +10,7 @@ mantido apenas para os ecrãs que ainda não foram construídos (ver `docs/desig
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `_tokens.scss`                                      | Tokens do design em cru (`--bg`, `--fg`, `--accent`, `--r-m`, `--nav-w`, `--top-h`, …), em `:root`. Tema único (claro) por decisão de produto, sem paleta alternativa. |
 | `_material-bridge.scss`                             | Mapeia esses tokens nos tokens de sistema `--mat-sys-*` emitidos por `mat.theme()` em `styles.scss`.                                                  |
-| `_base.scss`, `_components.scss`, `_utilities.scss` | Classes utilitárias escritas à mão (`.card`, `.btn`, `.pill`, `.tab`, `.dl`, `.fact`, `.facts`, `.money`, `.bitem`, `.eyebrow`, …).                   |
+| `_base.scss`, `_components.scss`, `_utilities.scss` | Classes utilitárias e componentes escritos à mão. Globais: `.card`, `.btn`, `.pill`, `.eyebrow`, …; locais: `.tab` (client-view), `.bitem` (beneficiary-item), `.fact` / `.facts` / `.money` (client-details-tab). `.dl` saiu. |
 
 As classes utilitárias são usadas como CSS simples nos templates, lado a lado com componentes
 Material. É intencional, não legado por limpar.
@@ -59,8 +59,7 @@ Três famílias, mutuamente exclusivas — não existe classe fora delas.
 - **Estado — sempre com prefixo `is-` ou `has-`** (`.is-on`, `.is-err`, `.has-notes`).
 
 As abreviaturas existentes mantêm-se por decisão explícita — os nomes curtos de tabela (`.tbl`),
-input (`.inp`), toolbar (`.tbar`), checkbox (`.chk`) e lista de definição (`.dl`) não são
-expandidos.
+input (`.inp`), toolbar (`.tbar`) e checkbox (`.chk`) não são expandidos.
 
 ## As duas escalas
 

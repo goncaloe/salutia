@@ -1,6 +1,6 @@
 <header class="chead">
   <div class="chead__id">
-    <app-avatar size="lg" tone="accent" [initials]="headerInitials()" />
+    <app-avatar size="lg" [initials]="headerInitials()" />
     <div style="min-width: 0">
       <div class="row wrap">
         <h1>{{ mainPersonName() ?? (isLoading() ? 'A carregar…' : 'N-' + clientId) }}</h1>

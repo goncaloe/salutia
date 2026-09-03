@@ -18,7 +18,10 @@ html {
         tertiary: mat.$green-palette,
         theme-type: light,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: var(--font-text),
+        brand-family: var(--font-text),
+      ),
       density: 0,
     )
   );
