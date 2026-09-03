@@ -125,35 +125,3 @@
   color: var(--muted);
   margin: 0;
 }
-
-.tip {
-  position: relative;
-}
-
-.tip::after {
-  content: attr(data-tip);
-  position: absolute;
-  bottom: calc(100% + 5px);
-  left: 50%;
-  transform: translateX(-50%);
-  padding: var(--space-4) var(--space-6);
-  border-radius: 4px;
-  font-size: var(--text-12);
-  background: var(--fg);
-  color: var(--bg);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.12s;
-  z-index: 60;
-  font-weight: 500;
-}
-
-.tip:hover::after {
-  opacity: 1;
-}
-
-.is-disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}

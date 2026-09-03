@@ -145,22 +145,50 @@
   width: 100%;
 }
 
-// [disabled] é o atributo nativo (bloqueia tudo, incluindo o hover); .is-disabled é o estado
-// "soft" usado nos botões sem permissão/API — fica interactivo ao :hover de propósito, para o
-// tooltip .tip (data-tip) continuar a aparecer. A opacidade/cursor de base do estado já vêm
-// de .is-disabled (utilitário, _utilities.scss); aqui fica só o que é específico do .btn.
+// [disabled] é o atributo nativo — bloqueia interação e foco.
 .btn[disabled] {
   opacity: 0.45;
   pointer-events: none;
 }
 
-.btn--primary.is-disabled:hover {
-  background: var(--accent);
+// .blocked (componente app-blocked, shared/ui/blocked-button.ts): botão sem permissão/API que
+// fica focável de propósito, para revelar o motivo ao foco e ao rato. Continua a parecer
+// inerte — não reage ao :hover do .btn.
+.blocked {
+  position: relative;
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-.btn.is-disabled:hover {
-  background: var(--surface);
-  border-color: var(--border-str);
+.btn--ghost.blocked:hover {
+  background: transparent;
+  border-color: transparent;
+}
+
+.blocked__reason {
+  position: absolute;
+  top: calc(100% + var(--space-4));
+  right: 0;
+  z-index: 60;
+  width: max-content;
+  max-width: 240px;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--r-s);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: var(--text-12);
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+
+.blocked:hover .blocked__reason,
+.blocked:focus .blocked__reason {
+  opacity: 1;
 }
 
 // ---------- pills ----------

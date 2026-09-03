@@ -56,7 +56,7 @@ Três famílias, mutuamente exclusivas — não existe classe fora delas.
   `.dialog-header__title`).
 - **Utilitário — lista fechada**, declarada exclusivamente em `_utilities.scss` (`.row`, `.grid`,
   `.g-2`…`.g-5`, `.muted`, `.hr`, …). Não segue BEM e não se inventa fora dessa lista.
-- **Estado — sempre com prefixo `is-` ou `has-`** (`.is-disabled`, `.is-on`, `.is-err`).
+- **Estado — sempre com prefixo `is-` ou `has-`** (`.is-on`, `.is-err`, `.has-notes`).
 
 As abreviaturas existentes mantêm-se por decisão explícita — os nomes curtos de tabela (`.tbl`),
 input (`.inp`), toolbar (`.tbar`), checkbox (`.chk`) e lista de definição (`.dl`) não são

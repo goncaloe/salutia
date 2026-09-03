@@ -15,9 +15,9 @@
 }
 
 .layout__content {
-  // os tooltips .tip::after (data-tip) ficam posicionados em absolute e opacity 0 até ao
-  // hover, mas continuam a contar para o overflow scrollável do contentor mesmo invisíveis —
-  // sem isto, um botão junto à borda com um tooltip longo cria uma scrollbar horizontal
+  // o .blocked__reason (motivo dos botões app-blocked) fica em absolute e opacity 0 até ao
+  // foco/hover, mas continua a contar para o overflow scrollável do contentor mesmo invisível —
+  // sem isto, um botão junto à borda com um motivo longo cria uma scrollbar horizontal
   // permanente. .tabs mantém o seu próprio overflow-x: auto contido, não é afectado.
   overflow-x: hidden;
 }

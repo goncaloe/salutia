@@ -7,6 +7,7 @@ import { ClientsService } from '../../services/clients-service';
 import { initials } from '../../shared/initials';
 import { ClientStatusBadgeVariantPipe, ClientStatusLabelPipe } from '../../shared/client-status';
 import { Avatar } from '../../shared/ui/avatar';
+import { BlockedButton } from '../../shared/ui/blocked-button';
 import { Icon } from '../../shared/ui/icon';
 import { StatusChip } from '../../shared/ui/status-chip';
 import { ChangeCardDialog } from './tab-details/change-card-dialog';
@@ -22,6 +23,7 @@ import { EditContractDialog } from './tab-details/edit-contract-dialog';
     ClientStatusLabelPipe,
     ClientStatusBadgeVariantPipe,
     Avatar,
+    BlockedButton,
     Icon,
     StatusChip,
   ],
