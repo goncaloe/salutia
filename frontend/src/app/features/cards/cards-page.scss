@@ -63,9 +63,12 @@
   gap: var(--space-4);
 }
 
+// nome do cartão: h2 (subsecção da página, sob o h1 "Cartões"). A tipografia vem toda
+// daqui - tamanho, entrelinha e tracking - para não depender do degrau de cabeçalho.
 .cardcard__name {
   font-size: var(--text-17);
   line-height: 1.2;
+  letter-spacing: -0.004em;
 }
 
 .cardcard__code {

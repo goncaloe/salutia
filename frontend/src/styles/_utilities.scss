@@ -124,9 +124,10 @@
   flex-direction: column;
 }
 
+// O peso vem da folha de base (_base.scss: h1..h4), fonte única - o mesmo semibold de
+// qualquer outro h1 da app.
 .page__title {
   font-size: var(--text-22);
-  font-weight: 700;
   margin: 0;
 }
 
