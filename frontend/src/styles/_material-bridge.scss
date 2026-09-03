@@ -33,16 +33,16 @@
 
   // ---------- tipografia — só as duas escalas que os sobreviventes consomem ----------
   // body-medium: texto de apoio do mat-dialog
-  --mat-sys-body-medium: 400 14px/1.4 var(--font-body);
-  --mat-sys-body-medium-font: var(--font-body);
+  --mat-sys-body-medium: 400 14px/1.4 var(--font-text);
+  --mat-sys-body-medium-font: var(--font-text);
   --mat-sys-body-medium-line-height: 1.4;
   --mat-sys-body-medium-size: 14px;
   --mat-sys-body-medium-tracking: normal;
   --mat-sys-body-medium-weight: 400;
 
   // headline-small: título do mat-dialog (h2 mat-dialog-title) — bate com .modal__h h2
-  --mat-sys-headline-small: 590 16px/1.3 var(--font-display);
-  --mat-sys-headline-small-font: var(--font-display);
+  --mat-sys-headline-small: 590 16px/1.3 var(--font-text);
+  --mat-sys-headline-small-font: var(--font-text);
   --mat-sys-headline-small-line-height: 1.3;
   --mat-sys-headline-small-size: 16px;
   --mat-sys-headline-small-tracking: normal;

@@ -10,7 +10,7 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--font-text);
   font-size: var(--text-15);
   line-height: 1.5;
   color: var(--fg);
@@ -23,7 +23,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display);
+  font-family: var(--font-text);
   margin: 0;
   font-weight: 590;
 }

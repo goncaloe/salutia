@@ -69,6 +69,24 @@ Tipografia e espaçamento são tokens (`_tokens.scss`).
 - **Tipografia**, 7 degraus: `--text-11` … `--text-22` (11 / 12 / 13 / 14 / 15 / 17 / 22 px).
 - **Espaçamento**, passo de 2px: `--space-2` … `--space-24`.
 
+## Tipografia
+
+A aplicação usa a pilha de fontes do sistema (`--font-text`): `-apple-system,
+BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif`. Não carrega nenhuma
+fonte própria para texto corrido — peso e consistência cross-platform acima de
+identidade tipográfica personalizada. A decisão retira também uma folha de
+estilos de terceiros do caminho crítico de renderização.
+
+A fonte de largura fixa (`--font-mono`: `'JetBrains Mono', 'IBM Plex Mono',
+ui-monospace, Menlo, monospace`) mantém-se para valores, referências e códigos.
+É carregada da rede via Google Fonts, mas apenas no peso 400 (sem itálico), que
+é o único que a aplicação consome. A classe utilitária `.mono` fixa
+`font-weight: 400` para garantir essa consistência em qualquer contexto.
+
+Os tokens `--font-display` e `--font-body` existiram separadamente no passado,
+mas tinham o mesmo valor byte a byte; fundiram-se num único token `--font-text`
+para evitar uma distinção nominal sem efeito real.
+
 `font-size`, `padding`, `margin` e `gap` referenciam sempre um destes tokens — nunca px nem rem cru
 fora de `_tokens.scss`. `width`/`height` pontuais (dimensões de ícone, altura de um item de
 navegação) ficam fora desta regra: usam px cru quando não há degrau da escala que sirva.
