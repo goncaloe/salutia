@@ -41,5 +41,5 @@ test('uma linha da tabela de clientes navega para o cliente correspondente', asy
   const firstRow = page.getByRole('table').getByRole('row').nth(1);
   await firstRow.getByRole('link').click();
 
-  await expect(page).toHaveURL(/\/clients\/\d+$/);
+  await expect(page).toHaveURL(/\/clients\/\d+\/details$/);
 });
