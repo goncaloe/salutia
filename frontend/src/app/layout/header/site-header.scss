@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as bp;
+
 :host {
   position: sticky;
   top: 0;
@@ -14,11 +16,13 @@ header {
   border-bottom: 1px solid var(--border);
 }
 
+// Abaixo do limiar sm a trilha esconde-se (fica o botao de menu). Mesmo conjunto de limiares,
+// medido na janela, que decide o modo da navegacao lateral. Ver src/styles/_breakpoints.scss.
 .breadcrumb {
-  display: none;
+  display: block;
 
-  @media (min-width: 640px) {
-    display: block;
+  @include bp.below('sm') {
+    display: none;
   }
 }
 

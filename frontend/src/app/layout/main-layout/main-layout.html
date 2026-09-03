@@ -2,8 +2,8 @@
   <mat-sidenav
     #sidenav
     class="layout__sidenav"
-    [mode]="isHandset() ? 'over' : 'side'"
-    [opened]="!isHandset()"
+    [mode]="isNarrow() ? 'over' : 'side'"
+    [opened]="!isNarrow()"
   >
     <app-sidebar />
   </mat-sidenav>

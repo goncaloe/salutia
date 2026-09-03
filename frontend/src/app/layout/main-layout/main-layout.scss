@@ -1,6 +1,10 @@
 :host {
   display: block;
+  // dvh (dynamic viewport) em vez de vh: em browsers moveis a barra de endereco recolhivel
+  // muda a altura visivel, e 100vh conta sempre a barra recolhida, cortando o conteudo em baixo
+  // e obrigando a um segundo scroll. Fallback em vh para browsers sem suporte a dvh.
   height: 100vh;
+  height: 100dvh;
 }
 
 .layout__container {
@@ -24,4 +28,10 @@
 
 .layout__main {
   padding: 0;
+
+  // Container das grelhas de conteudo: a largura que aqui interessa e a da area util
+  // (a janela menos a navegacao lateral), nao a da janela. As @container das grelhas
+  // (_utilities.scss), da .details-grid e da lista de beneficiarios resolvem aqui.
+  // Ver src/styles/_breakpoints.scss.
+  container-type: inline-size;
 }

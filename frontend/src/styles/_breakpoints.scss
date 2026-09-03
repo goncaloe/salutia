@@ -1,0 +1,44 @@
+@use 'sass:map';
+
+// Conjunto unico de limiares de resposta a largura da aplicacao. Fonte de verdade para o CSS.
+// O irmao src/styles/breakpoints.ts repete estes mesmos valores para o TypeScript (a navegacao
+// lateral decide o modo em runtime) - manter os dois em sincronia.
+//
+// Dois limiares, com papeis distintos:
+// - sm: abaixo, a trilha de navegacao esconde-se e as grelhas caem a uma coluna.
+// - md: abaixo, a navegacao lateral passa a sobreposicao e as grelhas de varias colunas reduzem.
+//
+// Onde a largura que importa e a do conteudo (grelhas) usa-se @container (mixin container-below),
+// medindo a area de conteudo - a janela menos a navegacao lateral. Onde a decisao e de chrome
+// ligado a janela (trilha, modo da navegacao lateral) usa-se @media (mixin below).
+$breakpoints: (
+  sm: 600px,
+  md: 960px,
+);
+
+@function at($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Limiar '#{$name}' nao existe em $breakpoints.";
+  }
+  @return map.get($breakpoints, $name);
+}
+
+// Limite superior exclusivo, alinhado com a convencao .02px do CDK (evita sobreposicao de 1px
+// entre uma regra "abaixo" e a media query "acima" complementar).
+@function below-max($name) {
+  @return at($name) - 0.02px;
+}
+
+// Abaixo do limiar, medindo a janela.
+@mixin below($name) {
+  @media (max-width: below-max($name)) {
+    @content;
+  }
+}
+
+// Abaixo do limiar, medindo a largura do container de conteudo mais proximo.
+@mixin container-below($name) {
+  @container (max-width: #{below-max($name)}) {
+    @content;
+  }
+}

@@ -1,3 +1,5 @@
+@use '../../../../styles/breakpoints' as bp;
+
 // ---------- lista de beneficiários ----------
 // 1 consumidor (features/clients) — local. .bitem vive no :host (ver host: { class: 'bitem' }
 // em beneficiary-item.ts).
@@ -102,7 +104,9 @@
   gap: var(--space-4);
 }
 
-@media (max-width: 760px) {
+// Abaixo do limiar sm, medido na largura do conteudo, a linha do beneficiario deixa de ter
+// espaco para o layout horizontal. Ver src/styles/_breakpoints.scss.
+@include bp.container-below('sm') {
   :host {
     flex-wrap: wrap;
   }
