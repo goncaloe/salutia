@@ -88,7 +88,7 @@
     background: var(--surface-2);
   }
 
-  &[aria-selected='true'] {
+  &[aria-current='page'] {
     color: var(--fg);
 
     &::after {
@@ -112,7 +112,7 @@
   background: var(--surface-3);
   color: var(--muted);
 
-  .tab[aria-selected='true'] & {
+  .tab[aria-current='page'] & {
     background: var(--accent-dim);
     color: var(--accent-str);
   }

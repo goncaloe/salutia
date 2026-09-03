@@ -39,15 +39,14 @@
     </div>
   </div>
 
-  <nav class="tabs" role="tablist">
+  <nav class="tabs">
     @for (tab of tabs; track tab.path) {
       <a
         class="tab"
-        role="tab"
         [routerLink]="tab.path"
         routerLinkActive
         #rla="routerLinkActive"
-        [attr.aria-selected]="rla.isActive"
+        [attr.aria-current]="rla.isActive ? 'page' : null"
       >
         {{ tab.label }}
       </a>
