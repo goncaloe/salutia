@@ -118,21 +118,6 @@
   border-bottom: 0;
 }
 
-// ---------- pagamentos Easypay ----------
-// 1 consumidor (features/clients) — local.
-.easypay__label {
-  font-size: var(--text-13);
-}
-
-.easypay__total {
-  padding-top: var(--space-10);
-  border-top: 1px solid var(--border);
-}
-
-.easypay__value {
-  font-size: var(--text-17);
-}
-
 // ---------- dados bancários ----------
 // 1 consumidor (features/clients) — local.
 .bank-fields {

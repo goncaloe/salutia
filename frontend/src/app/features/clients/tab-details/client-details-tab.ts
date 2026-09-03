@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { MatDialog } from '@angular/material/dialog';
 
 import { ClientDetail, ClientPerson, ClientsService } from '../../../services/clients-service';
-import { BlockedButton } from '../../../shared/ui/blocked-button';
+import { Icon } from '../../../shared/ui/icon';
 import { Skeleton } from '../../../shared/ui/skeleton';
 import { AddBeneficiaryDialog } from './add-beneficiary-dialog';
 import { Beneficiary, BeneficiaryItem } from './beneficiary-item';
@@ -31,7 +31,7 @@ function toBeneficiary(p: ClientPerson): Beneficiary {
 
 @Component({
   selector: 'app-client-details-tab',
-  imports: [CurrencyPipe, DatePipe, BlockedButton, Skeleton, BeneficiaryItem],
+  imports: [CurrencyPipe, DatePipe, Icon, Skeleton, BeneficiaryItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './client-details-tab.html',
   styleUrl: './client-details-tab.scss',
