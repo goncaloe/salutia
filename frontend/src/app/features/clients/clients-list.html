@@ -20,8 +20,11 @@
         type="button"
         class="fchip"
         [class.is-on]="statusFilter().length > 0"
-        [matMenuTriggerFor]="statusMenu"
-        aria-haspopup="menu"
+        cdkOverlayOrigin
+        #statusOrigin="cdkOverlayOrigin"
+        [attr.aria-expanded]="isStatusMenuOpen()"
+        [attr.aria-controls]="isStatusMenuOpen() ? 'status-filter-menu' : null"
+        (click)="toggleStatusMenu()"
       >
         @if (statusFilter().length > 0) {
           <span
@@ -32,10 +35,27 @@
         }
         <app-icon name="down" />
       </button>
-      <mat-menu #statusMenu="matMenu">
-        @for (code of statusFilterOptions; track code) {
-          <button mat-menu-item (click)="$event.stopPropagation()">
-            <label class="row">
+
+      <ng-template
+        cdkConnectedOverlay
+        cdkConnectedOverlayHasBackdrop
+        cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
+        [cdkConnectedOverlayOrigin]="statusOrigin"
+        [cdkConnectedOverlayOpen]="isStatusMenuOpen()"
+        [cdkConnectedOverlayPositions]="statusMenuPositions"
+        (backdropClick)="closeStatusMenu()"
+        (detach)="closeStatusMenu()"
+      >
+        <div
+          id="status-filter-menu"
+          class="fmenu"
+          cdkTrapFocus
+          cdkTrapFocusAutoCapture
+          role="group"
+          aria-label="Filtrar por estado"
+        >
+          @for (code of statusFilterOptions; track code) {
+            <label class="fmenu__opt">
               <input
                 class="chk"
                 type="checkbox"
@@ -44,9 +64,9 @@
               />
               <span>{{ code | clientStatusLabel }}</span>
             </label>
-          </button>
-        }
-      </mat-menu>
+          }
+        </div>
+      </ng-template>
 
       <span class="spacer"></span>
     </div>

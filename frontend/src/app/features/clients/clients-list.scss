@@ -70,6 +70,46 @@
   }
 }
 
+// ---------- filtro de estado (popover) ----------
+// 1 consumidor (features/clients) - local. Painel de checkboxes nativos via cdkConnectedOverlay;
+// o fecho fica a cargo do backdrop (clique fora) e do Escape, sem travar propagacao.
+.fmenu {
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border-str);
+  border-radius: var(--r-m);
+  box-shadow: var(--shadow-2);
+}
+
+.fmenu__opt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 28px;
+  padding: 0 var(--space-8);
+  border-radius: var(--r-s);
+  font-size: var(--text-13);
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    background: var(--surface-2);
+  }
+
+  &:has(.chk:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+
+  // O indicador de foco vive na linha (area de toque toda), nao na caixa de 14px.
+  .chk:focus-visible {
+    outline: none;
+  }
+}
+
 // ---------- skeleton de lista ----------
 .skeleton-list {
   display: flex;

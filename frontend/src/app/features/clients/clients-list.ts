@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatMenuModule } from '@angular/material/menu';
+import { CdkTrapFocus } from '@angular/cdk/a11y';
+import { CdkConnectedOverlay, CdkOverlayOrigin, ConnectedPosition } from '@angular/cdk/overlay';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { ClientsService } from '../../services/clients-service';
@@ -18,7 +19,9 @@ import { StatusChip } from '../../shared/ui/status-chip';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RouterLink,
-    MatMenuModule,
+    CdkConnectedOverlay,
+    CdkOverlayOrigin,
+    CdkTrapFocus,
     Icon,
     Pager,
     Skeleton,
@@ -40,6 +43,12 @@ export class ClientsList {
   protected readonly searchTerm = this.clientsService.searchTerm;
   protected readonly statusFilter = this.clientsService.statusFilter;
   protected readonly statusFilterOptions = CLIENT_STATUS_FILTER_OPTIONS;
+  protected readonly isStatusMenuOpen = signal(false);
+
+  protected readonly statusMenuPositions: ConnectedPosition[] = [
+    { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },
+    { originX: 'start', originY: 'top', overlayX: 'start', overlayY: 'bottom' },
+  ];
 
   protected contractNumber(id: number): string {
     return `N-${id}`;
@@ -47,6 +56,14 @@ export class ClientsList {
 
   protected onSearchInput(event: Event): void {
     this.clientsService.searchTerm.set((event.target as HTMLInputElement).value);
+  }
+
+  protected toggleStatusMenu(): void {
+    this.isStatusMenuOpen.update((open) => !open);
+  }
+
+  protected closeStatusMenu(): void {
+    this.isStatusMenuOpen.set(false);
   }
 
   protected isStatusSelected(code: number): boolean {
