@@ -2,7 +2,7 @@
 // tokens de sistema --mat-sys-* que os dois componentes Material sobreviventes (MatDialog,
 // MatSidenav) realmente consomem — não a totalidade da paleta emitida por
 // `mat.theme()` em styles.scss. Cada --mat-sys-* aponta para um único token do design, escrito
-// uma só vez: o bloco dark em _tokens.scss só mexe nos tokens do design e os --mat-sys-* seguem
+// uma só vez: qualquer ajuste a uma cor faz-se no token do design e o --mat-sys-* segue
 // automaticamente.
 //
 // Tudo aqui — os --mat-sys-* e os mixins mat.<componente>-overrides() — é declarado dentro de
@@ -70,9 +70,4 @@
 // stylelint-disable-next-line selector-class-pattern -- única exceção documentada acima
 .cdk-overlay-dark-backdrop {
   background: oklch(22% 0.02 240 / 0.38);
-}
-
-// stylelint-disable-next-line selector-class-pattern -- única exceção documentada acima
-:root[data-theme='dark'] .cdk-overlay-dark-backdrop {
-  background: oklch(8% 0.01 250 / 0.6);
 }

@@ -8,7 +8,7 @@ mantido apenas para os ecrãs que ainda não foram construídos (ver `docs/desig
 
 | Ficheiro                                            | Papel                                                                                                                                                  |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `_tokens.scss`                                      | Tokens do design em cru (`--bg`, `--fg`, `--accent`, `--r-m`, `--nav-w`, `--top-h`, …). Valores light em `:root`, dark em `:root[data-theme='dark']`. |
+| `_tokens.scss`                                      | Tokens do design em cru (`--bg`, `--fg`, `--accent`, `--r-m`, `--nav-w`, `--top-h`, …), em `:root`. Tema único (claro) por decisão de produto, sem paleta alternativa. |
 | `_material-bridge.scss`                             | Mapeia esses tokens nos tokens de sistema `--mat-sys-*` emitidos por `mat.theme()` em `styles.scss`.                                                  |
 | `_base.scss`, `_components.scss`, `_utilities.scss` | Classes utilitárias escritas à mão (`.card`, `.btn`, `.pill`, `.tab`, `.dl`, `.fact`, `.facts`, `.money`, `.bitem`, `.eyebrow`, …).                   |
 
@@ -32,9 +32,9 @@ cobre exclusivamente o que estes dois realmente consomem, não a totalidade da p
 `mat.theme()`:
 
 - **9 tokens de sistema de cor e forma**, declarados à mão em `:root`. Cada `--mat-sys-*` aponta
-  para um único token do design, escrito uma só vez, por isso o bloco dark de `_tokens.scss` só
-  mexe nos tokens do design e os `--mat-sys-*` seguem sozinhos. Decisão explícita: não convertidos
-  para o mixin de overrides de sistema.
+  para um único token do design, escrito uma só vez, por isso um ajuste de cor faz-se no token do
+  design e o `--mat-sys-*` segue sozinho. Decisão explícita: não convertidos para o mixin de
+  overrides de sistema.
 - **2 escalas tipográficas** (`headline-small`, `body-medium`), pela mesma razão.
 - **Tokens de componente pelo mixin oficial** `mat.dialog-overrides()`
   — só dialog precisa de override; sidenav fica nos defaults dos tokens de sistema acima.

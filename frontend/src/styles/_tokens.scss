@@ -1,3 +1,6 @@
+// Tema único. Por decisão de produto nesta fase a aplicação assume um só tema (claro):
+// estes valores são a declaração do que a aplicação é, não uma paleta-base à espera de um
+// tema alternativo por ligar. Ver src/styles/README.md.
 :root {
   color-scheme: light;
 
@@ -69,43 +72,4 @@
   --nav-w: 228px;
   --top-h: 48px;
   --row-h: 34px;
-}
-
-:root[data-theme='dark'] {
-  color-scheme: dark;
-
-  --bg: oklch(17% 0.012 250);
-  --surface: oklch(21% 0.014 250);
-  --fg: oklch(94% 0.004 250);
-  --muted: oklch(66% 0.014 250);
-  --border: oklch(100% 0 0 / 0.09);
-  --accent: oklch(70% 0.16 148);
-
-  --surface-2: oklch(24.5% 0.015 250);
-  --surface-3: oklch(28% 0.016 250);
-  --fg-2: oklch(82% 0.008 250);
-  --border-str: oklch(100% 0 0 / 0.16);
-  --accent-fg: oklch(16% 0.04 148);
-  --accent-dim: oklch(70% 0.16 148 / 0.14);
-  --accent-brd: oklch(70% 0.16 148 / 0.38);
-  --accent-str: oklch(78% 0.16 148);
-
-  --success: oklch(74% 0.15 150);
-  --success-bg: oklch(74% 0.15 150 / 0.14);
-  --warn: oklch(80% 0.13 80);
-  --warn-bg: oklch(80% 0.13 80 / 0.14);
-  --danger: oklch(70% 0.17 25);
-  --danger-bg: oklch(70% 0.17 25 / 0.15);
-  --info: oklch(72% 0.12 250);
-  --info-bg: oklch(72% 0.12 250 / 0.15);
-
-  --c1: oklch(70% 0.16 148);
-  --c2: oklch(68% 0.13 250);
-  --c3: oklch(78% 0.13 78);
-  --c4: oklch(68% 0.12 305);
-  --c5: oklch(72% 0.1 200);
-
-  --shadow-1: 0 1px 2px oklch(0% 0 0 / 0.4);
-  --shadow-2: 0 2px 4px oklch(0% 0 0 / 0.4), 0 8px 20px oklch(0% 0 0 / 0.35);
-  --shadow-3: 0 12px 24px oklch(0% 0 0 / 0.5), 0 32px 64px oklch(0% 0 0 / 0.45);
 }
