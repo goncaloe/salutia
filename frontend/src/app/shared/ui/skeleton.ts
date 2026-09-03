@@ -6,6 +6,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   template: ``,
   host: {
     class: 'skeleton',
+    'aria-hidden': 'true',
     '[style.width]': 'width()',
     '[style.height]': 'height()',
   },

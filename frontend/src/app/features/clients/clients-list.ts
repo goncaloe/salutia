@@ -1,6 +1,6 @@
 import { CdkTrapFocus } from '@angular/cdk/a11y';
 import { CdkConnectedOverlay, CdkOverlayOrigin, ConnectedPosition } from '@angular/cdk/overlay';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { ClientsService } from '../../services/clients-service';
@@ -44,6 +44,11 @@ export class ClientsList {
   protected readonly statusFilter = this.clientsService.statusFilter;
   protected readonly statusFilterOptions = CLIENT_STATUS_FILTER_OPTIONS;
   protected readonly isStatusMenuOpen = signal(false);
+
+  protected readonly resultsLabel = computed(() => {
+    const n = this.totalItems();
+    return `${n} ${n === 1 ? 'resultado' : 'resultados'}`;
+  });
 
   protected readonly statusMenuPositions: ConnectedPosition[] = [
     { originX: 'start', originY: 'bottom', overlayX: 'start', overlayY: 'top' },

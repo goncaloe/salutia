@@ -71,6 +71,16 @@
       <span class="spacer"></span>
     </div>
 
+    <p class="sr" role="status">
+      @if (isLoading()) {
+        A carregar a lista de clientes…
+      } @else if (error()) {
+        Não foi possível carregar a lista de clientes.
+      } @else {
+        Lista de clientes carregada: {{ resultsLabel() }}.
+      }
+    </p>
+
     @if (isLoading()) {
       <div class="card__b skeleton-list">
         @for (i of [1, 2, 3, 4, 5]; track i) {
