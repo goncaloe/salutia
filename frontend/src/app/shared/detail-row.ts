@@ -12,8 +12,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       display: grid;
       grid-template-columns: 180px 1fr;
       align-items: center;
-      padding: 0.375rem 1rem;
-      font-size: 0.875rem;
+      padding: var(--space-6) var(--space-16);
+      font-size: var(--text-14);
     }
 
     .label {

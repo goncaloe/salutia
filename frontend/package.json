@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "e2e": "playwright test",
-    "lint:style": "stylelint \"src/**/*.scss\" && eslint \"src/**/*.html\""
+    "lint:style": "stylelint \"src/**/*.scss\" && node scripts/lint-component-styles.js && eslint \"src/**/*.html\""
   },
   "private": true,
   "packageManager": "npm@11.12.1",

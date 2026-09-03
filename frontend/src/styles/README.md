@@ -69,9 +69,9 @@ Tipografia e espaçamento são tokens (`_tokens.scss`).
 - **Tipografia**, 7 degraus: `--text-11` … `--text-22` (11 / 12 / 13 / 14 / 15 / 17 / 22 px).
 - **Espaçamento**, passo de 2px: `--space-2` … `--space-24`.
 
-`font-size`, `padding`, `margin` e `gap` referenciam sempre um destes tokens — nunca px cru fora de
-`_tokens.scss`. `width`/`height` pontuais (dimensões de ícone, altura de um item de navegação) ficam
-fora desta regra: usam px cru quando não há degrau da escala que sirva.
+`font-size`, `padding`, `margin` e `gap` referenciam sempre um destes tokens — nunca px nem rem cru
+fora de `_tokens.scss`. `width`/`height` pontuais (dimensões de ícone, altura de um item de
+navegação) ficam fora desta regra: usam px cru quando não há degrau da escala que sirva.
 
 A raiz tipográfica está a 100% (16px) — `1rem` vale 16px em toda a aplicação. Não existe regra de
 multiplicador: um valor "×1.1" ou copiado da escala Tailwind (`0.875rem`, `0.75rem`) não corresponde
@@ -112,12 +112,17 @@ global — a regra fica estrita em todo o resto do código.
 
 ## Lint
 
-`npm run lint:style` corre, num único comando: **stylelint** sobre o SCSS (nomes de classe fora da
-convenção, seletores internos do Material/CDK, `!important`, `px` cru em `font-size`/`padding`/
-`margin`/`gap` fora de `_tokens.scss`) e **`@angular-eslint`** sobre os templates (allowlist de
-`style=`, ver [Estilos inline](#estilos-inline)). Config em `.stylelintrc.json` e
-`eslint.config.js`. Execução manual — decisão explícita não adicionar hook de pre-commit nem
-integração contínua.
+`npm run lint:style` corre, num único comando: **stylelint** sobre o SCSS e sobre os blocos
+`styles` dos `@Component` (nomes de classe fora da convenção, seletores internos do Material/CDK,
+`!important`, `px` ou `rem` cru em `font-size`/`padding`/`margin`/`gap` fora de `_tokens.scss`) e
+**`@angular-eslint`** sobre os templates (allowlist de `style=`, ver
+[Estilos inline](#estilos-inline)). Config em `.stylelintrc.json` e `eslint.config.js`. Execução
+manual — decisão explícita não adicionar hook de pre-commit nem integração contínua.
+
+Os estilos declarados dentro de um componente (`styles: \`…\`` no decorator) não vivem num ficheiro
+`.scss`. `scripts/lint-component-styles.js` extrai-os do TypeScript e passa-os pelo mesmo
+`.stylelintrc.json`, para que as regras os alcancem tal como alcançam as folhas separadas.
+`styleUrl` e `styleUrls` apontam para `.scss` e já entram pelo primeiro glob.
 
 ## Ícones
 

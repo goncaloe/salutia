@@ -4,8 +4,8 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { Icon } from './icon';
 
 /**
- * Cabeçalho de mat-dialog: padding 12px 14px, borda inferior e botão de fecho
- * .btn--ghost.btn--icon.btn--sm à direita.
+ * Cabeçalho de mat-dialog: padding var(--space-12) var(--space-14), borda inferior e botão
+ * de fecho .btn--ghost.btn--icon.btn--sm à direita.
  *
  *     <app-dialog-header>Editar Contrato</app-dialog-header>
  *     <app-dialog-header>
@@ -33,8 +33,8 @@ import { Icon } from './icon';
     :host {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
+      gap: var(--space-10);
+      padding: var(--space-12) var(--space-14);
       border-bottom: 1px solid var(--border);
     }
 
@@ -44,7 +44,7 @@ import { Icon } from './icon';
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--space-8);
       margin: 0;
       padding: 0;
       line-height: 1.3;

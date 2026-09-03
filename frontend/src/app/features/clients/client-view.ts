@@ -1,4 +1,4 @@
-import { CurrencyPipe, DatePipe } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -18,7 +18,6 @@ import { EditContractDialog } from './tab-details/edit-contract-dialog';
     RouterLink,
     RouterLinkActive,
     RouterOutlet,
-    CurrencyPipe,
     DatePipe,
     ClientStatusLabelPipe,
     ClientStatusBadgeVariantPipe,
