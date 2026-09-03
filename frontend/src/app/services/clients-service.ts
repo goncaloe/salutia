@@ -226,5 +226,21 @@ export class ClientsService {
       this.statusFilter();
       this.currentPage.set(1);
     });
+
+    // O ecrã mostra uma mensagem simples; o detalhe técnico (estado HTTP, URL, corpo) fica aqui
+    // para quem estiver a diagnosticar pela consola.
+    effect(() => {
+      const err = this.clientsPage.error();
+      if (err) {
+        console.error('Salutia: falha ao carregar a lista de clientes', err);
+      }
+    });
+
+    effect(() => {
+      const err = this.clientDetail.error();
+      if (err) {
+        console.error('Salutia: falha ao carregar o cliente', err);
+      }
+    });
   }
 }

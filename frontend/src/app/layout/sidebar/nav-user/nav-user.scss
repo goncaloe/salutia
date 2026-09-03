@@ -1,22 +1,8 @@
-.nav-user__trigger {
+.nav-user {
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  width: 100%;
   padding: var(--space-8);
-  border: none;
-  background: transparent;
-  border-radius: var(--r-m);
-  cursor: pointer;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-
-  &:hover {
-    // token do design direto, não --mat-sys-surface-container-high: esse papel saiu da ponte
-    // Material (fora dos 11 tokens sobreviventes).
-    background: var(--surface-3);
-  }
 }
 
 .nav-user__info {
@@ -41,35 +27,4 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-// nos dois casos abaixo a classe/atributo fica no próprio <app-icon> (é o host, não um wrapper
-// que o contenha), por isso o seletor é ::ng-deep svg — sem "app-icon" à frente, ao contrário do
-// caso "wrapper" usado noutros componentes (ver styles/README.md).
-.nav-user__caret,
-[matMenuItemIcon] {
-  flex-shrink: 0;
-
-  ::ng-deep svg {
-    width: 20px;
-    height: 20px;
-  }
-}
-
-.nav-user__caret {
-  color: var(--mat-sys-on-surface-variant);
-}
-
-// mat-menu-item projeta só <mat-icon>/[matMenuItemIcon] no slot de ícone; app-icon usa o
-// atributo para cair no mesmo slot. Tamanho e espaçamento replicam o que .mat-icon receberia
-// de Material por omissão (menu.mjs: --mat-menu-item-icon-size 24px, --mat-menu-item-spacing 12px).
-[matMenuItemIcon] {
-  margin-right: var(--space-12);
-}
-
-.nav-user__menu-header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  padding: var(--space-8) var(--space-16);
 }

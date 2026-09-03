@@ -1,4 +1,4 @@
-import { Injectable, computed, inject } from '@angular/core';
+import { Injectable, computed, effect, inject } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 
@@ -34,6 +34,17 @@ export class CardsService {
   readonly cards = computed(() => this.cardsResource.value());
   readonly isLoading = this.cardsResource.isLoading;
   readonly error = this.cardsResource.error;
+
+  constructor() {
+    // O ecrã mostra uma mensagem simples; o detalhe técnico (estado HTTP, URL, corpo) fica aqui
+    // para quem estiver a diagnosticar pela consola.
+    effect(() => {
+      const err = this.cardsResource.error();
+      if (err) {
+        console.error('Salutia: falha ao carregar os cartões', err);
+      }
+    });
+  }
 
   updateCard(id: number, payload: CardUpdate): Observable<Card> {
     return this.http

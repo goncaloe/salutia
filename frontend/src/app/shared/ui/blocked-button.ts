@@ -11,7 +11,7 @@ let uid = 0;
  * Atributo sobre um `<button class="btn …">` já existente - as classes e o conteúdo do
  * botão ficam como estão:
  *
- *     <button class="btn btn--ghost btn--sm" type="button" appBlocked="Sem endpoint disponível">
+ *     <button class="btn btn--ghost btn--sm" type="button" appBlocked="Edição ainda não disponível">
  *       Editar
  *     </button>
  */

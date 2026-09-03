@@ -1,42 +1,8 @@
 @let u = user();
-<button class="nav-user__trigger" [matMenuTriggerFor]="menu">
+<div class="nav-user">
   <app-avatar [initials]="_initials()" />
   <span class="nav-user__info">
     <span class="nav-user__name">{{ u.name }}</span>
     <span class="nav-user__email">{{ u.email }}</span>
   </span>
-  <app-icon name="unfoldMore" class="nav-user__caret" />
-</button>
-
-<mat-menu #menu="matMenu" xPosition="after">
-  <div class="nav-user__menu-header">
-    <app-avatar [initials]="_initials()" />
-    <span class="nav-user__info">
-      <span class="nav-user__name">{{ u.name }}</span>
-      <span class="nav-user__email">{{ u.email }}</span>
-    </span>
-  </div>
-  <hr class="hr" />
-  <button mat-menu-item>
-    <app-icon matMenuItemIcon name="star" />
-    <span>Passar a Pro</span>
-  </button>
-  <hr class="hr" />
-  <button mat-menu-item>
-    <app-icon matMenuItemIcon name="verified" />
-    <span>Conta</span>
-  </button>
-  <button mat-menu-item>
-    <app-icon matMenuItemIcon name="creditCard" />
-    <span>Faturação</span>
-  </button>
-  <button mat-menu-item>
-    <app-icon matMenuItemIcon name="bell" />
-    <span>Notificações</span>
-  </button>
-  <hr class="hr" />
-  <button mat-menu-item>
-    <app-icon matMenuItemIcon name="logout" />
-    <span>Terminar Sessão</span>
-  </button>
-</mat-menu>
+</div>

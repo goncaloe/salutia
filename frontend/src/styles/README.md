@@ -26,19 +26,19 @@ visando essa classe — nunca o seletor interno dele (`.mat-mdc-*`, `.mdc-*`, `.
 `<mat-dialog-content>`/`<mat-dialog-actions>` no template, substituem o alvo aos seletores internos
 do Material em vez de os visar.
 
-Só três componentes sobrevivem neste projeto — `MatDialog`, `MatMenu`, `MatSidenav` — porque trazem
+Só dois componentes sobrevivem neste projeto — `MatDialog`, `MatSidenav` — porque trazem
 overlay, gestão de foco ou semântica que não vale a pena reimplementar. `_material-bridge.scss`
-cobre exclusivamente o que estes três realmente consomem, não a totalidade da paleta emitida por
+cobre exclusivamente o que estes dois realmente consomem, não a totalidade da paleta emitida por
 `mat.theme()`:
 
-- **11 tokens de sistema de cor e forma**, declarados à mão em `:root`. Cada `--mat-sys-*` aponta
+- **9 tokens de sistema de cor e forma**, declarados à mão em `:root`. Cada `--mat-sys-*` aponta
   para um único token do design, escrito uma só vez, por isso o bloco dark de `_tokens.scss` só
   mexe nos tokens do design e os `--mat-sys-*` seguem sozinhos. Decisão explícita: não convertidos
   para o mixin de overrides de sistema.
-- **3 escalas tipográficas** (`headline-small`, `body-medium`, `label-large`), pela mesma razão.
-- **Tokens de componente pelos mixins oficiais** `mat.dialog-overrides()` e `mat.menu-overrides()`
-  — só dialog e menu precisam de override; sidenav fica nos defaults dos tokens de sistema acima.
-  Estes mixins dão `@error` em nome de token inválido em build-time, ao contrário de uma CSS var
+- **2 escalas tipográficas** (`headline-small`, `body-medium`), pela mesma razão.
+- **Tokens de componente pelo mixin oficial** `mat.dialog-overrides()`
+  — só dialog precisa de override; sidenav fica nos defaults dos tokens de sistema acima.
+  Este mixin dá `@error` em nome de token inválido em build-time, ao contrário de uma CSS var
   crua, que falha em silêncio numa renomeação.
 - **Um único patch por seletor** — a exceção conhecida, ver [Exceções conhecidas](#exceções-conhecidas) abaixo.
 
@@ -130,10 +130,8 @@ Um único sistema, sem dependência de rede: `<app-icon name="…">` (`src/app/s
 SVGs inline, na maioria portados 1:1 do conjunto de `crm.js`; os glifos que `crm.js` não cobre vêm
 diretamente do Lucide (mesma linhagem), normalizados para o mesmo `viewBox`/traço. Usado tanto
 onde as classes portadas (`.btn`, `.pill`, `.tab`) esperam um `svg`, como dentro de componentes
-Material (menus, diálogos) — nesse caso o `<svg>` fica no template do próprio `app-icon`
+Material (diálogos) — nesse caso o `<svg>` fica no template do próprio `app-icon`
 (encapsulamento próprio), por isso o dimensionamento a partir do componente que o envolve precisa
 de `::ng-deep app-icon svg { … }` (seletor a partir de um wrapper que contém o `<app-icon>`) ou,
 quando é o próprio `<app-icon>` que leva a classe/atributo de contexto, `::ng-deep svg { … }` (sem
-"app-icon" à frente, já que o `<app-icon>` é o host, não um antepassado do seletor). Em
-`mat-menu-item`, o atributo `matMenuItemIcon` no `app-icon`
-substitui o `<mat-icon>` no seletor de projeção de conteúdo do slot de ícone.
+"app-icon" à frente, já que o `<app-icon>` é o host, não um antepassado do seletor).
