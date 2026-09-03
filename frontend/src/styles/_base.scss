@@ -102,11 +102,15 @@ textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  // stylelint-disable declaration-no-important -- única exceção conhecida: só !important vence
-  // qualquer especificidade concorrente e para animação/transição em toda a árvore, sem exceção.
-  * {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  // Corta a animação decorativa e em ciclo. O único @keyframes da app é o brilho do
+  // marcador de carregamento (shared/ui/skeleton.ts), que tem lá o seu estado de repouso.
+  // As transições curtas de cor, fundo e opacidade ficam: são a resposta imediata a hover,
+  // foco e seleção - mudança de estado, não deslocação. Único !important do projeto: só ele
+  // vence a especificidade de um :host de componente que declare animation.
+  *,
+  *::before,
+  *::after {
+    // stylelint-disable-next-line declaration-no-important -- ver src/styles/README.md#exceções-conhecidas
+    animation: none !important;
   }
-  // stylelint-enable declaration-no-important
 }

@@ -11,9 +11,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     '[style.height]': 'height()',
   },
   styles: `
-    .skeleton {
+    :host {
       display: block;
-      border-radius: 0.375rem;
+      border-radius: var(--r-m);
       background: var(--mat-sys-surface-variant);
       animation: shimmer 1.5s ease-in-out infinite;
     }
@@ -25,6 +25,15 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       }
       50% {
         opacity: 0.5;
+      }
+    }
+
+    // Movimento reduzido: o marcador assenta num tom fixo, legível como espera - não
+    // congelado a meio de um ciclo de brilho.
+    @media (prefers-reduced-motion: reduce) {
+      :host {
+        animation: none;
+        opacity: 0.7;
       }
     }
   `,

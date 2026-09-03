@@ -105,7 +105,7 @@ repetida.
 | Seletor / declaração                     | Ficheiro                 | Motivo                                                                                                                                                                                   |
 | ------------------------------------------ | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.cdk-overlay-dark-backdrop`               | `_material-bridge.scss` | A cor está hardcoded em `@angular/cdk/overlay`, sem token de tema por trás — não há mixin nem `--mat-sys-*` que a alcance. É o único seletor interno de Material/CDK visado no projeto. |
-| `!important` em `prefers-reduced-motion` | `_base.scss`             | Só `!important` garante que a animação/transição para em toda a árvore, independentemente da especificidade de quem a declarou. Único `!important` do projeto.                        |
+| `!important` em `prefers-reduced-motion` | `_base.scss`             | Corta só a animação decorativa e em ciclo (`animation: none`); as transições curtas de cor e fundo que respondem a hover, foco e seleção mantêm-se, são mudança de estado e não movimento. O marcador de carregamento tem o seu próprio estado de repouso em `shared/ui/skeleton.ts`. Só `!important` vence a especificidade de um `:host` de componente que declare `animation`. Único `!important` do projeto. |
 
 Ambas marcadas inline com `stylelint-disable`/`stylelint-disable-next-line`, não com configuração
 global — a regra fica estrita em todo o resto do código.
