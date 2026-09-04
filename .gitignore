@@ -25,3 +25,5 @@ logs/
 skills-lock.json
 CLAUDE.md
 AGENTS.md
+.config
+.worktreeinclude
