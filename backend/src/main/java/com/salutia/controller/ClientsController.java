@@ -21,8 +21,10 @@ import com.salutia.dto.ClientContractDto;
 import com.salutia.dto.ClientDetailDto;
 import com.salutia.dto.ClientListDto;
 import com.salutia.dto.ClientNotesDto;
+import com.salutia.dto.ClientRecurrentDto;
 import com.salutia.dto.PersonCreateDto;
 import com.salutia.dto.PersonUpdateDto;
+import com.salutia.service.ClientRecurrentService;
 import com.salutia.service.ClientService;
 
 @RestController
@@ -32,9 +34,11 @@ public class ClientsController {
     private static final int PAGE_SIZE = 20;
 
     private final ClientService clientService;
+    private final ClientRecurrentService clientRecurrentService;
 
-    public ClientsController(ClientService clientService) {
+    public ClientsController(ClientService clientService, ClientRecurrentService clientRecurrentService) {
         this.clientService = clientService;
+        this.clientRecurrentService = clientRecurrentService;
     }
 
     @GetMapping
@@ -87,5 +91,10 @@ public class ClientsController {
     @PutMapping("/{clientId}/card")
     public ClientDetailDto updateCard(@PathVariable Long clientId, @RequestBody ClientCardUpdateDto dto) {
         return clientService.updateCard(clientId, dto);
+    }
+
+    @GetMapping("/{clientId}/recurrents")
+    public List<ClientRecurrentDto> getRecurrents(@PathVariable Long clientId) {
+        return clientRecurrentService.getRecurrents(clientId);
     }
 }

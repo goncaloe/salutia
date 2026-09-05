@@ -165,12 +165,21 @@ export class ClientsService {
 
   readonly selectedClientId = signal<number | null>(null);
 
-  private readonly clientDetail = httpResource<ClientDetail | undefined>(() => {
-    const id = this.selectedClientId();
-    return id != null ? `${CLIENTS_API_URL}/${id}` : undefined;
-  });
+  // defaultValue (como em clientsPage acima) é obrigatório: sem ele, ler .value() depois de um
+  // erro lança (ResourceValueError) em vez de devolver um valor vazio, e a página trava a meio
+  // do skeleton em vez de mostrar o estado de erro de cada secção. Tem de ser "null", não
+  // "undefined": passar defaultValue:undefined é indistinguível de não passar a opção nenhuma
+  // (o tipo T da resource já admite undefined como "sem dados"), por isso não haveria aqui
+  // nenhum valor default real a devolver no erro.
+  private readonly clientDetail = httpResource<ClientDetail | null>(
+    () => {
+      const id = this.selectedClientId();
+      return id != null ? `${CLIENTS_API_URL}/${id}` : undefined;
+    },
+    { defaultValue: null },
+  );
 
-  readonly client = computed(() => this.clientDetail.value() ?? null);
+  readonly client = computed(() => this.clientDetail.value());
   readonly isClientLoading = this.clientDetail.isLoading;
   readonly clientError = this.clientDetail.error;
 

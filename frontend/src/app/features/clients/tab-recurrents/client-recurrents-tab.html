@@ -1,0 +1,46 @@
+<p class="sr" role="status">
+  @if (isLoading()) {
+    A carregar os recorrentes…
+  } @else if (error()) {
+    Não foi possível carregar os recorrentes.
+  } @else if (recurrents().length === 0) {
+    Este cliente não tem recorrentes.
+  } @else {
+    Recorrentes carregados, protótipo {{ variant() }}.
+  }
+</p>
+
+@if (isLoading()) {
+  <div class="skeleton-list">
+    @for (i of [1, 2, 3, 4, 5]; track i) {
+      <app-skeleton height="2.5rem" />
+    }
+  </div>
+} @else if (error()) {
+  <div class="error-box">
+    Não foi possível carregar os recorrentes. Verifique a ligação e atualize a página. Se o
+    problema continuar, tente novamente mais tarde.
+  </div>
+} @else if (recurrents().length === 0) {
+  <section class="card">
+    <div class="empty">
+      <app-icon name="receipt" />
+      <b>Recorrentes</b>
+      Este cliente ainda não tem recorrentes.
+    </div>
+  </section>
+} @else {
+  @switch (variant()) {
+    @case ('B') {
+      <app-prototype-variant-b-summary [recurrents]="recurrents()" />
+    }
+    @case ('C') {
+      <app-prototype-variant-c-timeline [recurrents]="recurrents()" />
+    }
+    @default {
+      <app-prototype-variant-a-ledger [recurrents]="recurrents()" />
+    }
+  }
+}
+
+<app-prototype-switcher [variants]="variantOptions" [current]="variant()" />

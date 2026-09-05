@@ -1,0 +1,90 @@
+// Conta corrente densa: cada célula tem conteúdo em várias linhas (id+periodicidade,
+// total+decomposição+pílula, pago+barra, sub-lista de parcelas), por isso esta tabela sobrepõe
+// a altura fixa e o nowrap de .tblwrap .tbl (pensada para células de uma linha só).
+.tblwrap .tbl.rledger td {
+  height: auto;
+  white-space: normal;
+  vertical-align: top;
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-10);
+}
+
+.rledger__id {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+}
+
+.rledger__breakdown {
+  margin-top: var(--space-2);
+  font-size: var(--text-12);
+}
+
+.rledger__invoiced {
+  margin-top: var(--space-4);
+}
+
+// ---------- barra horizontal de progresso ----------
+.barh-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+}
+
+.barh {
+  width: 72px;
+  height: 8px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.barh__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s;
+}
+
+.barh__fill--ok {
+  background: var(--success);
+}
+
+.barh__fill--warn {
+  background: var(--warn);
+}
+
+.barh__fill--mute {
+  background: var(--border-str);
+}
+
+.barh__pct {
+  min-width: 34px;
+  font-size: var(--text-12);
+}
+
+// ---------- sub-lista de parcelas embutida na célula ----------
+.plist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plist__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  font-size: var(--text-13);
+}
+
+.plist__item.is-dim {
+  color: var(--muted);
+}
+
+.plist__method {
+  min-width: 92px;
+}

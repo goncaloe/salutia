@@ -13,8 +13,14 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.stereotype.Component;
 
 import com.salutia.domain.Client;
+import com.salutia.domain.ClientPayment;
 import com.salutia.domain.ClientPerson;
+import com.salutia.domain.ClientRecurrent;
 import com.salutia.enums.ClientStatus;
+import com.salutia.enums.PaymentError;
+import com.salutia.enums.PaymentMethod;
+import com.salutia.enums.PaymentStatus;
+import com.salutia.enums.RecurrentInterval;
 import com.salutia.repository.CardNumberRepository;
 
 import net.datafaker.Faker;
@@ -24,6 +30,11 @@ public class FakeClientFactory {
 
     private static final String[] EMAIL_DOMAINS = {"gmail.com", "hotmail.com", "outlook.pt", "sapo.pt"};
     private static final char[] MOBILE_SECOND_DIGITS = {'1', '2', '3', '6'};
+    private static final PaymentMethod[] ALL_PAYMENT_METHODS =
+            {PaymentMethod.DD, PaymentMethod.MB, PaymentMethod.MBWAY, PaymentMethod.TPA};
+    // Recuperação de uma falha nunca repete o DD que falhou — o cliente muda de canal.
+    private static final PaymentMethod[] RECOVERY_PAYMENT_METHODS =
+            {PaymentMethod.MB, PaymentMethod.MBWAY, PaymentMethod.TPA};
 
     private final Faker faker = new Faker(Locale.of("pt", "PT"));
     private final AtomicLong usernameSequence = new AtomicLong(System.currentTimeMillis() % 1_000_000);
@@ -97,6 +108,54 @@ public class FakeClientFactory {
         return faker.name().firstName() + " " + faker.name().lastName();
     }
 
+    /** M ou A, 50/50 — o único par suportado hoje (ver RecurrentInterval). */
+    public String randomRecurrentInterval() {
+        return ThreadLocalRandom.current().nextBoolean()
+                ? RecurrentInterval.MONTHLY.getCode()
+                : RecurrentInterval.ANNUAL.getCode();
+    }
+
+    public PaymentMethod randomPaymentMethod() {
+        return pick(ALL_PAYMENT_METHODS);
+    }
+
+    public PaymentMethod randomRecoveryPaymentMethod() {
+        return pick(RECOVERY_PAYMENT_METHODS);
+    }
+
+    public ClientRecurrent newClientRecurrent(Long clientId, String interval, BigDecimal recurrentAmount,
+            BigDecimal activationAmount, OffsetDateTime startAt, boolean first) {
+        BigDecimal zero = BigDecimal.ZERO.setScale(2);
+
+        ClientRecurrent recurrent = new ClientRecurrent();
+        recurrent.setClientId(clientId);
+        recurrent.setInterval(interval);
+        recurrent.setRecurrent(recurrentAmount);
+        recurrent.setActivation(activationAmount);
+        recurrent.setTotal(recurrentAmount.add(activationAmount));
+        recurrent.setPaid(zero);
+        recurrent.setInvoiced(zero);
+        recurrent.setCredit(zero);
+        recurrent.setStartAt(startAt);
+        recurrent.setFirst(first);
+        return recurrent;
+    }
+
+    public ClientPayment newClientPayment(Long clientId, Long recurrentId, PaymentMethod method,
+            BigDecimal amount, PaymentStatus status, PaymentError error, OffsetDateTime createdAt,
+            OffsetDateTime paidAt) {
+        ClientPayment payment = new ClientPayment();
+        payment.setClientId(clientId);
+        payment.setRecurrentId(recurrentId);
+        payment.setMethod(method.getCode());
+        payment.setAmount(amount);
+        payment.setCreatedAt(createdAt);
+        payment.setPaidAt(paidAt);
+        payment.setError(error.getCode());
+        payment.setStatus(status.getCode());
+        return payment;
+    }
+
     public OffsetDateTime randomTimestampWithinLastYears(int years) {
         long now = OffsetDateTime.now().toEpochSecond();
         long from = OffsetDateTime.now().minusYears(years).toEpochSecond();
@@ -134,7 +193,7 @@ public class FakeClientFactory {
         return "9" + second + faker.number().digits(7);
     }
 
-    private String pick(String[] values) {
+    private <T> T pick(T[] values) {
         return values[ThreadLocalRandom.current().nextInt(values.length)];
     }
 

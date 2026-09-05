@@ -1,0 +1,96 @@
+@let totalsValue = totals();
+
+<section class="card">
+  <div class="card__h">
+    <h2>Resumo do contrato</h2>
+  </div>
+  <div class="card__b grid g-4">
+    <div class="rsummary__stat">
+      <div class="eyebrow">Facturado</div>
+      <div class="rsummary__stat-v">{{ totalsValue.invoiced | currency: 'EUR' }}</div>
+    </div>
+    <div class="rsummary__stat">
+      <div class="eyebrow">Pago</div>
+      <div class="rsummary__stat-v rsummary__stat-v--ok">
+        {{ totalsValue.paid | currency: 'EUR' }}
+      </div>
+    </div>
+    <div class="rsummary__stat">
+      <div class="eyebrow">Em dívida</div>
+      <div class="rsummary__stat-v" [class.rsummary__stat-v--bad]="totalsValue.debt > 0">
+        {{ totalsValue.debt | currency: 'EUR' }}
+      </div>
+    </div>
+    <div class="rsummary__stat">
+      <div class="eyebrow">Crédito</div>
+      <div class="rsummary__stat-v" [class.rsummary__stat-v--info]="totalsValue.credit > 0">
+        {{ totalsValue.credit | currency: 'EUR' }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card rrows">
+  @for (r of recurrents(); track r.id; let i = $index) {
+    @let status = aggregateStatus(r);
+    @let open = isOpen(r.id);
+    <div class="rrow" [class.is-open]="open">
+      <button
+        type="button"
+        class="rrow__head"
+        [attr.aria-expanded]="open"
+        (click)="toggle(r.id)"
+      >
+        <app-icon name="down" class="rrow__chevron" />
+        <span class="rrow__seq muted">#{{ i + 1 }}</span>
+        <span class="rrow__interval">{{ r.interval | recurrentIntervalLabel }}</span>
+        <span class="rrow__date muted">{{ r.startAt | date: 'dd/MM/yyyy' }}</span>
+        <span class="rrow__total num">{{ r.total ?? 0 | currency: 'EUR' }}</span>
+        <span class="segbar">
+          @for (p of r.payments; track p.id) {
+            <span
+              class="segbar__seg"
+              [class.segbar__seg--ok]="segmentTone(p.status) === 'ok'"
+              [class.segbar__seg--bad]="segmentTone(p.status) === 'bad'"
+              [class.segbar__seg--wait]="segmentTone(p.status) === 'wait'"
+            ></span>
+          }
+        </span>
+        <app-status-chip [tone]="status.tone">{{ status.label }}</app-status-chip>
+      </button>
+
+      @if (open) {
+        <div class="rrow__detail">
+          @if (r.first && (r.activation ?? 0) > 0) {
+            <p class="rrow__note muted">
+              Activação {{ r.activation | currency: 'EUR' }} + Recorrente
+              {{ r.recurrent | currency: 'EUR' }}
+            </p>
+          }
+          <ul class="rrow__payments">
+            @for (p of r.payments; track p.id) {
+              @let badge = p | paymentBadge;
+              <li class="rrow__payment" [class.is-dim]="p.status !== 2">
+                <span class="rrow__payment-method">{{ p.method | paymentMethodLabel }}</span>
+                <span class="num">{{ p.amount ?? 0 | currency: 'EUR' }}</span>
+                <span class="muted">{{ p.paidAt ?? p.createdAt | date: 'dd/MM/yyyy' }}</span>
+                <app-status-chip [tone]="badge.tone" [bare]="true">{{
+                  badge.label
+                }}</app-status-chip>
+              </li>
+            } @empty {
+              <li class="muted">Sem parcelas lançadas.</li>
+            }
+          </ul>
+          <button
+            class="btn btn--ghost btn--dashed btn--sm"
+            type="button"
+            appBlocked="Edição ainda não disponível"
+          >
+            Editar
+          </button>
+        </div>
+      }
+    </div>
+  }
+</section>

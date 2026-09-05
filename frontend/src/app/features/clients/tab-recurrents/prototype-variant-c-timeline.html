@@ -1,0 +1,71 @@
+<div class="rtimeline">
+  @for (group of groupedByYear(); track group.year) {
+    <section>
+      <h2 class="ryear__h eyebrow">{{ group.year }}</h2>
+      <div class="revents">
+        @for (r of group.items; track r.id) {
+          @let tone = markerTone(r);
+          <article class="revent">
+            <span
+              class="revent__marker"
+              [class.revent__marker--ok]="tone === 'ok'"
+              [class.revent__marker--warn]="tone === 'warn'"
+              [class.revent__marker--bad]="tone === 'bad'"
+              [class.revent__marker--wait]="tone === 'wait'"
+            ></span>
+            <div class="revent__body">
+              <div class="revent__top">
+                <span class="revent__title">{{ r.interval | recurrentIntervalLabel }}</span>
+                @if (r.first) {
+                  <span class="pill pill--mute pill--bare">1ª cobrança</span>
+                }
+                <span class="muted">{{ r.startAt | date: 'dd/MM/yyyy' }}</span>
+                <span class="spacer"></span>
+                <span class="revent__total num">{{ r.total ?? 0 | currency: 'EUR' }}</span>
+              </div>
+
+              @if (r.first && (r.activation ?? 0) > 0) {
+                <p class="revent__meta muted">
+                  Activação {{ r.activation | currency: 'EUR' }} + Recorrente
+                  {{ r.recurrent | currency: 'EUR' }}
+                </p>
+              }
+              @if ((r.credit ?? 0) > 0) {
+                <p class="revent__meta muted">Crédito de {{ r.credit | currency: 'EUR' }}</p>
+              }
+
+              <div class="rsubevents">
+                @for (p of r.payments; track p.id) {
+                  @let badge = p | paymentBadge;
+                  @let dotTone = paymentDotTone(p.status);
+                  <div class="rsubevent">
+                    <span
+                      class="rsubevent__dot"
+                      [class.rsubevent__dot--ok]="dotTone === 'ok'"
+                      [class.rsubevent__dot--bad]="dotTone === 'bad'"
+                      [class.rsubevent__dot--wait]="dotTone === 'wait'"
+                    ></span>
+                    <span class="rsubevent__method">{{ p.method | paymentMethodLabel }}</span>
+                    <span class="num">{{ p.amount ?? 0 | currency: 'EUR' }}</span>
+                    <span class="muted">{{ p.paidAt ?? p.createdAt | date: 'dd/MM/yyyy' }}</span>
+                    <app-status-chip [tone]="badge.tone" [bare]="true">{{
+                      badge.label
+                    }}</app-status-chip>
+                  </div>
+                }
+              </div>
+
+              <button
+                class="btn btn--ghost btn--sm revent__edit"
+                type="button"
+                appBlocked="Edição ainda não disponível"
+              >
+                <app-icon name="edit" />Editar
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
+</div>

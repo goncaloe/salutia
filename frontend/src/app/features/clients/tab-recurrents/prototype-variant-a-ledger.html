@@ -1,0 +1,83 @@
+<section class="card">
+  <div class="tblwrap">
+    <table class="tbl rledger">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Data Lançamento</th>
+          <th>Total</th>
+          <th>Pago</th>
+          <th>Parcelas</th>
+          <th class="center-c">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of recurrents(); track r.id; let i = $index) {
+          <tr>
+            <td>
+              <div class="rledger__id">
+                <span class="muted">#{{ i + 1 }}</span>
+                <span class="mono">{{ r.id }}</span>
+              </div>
+              <div class="muted">{{ r.interval | recurrentIntervalLabel }}</div>
+            </td>
+            <td>{{ r.startAt | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              <div class="num">{{ r.total ?? 0 | currency: 'EUR' }}</div>
+              @if (r.first && (r.activation ?? 0) > 0) {
+                <div class="rledger__breakdown muted num">
+                  {{ r.activation | number: '1.2-2' }} + {{ r.recurrent | number: '1.2-2' }}
+                </div>
+              }
+              @if ((r.invoiced ?? 0) > 0) {
+                <span class="rledger__invoiced pill pill--info pill--bare"
+                  >Facturado: {{ r.invoiced | currency: 'EUR' }}</span
+                >
+              }
+            </td>
+            <td>
+              @let percent = paidPercent(r);
+              <div class="num">{{ r.paid ?? 0 | currency: 'EUR' }}</div>
+              <div class="barh-row">
+                <div class="barh">
+                  <div
+                    class="barh__fill"
+                    [class.barh__fill--ok]="barTone(percent) === 'ok'"
+                    [class.barh__fill--warn]="barTone(percent) === 'warn'"
+                    [class.barh__fill--mute]="barTone(percent) === 'mute'"
+                    [style.width.%]="percent"
+                  ></div>
+                </div>
+                <span class="barh__pct num muted">{{ percent }}%</span>
+              </div>
+            </td>
+            <td>
+              <ul class="plist">
+                @for (p of r.payments; track p.id) {
+                  @let badge = p | paymentBadge;
+                  <li class="plist__item" [class.is-dim]="isDimmed(p)">
+                    <span class="plist__method">{{ p.method | paymentMethodLabel }}</span>
+                    <span class="num">{{ p.amount ?? 0 | currency: 'EUR' }}</span>
+                    <span class="muted">{{ p.paidAt ?? p.createdAt | date: 'dd/MM/yyyy' }}</span>
+                    <app-status-chip [tone]="badge.tone" [bare]="true">{{
+                      badge.label
+                    }}</app-status-chip>
+                  </li>
+                }
+              </ul>
+            </td>
+            <td class="center-c">
+              <button
+                class="btn btn--ghost btn--sm"
+                type="button"
+                appBlocked="Edição ainda não disponível"
+              >
+                Editar
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
