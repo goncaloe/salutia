@@ -21,7 +21,7 @@ const PAYMENT_PAID = 2;
 const PAYMENT_UNPAID = 3;
 
 /**
- * C — Cronologia. Sem tabela: linhas ricas ao estilo beneficiary-item, agrupadas por ano, cada
+ * C - Cronologia. Sem tabela: linhas ricas ao estilo beneficiary-item, agrupadas por ano, cada
  * recorrente como um evento com marcador colorido e as parcelas como sub-eventos indentados.
  * Sem barra de progresso: o estado lê-se pela cor do marcador. Affordance primária: ver a
  * história do contrato e as falhas saltarem à vista.

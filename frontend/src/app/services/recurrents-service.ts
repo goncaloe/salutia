@@ -34,7 +34,7 @@ export class RecurrentsService {
 
   // defaultValue (como em ClientsService.clientsPage) é obrigatório aqui: sem ele, ler .value()
   // depois de um erro lança (ResourceValueError) em vez de devolver undefined, e a cadeia de
-  // estados do ecrã nunca chega a mostrar o .error-box — fica presa no skeleton.
+  // estados do ecrã nunca chega a mostrar o .error-box - fica presa no skeleton.
   private readonly recurrentsResource = httpResource<ClientRecurrent[]>(
     () => {
       const id = this.selectedClientId();

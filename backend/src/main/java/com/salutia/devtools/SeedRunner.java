@@ -99,7 +99,7 @@ public class SeedRunner implements CommandLineRunner {
             pricingService.recalculate(client);
             clientRepository.save(client);
 
-            // O preço do contrato acabado de recalcular é a base do valor recorrente — por isso
+            // O preço do contrato acabado de recalcular é a base do valor recorrente - por isso
             // os recorrentes só entram depois deste ponto.
             recurrentsCreated += seedRecurrents(client);
         }
@@ -111,7 +111,7 @@ public class SeedRunner implements CommandLineRunner {
     private int seedRecurrents(Client client) {
         BigDecimal recurrentAmount = client.getPrice();
         if (recurrentAmount == null || recurrentAmount.signum() <= 0) {
-            // Sem elementos pagantes não há valor de contrato — sem recorrentes a facturar.
+            // Sem elementos pagantes não há valor de contrato - sem recorrentes a facturar.
             return 0;
         }
 
@@ -158,7 +158,7 @@ public class SeedRunner implements CommandLineRunner {
             periodStart = monthly ? periodStart.plusMonths(1) : periodStart.plusYears(1);
         }
         if (periods.isEmpty()) {
-            // O contrato começa depois de "agora" por arredondamento de datas — garante sempre
+            // O contrato começa depois de "agora" por arredondamento de datas - garante sempre
             // pelo menos um recorrente, a data de início do próprio contrato.
             periods.add(client.getStartAt());
         }

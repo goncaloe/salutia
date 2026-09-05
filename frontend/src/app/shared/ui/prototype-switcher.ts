@@ -19,7 +19,7 @@ const VARIANT_NAMES: Record<string, string> = {
 
 /**
  * Barra flutuante para alternar entre protótipos de listagem, só em desenvolvimento
- * (`isDevMode()` — nunca chega a produção mesmo que a rota fique esquecida atrás). Navega por
+ * (`isDevMode()` - nunca chega a produção mesmo que a rota fique esquecida atrás). Navega por
  * query param (`?variant=`), para o URL ficar partilhável e sobreviver a reload; as setas do
  * teclado fazem o mesmo, exceto quando o foco está num campo de escrita.
  */
@@ -33,7 +33,6 @@ const VARIANT_NAMES: Record<string, string> = {
         <button
           type="button"
           class="pswitch__btn"
-          [disabled]="!canGo(-1)"
           aria-label="Protótipo anterior"
           (click)="go(-1)"
         >
@@ -43,7 +42,6 @@ const VARIANT_NAMES: Record<string, string> = {
         <button
           type="button"
           class="pswitch__btn"
-          [disabled]="!canGo(1)"
           aria-label="Protótipo seguinte"
           (click)="go(1)"
         >
@@ -88,13 +86,8 @@ const VARIANT_NAMES: Record<string, string> = {
       cursor: pointer;
       transition: background 0.12s;
 
-      &:hover:not(:disabled) {
+      &:hover {
         background: color-mix(in oklab, var(--bg) 32%, transparent);
-      }
-
-      &:disabled {
-        opacity: 0.35;
-        cursor: not-allowed;
       }
 
       svg,
@@ -133,17 +126,15 @@ export class PrototypeSwitcher {
     }
   }
 
-  protected canGo(direction: 1 | -1): boolean {
-    const nextIndex = this.variants().indexOf(this.current()) + direction;
-    return nextIndex >= 0 && nextIndex < this.variants().length;
-  }
-
   protected go(direction: 1 | -1): void {
     const variants = this.variants();
-    const nextIndex = variants.indexOf(this.current()) + direction;
-    if (nextIndex < 0 || nextIndex >= variants.length) {
+    if (variants.length === 0) {
       return;
     }
+    // Cicla com wrap: de C a seta direita volta a A. Com três variantes, bloquear nos extremos
+    // obrigaria a dois cliques para chegar à do outro lado.
+    const currentIndex = Math.max(variants.indexOf(this.current()), 0);
+    const nextIndex = (currentIndex + direction + variants.length) % variants.length;
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { variant: variants[nextIndex] },

@@ -115,7 +115,7 @@
   padding: 0 var(--space-12) var(--space-12) calc(var(--space-12) + var(--space-24));
 
   // .btn é inline-flex, mas como item de um flex column herda align-items:stretch do pai por
-  // omissão e alarga-se à largura toda — flex-start mantém-lhe a largura do próprio conteúdo.
+  // omissão e alarga-se à largura toda - flex-start mantém-lhe a largura do próprio conteúdo.
   > .btn {
     align-self: flex-start;
   }

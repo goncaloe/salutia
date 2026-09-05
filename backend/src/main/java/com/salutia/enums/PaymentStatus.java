@@ -1,7 +1,7 @@
 package com.salutia.enums;
 
 // Códigos dados pelo utilizador: 1 Await, 2 Paid, 3 Unpaid. A coluna client_payments.status tem
-// DEFAULT 0 e o 0 não corresponde a nenhum destes estados — fromCode(0) cai em UNKNOWN; o seed
+// DEFAULT 0 e o 0 não corresponde a nenhum destes estados - fromCode(0) cai em UNKNOWN; o seed
 // nunca escreve 0.
 public enum PaymentStatus {
 

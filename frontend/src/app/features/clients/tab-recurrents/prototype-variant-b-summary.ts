@@ -26,7 +26,7 @@ const PAID_STATUS = 2;
 const UNPAID_STATUS = 3;
 
 /**
- * B — Resumo com linhas expansíveis. Abre com os totais do contrato (é aqui, só aqui, que o
+ * B - Resumo com linhas expansíveis. Abre com os totais do contrato (é aqui, só aqui, que o
  * crédito aparece); por baixo, uma linha compacta por recorrente com um estado agregado, e as
  * parcelas só aparecem ao abrir. Affordance primária: perceber o estado da conta de relance e
  * abrir só o que interessa.

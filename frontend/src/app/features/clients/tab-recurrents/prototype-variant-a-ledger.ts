@@ -13,7 +13,7 @@ const PAID_STATUS = 2;
 type BarTone = 'ok' | 'warn' | 'mute';
 
 /**
- * A — Conta corrente densa. Leitura fiel de docs/screenshots/conta_corrente.png no design
+ * A - Conta corrente densa. Leitura fiel de docs/screenshots/conta_corrente.png no design
  * system do projecto: uma linha por recorrente, parcelas embutidas na própria célula.
  * Affordance primária: varrer muitas linhas de uma vez.
  */

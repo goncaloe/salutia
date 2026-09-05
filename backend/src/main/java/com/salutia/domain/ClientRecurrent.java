@@ -53,7 +53,7 @@ public class ClientRecurrent {
 
     // Sem prefixo "is" no campo (como Client.cardSent, ClientPerson.main): o Lombok gera
     // isFirst()/setFirst(), e o Jackson despe o "is" do nome do getter na serialização de
-    // qualquer forma — nomear o campo "isFirst" não mudaria o JSON produzido.
+    // qualquer forma - nomear o campo "isFirst" não mudaria o JSON produzido.
     @Column(name = "is_first")
     private boolean first;
 }

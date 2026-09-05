@@ -32,7 +32,7 @@ public class FakeClientFactory {
     private static final char[] MOBILE_SECOND_DIGITS = {'1', '2', '3', '6'};
     private static final PaymentMethod[] ALL_PAYMENT_METHODS =
             {PaymentMethod.DD, PaymentMethod.MB, PaymentMethod.MBWAY, PaymentMethod.TPA};
-    // Recuperação de uma falha nunca repete o DD que falhou — o cliente muda de canal.
+    // Recuperação de uma falha nunca repete o DD que falhou - o cliente muda de canal.
     private static final PaymentMethod[] RECOVERY_PAYMENT_METHODS =
             {PaymentMethod.MB, PaymentMethod.MBWAY, PaymentMethod.TPA};
 
@@ -108,7 +108,7 @@ public class FakeClientFactory {
         return faker.name().firstName() + " " + faker.name().lastName();
     }
 
-    /** M ou A, 50/50 — o único par suportado hoje (ver RecurrentInterval). */
+    /** M ou A, 50/50 - o único par suportado hoje (ver RecurrentInterval). */
     public String randomRecurrentInterval() {
         return ThreadLocalRandom.current().nextBoolean()
                 ? RecurrentInterval.MONTHLY.getCode()

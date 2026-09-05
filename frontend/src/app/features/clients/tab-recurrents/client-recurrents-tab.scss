@@ -1,4 +1,12 @@
-// 1 consumidor (esta tab) — local, tal como em clients-list.scss e client-details-tab.scss.
+// 1 consumidor (esta tab) - local, tal como em clients-list.scss e client-details-tab.scss.
+
+// A barra do protótipo é fixed ao fundo do ecrã e tapava a última linha da listagem. O espaço
+// sai com o switcher, quando a variante escolhida for absorvida.
+:host {
+  display: block;
+  padding-bottom: var(--space-24);
+}
+
 .skeleton-list {
   display: flex;
   flex-direction: column;
