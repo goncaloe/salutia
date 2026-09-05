@@ -2,7 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 import { ClientStatusTone } from './client-status';
 import { paymentErrorLabel } from './payment-error';
-import { paymentStatusLabel, paymentStatusTone } from './payment-status';
+import { PAYMENT_STATUS_UNPAID, paymentStatusLabel, paymentStatusTone } from './payment-status';
 
 export interface PaymentBadge {
   label: string;
@@ -14,7 +14,6 @@ interface PaymentStatusAndError {
   error: number | null | undefined;
 }
 
-const UNPAID_STATUS = 3;
 const NO_ERROR = 0;
 
 /**
@@ -23,7 +22,7 @@ const NO_ERROR = 0;
  */
 export function paymentBadge(payment: PaymentStatusAndError): PaymentBadge {
   const hasKnownError =
-    payment.status === UNPAID_STATUS && payment.error != null && payment.error !== NO_ERROR;
+    payment.status === PAYMENT_STATUS_UNPAID && payment.error != null && payment.error !== NO_ERROR;
 
   return hasKnownError
     ? { label: paymentErrorLabel(payment.error), tone: 'danger' }

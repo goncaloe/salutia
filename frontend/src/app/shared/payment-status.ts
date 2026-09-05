@@ -9,6 +9,9 @@ export const PAYMENT_STATUS_LABELS: Record<number, string> = {
   3: 'Não pago',
 };
 
+export const PAYMENT_STATUS_PAID = 2;
+export const PAYMENT_STATUS_UNPAID = 3;
+
 export const PAYMENT_STATUS_TONES: Record<number, ClientStatusTone> = {
   1: 'warning',
   2: 'success',
