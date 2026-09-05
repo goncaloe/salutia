@@ -58,6 +58,14 @@
       // literal cozido em Sass-time no componente, por isso tem de ser substituída directamente.
       container-elevation-shadow: var(--shadow-3),
       container-shape: var(--r-xl),
+      // o padding do conteúdo só é alcançável por token: o Material aplica-o em
+      // `.mat-mdc-dialog-container .mat-mdc-dialog-content` e, quando há barra de ações, em
+      // `.mat-mdc-dialog-container-with-actions .mat-mdc-dialog-content` (ambos 0,2,0, ambos em
+      // shorthand), fora do alcance de qualquer `.dialog__content` (0,1,0). O default do segundo
+      // é `20px 24px 0`, que cola o último campo à barra de ações; aqui o fundo fica simétrico
+      // com o topo.
+      content-padding: var(--space-20) var(--space-24),
+      with-actions-content-padding: var(--space-20) var(--space-24),
     )
   );
 }

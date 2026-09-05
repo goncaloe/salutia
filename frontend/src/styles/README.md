@@ -26,6 +26,15 @@ visando essa classe — nunca o seletor interno dele (`.mat-mdc-*`, `.mdc-*`, `.
 `<mat-dialog-content>`/`<mat-dialog-actions>` no template, substituem o alvo aos seletores internos
 do Material em vez de os visar.
 
+**Limite do corolário**: a classe própria só ganha quando o Material não disputa a mesma
+propriedade. O Material estiliza os filhos do dialog a partir do contentor
+(`.mat-mdc-dialog-container .mat-mdc-dialog-content`, 0,2,0), fora do alcance de `.dialog__content`
+(0,1,0), e nas propriedades que ficam empatadas em 0,1,0 vence pela ordem, porque os estilos de
+componente entram no `<head>` depois das folhas globais. Nessas propriedades a classe própria é
+código morto silencioso: o caminho é o token em `mat.dialog-overrides()` (ver o padding de conteúdo
+em `_material-bridge.scss`). Ao acrescentar uma declaração a `.dialog__content`/`.dialog__actions`,
+confirmar no browser que ela chega ao elemento.
+
 Só dois componentes sobrevivem neste projeto — `MatDialog`, `MatSidenav` — porque trazem
 overlay, gestão de foco ou semântica que não vale a pena reimplementar. `_material-bridge.scss`
 cobre exclusivamente o que estes dois realmente consomem, não a totalidade da paleta emitida por
