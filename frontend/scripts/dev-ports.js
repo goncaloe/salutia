@@ -16,8 +16,11 @@ const ENV_LOCAL_PATH = path.join(__dirname, '..', '..', '.env.local');
 const DEFAULT_FRONTEND_PORT = 4200;
 const DEFAULT_BACKEND_PORT = 8080;
 
-const MIN_PORT = 10000;
-const MAX_PORT = 19999;
+// Intervalo de portas não privilegiadas, de propósito mais largo do que o
+// 10000-19999 do `hash_port`: o .env.local é um ficheiro de texto e uma porta
+// lá escrita à mão não deve ser descartada em silêncio.
+const MIN_PORT = 1024;
+const MAX_PORT = 65535;
 
 /** Parsing tolerante de `CHAVE=valor`, ignorando linhas vazias e comentários `#`. */
 function parseEnvFile(content) {
@@ -38,7 +41,7 @@ function parseEnvFile(content) {
   return values;
 }
 
-/** Valida que `value` é um inteiro dentro do intervalo de portas do worktrunk; senão devolve o fallback. */
+/** Valida que `value` é um inteiro dentro do intervalo de portas utilizáveis; senão devolve o fallback. */
 function parsePort(value, fallback) {
   if (typeof value !== 'string' || !/^\d+$/.test(value)) {
     return fallback;
