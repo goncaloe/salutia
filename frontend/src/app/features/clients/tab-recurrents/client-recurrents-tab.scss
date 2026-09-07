@@ -93,6 +93,12 @@
   font-size: var(--text-13);
 }
 
+// Dentro da caixa cada parcela é uma entrada distinta: uma linha fina entre elas separa-as
+// sem repetir o contorno da caixa.
+.plist__item + .plist__item {
+  border-top: 1px solid var(--border);
+}
+
 .plist__item.is-dim {
   color: var(--muted);
 }
