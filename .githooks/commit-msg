@@ -1,0 +1,63 @@
+#!/bin/sh
+#
+# Valida a mensagem de commit contra as regras de AGENTS.md que uma instrução
+# concorrente pode fazer esquecer: atribuição automática de agentes, travessão
+# e número de issue.
+#
+# Ativo em todas as worktrees enquanto `core.hooksPath` apontar para .githooks.
+# Num clone novo é preciso ligá-lo uma vez (ver README, "Como correr localmente"):
+#
+#     git config core.hooksPath .githooks
+#
+# Contornável com `git commit --no-verify`, de propósito: é uma rede contra o
+# esquecimento, não um mecanismo de segurança.
+
+set -u
+
+msg_file="$1"
+
+# A mensagem real, sem as linhas de comentário que o git descarta a seguir.
+msg=$(git stripspace --strip-comments < "$msg_file")
+
+erros=0
+
+falha() {
+    if [ "$erros" -eq 0 ]; then
+        printf '\nA mensagem de commit viola as regras do projeto (AGENTS.md):\n\n' >&2
+    fi
+    erros=$((erros + 1))
+    printf '  %s\n' "$1" >&2
+    printf '  %s\n\n' "$2" >&2
+}
+
+# 1. Atribuição automática de agentes. Co-autoria de pessoas reais passa.
+if printf '%s\n' "$msg" | grep -qiE '^[[:space:]]*co-authored-by:.*(claude|anthropic|copilot|cursor|codex|openai|chatgpt|gemini|devin|aider)'; then
+    falha "Co-autoria de agente." \
+          "Retire o trailer Co-Authored-By do agente. Co-autoria de pessoas reais é permitida."
+fi
+
+# O "Generated with" não é ancorado: costuma vir precedido de um emoji, cujos
+# bytes fazem falhar qualquer contagem de caracteres no início da linha.
+if printf '%s\n' "$msg" | grep -qiE '^[[:space:]]*claude-session:|generated with \[claude'; then
+    falha "Linha de atribuição automática de agente." \
+          "Retire a linha (Claude-Session, Generated with [Claude Code], ...)."
+fi
+
+# 2. Travessão. Comparado byte a byte, para não depender do locale.
+if printf '%s\n' "$msg" | grep -q "$(printf '\342\200\224')"; then
+    falha "Travessão em dash." \
+          "Substitua-o por um traço simples -."
+fi
+
+# 3. Número de issue. O sufixo não alfanumérico evita apanhar cores hex (#3366ff).
+if printf '%s\n' "$msg" | grep -qE '#[0-9]+([^0-9A-Za-z]|$)'; then
+    falha "Referência a número de issue." \
+          "Retire o #N: as mensagens deste projeto não levam número de issue."
+fi
+
+if [ "$erros" -gt 0 ]; then
+    printf 'A mensagem ficou guardada em %s. Corrija e repita o commit.\n\n' "$msg_file" >&2
+    exit 1
+fi
+
+exit 0

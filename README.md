@@ -134,6 +134,21 @@ npm install
 npm start
 ```
 
+As portas 8080 e 4200 são as deste checkout. Numa worktree criada pelo `git-wt` o
+backend e o frontend arrancam nas portas do `.env.local` gerado na raiz da worktree,
+para que várias worktrees possam correr ao mesmo tempo sem disputarem as mesmas
+portas. Os comandos acima não mudam: cada um lê a sua porta.
+
+### Hooks de git
+
+O repositório traz um hook `commit-msg` em `.githooks/` que valida a mensagem contra
+as regras de `AGENTS.md`. O git não ativa hooks versionados sozinho, por isso num
+clone novo é preciso ligá-lo uma vez (fica válido para todas as worktrees):
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ### Em alternativa ao Docker: base de dados num host externo (perfil `dev`)
 
 O perfil `dev` aponta o backend para um PostgreSQL alojado num host externo em vez do

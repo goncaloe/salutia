@@ -1,0 +1,4 @@
+# Os hooks de git são executados pelo `sh`, que não tolera o CR no fim da linha:
+# com o `core.autocrlf=true` habitual no Windows, um clone novo trazia-os com CRLF
+# e partia-os logo no checkout. Aqui a terminação fica fixa em LF.
+.githooks/** text eol=lf
