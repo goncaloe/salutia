@@ -84,19 +84,23 @@
                 </div>
               </td>
               <td>
-                <ul class="plist">
-                  @for (p of r.payments; track p.id) {
-                    @let badge = p | paymentBadge;
-                    <li class="plist__item" [class.is-dim]="isDimmed(p)">
-                      <span class="plist__method">{{ p.method | paymentMethodLabel }}</span>
-                      <span class="num">{{ p.amount ?? 0 | currency: 'EUR' }}</span>
-                      <span class="muted">{{ p.paidAt ?? p.createdAt | date: 'dd/MM/yyyy' }}</span>
-                      <app-status-chip [tone]="badge.tone" [bare]="true">{{
-                        badge.label
-                      }}</app-status-chip>
-                    </li>
-                  }
-                </ul>
+                @if (r.payments.length > 0) {
+                  <ul class="plist">
+                    @for (p of r.payments; track p.id) {
+                      @let badge = p | paymentBadge;
+                      <li class="plist__item" [class.is-dim]="isDimmed(p)">
+                        <span class="plist__method">{{ p.method | paymentMethodLabel }}</span>
+                        <span class="num">{{ p.amount ?? 0 | currency: 'EUR' }}</span>
+                        <span class="muted">{{
+                          p.paidAt ?? p.createdAt | date: 'dd/MM/yyyy'
+                        }}</span>
+                        <app-status-chip [tone]="badge.tone" [bare]="true">{{
+                          badge.label
+                        }}</app-status-chip>
+                      </li>
+                    }
+                  </ul>
+                }
               </td>
               <td class="center-c">
                 <button
