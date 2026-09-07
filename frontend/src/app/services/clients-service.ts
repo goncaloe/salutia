@@ -125,7 +125,7 @@ export interface ClientBankUpdate {
 }
 
 // TODO: mover para environment.ts quando essa infra existir no projeto
-const CLIENTS_API_URL = 'http://localhost:8080/api/clients';
+const CLIENTS_API_URL = '/api/clients';
 
 @Injectable({ providedIn: 'root' })
 export class ClientsService {

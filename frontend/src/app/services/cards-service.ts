@@ -23,7 +23,7 @@ export interface CardUpdate {
 }
 
 // TODO: mover para environment.ts quando essa infra existir no projeto
-const CARDS_API_URL = 'http://localhost:8080/api/cards';
+const CARDS_API_URL = '/api/cards';
 
 @Injectable({ providedIn: 'root' })
 export class CardsService {

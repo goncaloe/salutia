@@ -1,4 +1,9 @@
 spring:
+  config:
+    import:
+      # ./ quando se corre a partir da raiz, ../ quando se corre a partir de backend/
+      - optional:file:./.env.local[.properties]
+      - optional:file:../.env.local[.properties]
   application:
     name: salutia-backend
   datasource:
@@ -16,13 +21,19 @@ spring:
     enabled: true
     locations: classpath:db/migration
 
+server:
+  port: ${SALUTIA_BACKEND_PORT:8080}
+
 management:
   endpoints:
     web:
       exposure:
         include: health,info
       cors:
-        allowed-origins: ${salutia.cors.allowed-origin}
+        # allowed-origin-patterns, não allowed-origins: este último exige uma origem
+        # exata e rejeitaria a sintaxe de padrão "[*]" da porta abaixo. O actuator
+        # tem as duas propriedades, tal como o CorsRegistry do Spring MVC.
+        allowed-origin-patterns: ${salutia.cors.allowed-origin}
         allowed-methods: GET,POST,PUT,DELETE,OPTIONS
   endpoint:
     health:
@@ -30,7 +41,10 @@ management:
 
 salutia:
   cors:
-    allowed-origin: http://localhost:4200
+    # Padrão de qualquer porta em localhost: com portas por worktree o dev-server já
+    # não tem uma porta fixa. Só faz sentido em desenvolvimento local; em produção
+    # isto tem de passar a fixar a origem real.
+    allowed-origin: http://localhost:[*]
 
 springdoc:
   swagger-ui:
