@@ -45,6 +45,18 @@ salutia:
     # não tem uma porta fixa. Só faz sentido em desenvolvimento local; em produção
     # isto tem de passar a fixar a origem real.
     allowed-origin: http://localhost:[*]
+  storage:
+    bucket: salutia-documents
+    region: eu-west-1
+    # LocalStack em desenvolvimento; vazio em produção usa o endpoint real da AWS.
+    endpoint: http://localhost:4566
+    access-key: test
+    secret-key: test
+    # Obrigatório com LocalStack: sem isto o SDK constrói salutia-documents.localhost:4566
+    # e o DNS falha. Contra a AWS real vai a false.
+    path-style-access: true
+    create-bucket-on-startup: true
+    max-file-size: 10MB
 
 springdoc:
   swagger-ui:

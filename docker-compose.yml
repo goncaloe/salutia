@@ -16,5 +16,19 @@ services:
       timeout: 5s
       retries: 10
 
+  localstack:
+    image: localstack/localstack:4.13.0
+    container_name: salutia-localstack
+    environment:
+      SERVICES: s3
+      DEBUG: 0
+    ports:
+      - "4566:4566"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:4566/_localstack/health | grep -q '\"s3\": *\"available\"'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
 volumes:
   salutia-postgres-data:
