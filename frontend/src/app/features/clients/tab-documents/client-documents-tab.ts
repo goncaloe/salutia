@@ -17,7 +17,7 @@ import { DocumentUploadPanel } from './document-upload-panel';
  */
 @Component({
   selector: 'app-client-documents-tab',
-  imports: [DatePipe, FileSizePipe, Icon, Skeleton, DocumentUploadPanel, DeleteDocumentDialog],
+  imports: [DatePipe, FileSizePipe, Icon, Skeleton, DocumentUploadPanel],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './client-documents-tab.html',
   styleUrl: './client-documents-tab.scss',
@@ -27,7 +27,8 @@ export class ClientDocumentsTab {
   private readonly documentsService = inject(DocumentsService);
   private readonly matDialog = inject(MatDialog);
 
-  private readonly clientId: number;
+  // O template liga-o ao painel de envio; por isso é protected e não private.
+  protected readonly clientId: number;
 
   protected readonly documents = this.documentsService.documents;
   protected readonly isLoading = this.documentsService.isLoading;
