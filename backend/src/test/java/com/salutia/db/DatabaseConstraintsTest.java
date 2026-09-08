@@ -1,6 +1,7 @@
 package com.salutia.db;
 
 import java.math.BigDecimal;
+import java.util.Map;
 
 import com.salutia.TestcontainersConfiguration;
 import org.junit.jupiter.api.Test;
@@ -118,6 +119,23 @@ class DatabaseConstraintsTest {
             insertCardPrice(cardIdA, 1, new BigDecimal("10.000"));
             insertCardPrice(cardIdB, 1, new BigDecimal("12.000"));
         }).doesNotThrowAnyException();
+    }
+
+    // A tabela documents persiste o tipo de conteúdo e o tamanho: a listagem precisa do tipo
+    // por linha sem um headObject por documento, e o tamanho permite reconciliar a base de
+    // dados com o armazenamento de objetos.
+    @Test
+    void documentsGuardaTipoDeConteudoETamanho() {
+        jdbcTemplate.update(
+                "INSERT INTO documents (filename, path, content_type, size_bytes, item_type, item_id) "
+                        + "VALUES ('contrato.pdf', 'clients/1/x.pdf', 'application/pdf', 1234, 'client', ?)",
+                1L);
+
+        Map<String, Object> row = jdbcTemplate
+                .queryForMap("SELECT content_type, size_bytes FROM documents WHERE item_type = 'client'");
+
+        assertThat(row.get("content_type")).isEqualTo("application/pdf");
+        assertThat(row.get("size_bytes")).isEqualTo(1234L);
     }
 
     private long insertClient() {

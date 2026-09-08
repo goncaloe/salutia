@@ -197,6 +197,8 @@ CREATE TABLE documents (
     id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     filename     VARCHAR(255) NOT NULL DEFAULT '',
     path         VARCHAR(255) NOT NULL DEFAULT '',
+    content_type VARCHAR(128) NOT NULL DEFAULT '',
+    size_bytes   BIGINT       NOT NULL DEFAULT 0,
     description  VARCHAR(255) NOT NULL DEFAULT '',
     item_type    VARCHAR(24)  NOT NULL DEFAULT '',
     item_id      BIGINT       NOT NULL DEFAULT 0,
