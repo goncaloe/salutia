@@ -1,0 +1,74 @@
+<div class="upload">
+  <div
+    class="upload__drop"
+    [class.is-dragging]="isDragging()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave()"
+    (drop)="onDrop($event)"
+  >
+    <app-icon name="upload" />
+    <p>Arraste ficheiros para aqui ou</p>
+    <!-- O label abre o seletor sem JavaScript; a .sr esconde por clip, mantendo o input
+         focável por teclado e alcançável pelo setInputFiles do Playwright. -->
+    <label class="btn btn--primary btn--sm">
+      Escolher ficheiros
+      <input class="sr" type="file" multiple [accept]="ACCEPT" (change)="onChoose($event)" />
+    </label>
+    <p class="hint">PDF, imagens, Office, OpenDocument, texto ou CSV · até 10 MB por ficheiro</p>
+  </div>
+
+  @if (pending().length > 0) {
+    <ul class="upload__list">
+      <!-- track p.id, nunca $index: com o índice, remover uma linha faz o texto da
+           descrição saltar para a linha errada. -->
+      @for (p of pending(); track p.id) {
+        <li class="upload__row">
+          <div class="upload__info">
+            <span class="upload__name">{{ p.file.name }}</span>
+            <span class="upload__size muted">{{ p.file.size | fileSize }}</span>
+          </div>
+
+          @if (p.status === 'error') {
+            <span class="err upload__err" role="alert">{{ p.error }}</span>
+          } @else if (p.status === 'done') {
+            <span class="muted">Enviado</span>
+          } @else if (p.status === 'sending') {
+            <span class="muted">A enviar…</span>
+          }
+
+          <input
+            class="inp upload__desc"
+            type="text"
+            placeholder="Descrição (opcional)"
+            aria-label="Descrição do ficheiro"
+            [value]="p.description"
+            [disabled]="p.status === 'sending' || p.status === 'done'"
+            (input)="setDescription(p, $event)"
+          />
+
+          <button
+            class="btn btn--ghost btn--icon btn--sm"
+            type="button"
+            (click)="remove(p)"
+            [disabled]="p.status === 'sending'"
+            [attr.aria-label]="'Remover ' + p.file.name"
+          >
+            <app-icon name="x" />
+          </button>
+        </li>
+      }
+    </ul>
+
+    <div class="upload__foot">
+      <button class="btn btn--ghost" type="button" (click)="cancel()">Cancelar</button>
+      <button
+        class="btn btn--primary"
+        type="button"
+        (click)="submit()"
+        [disabled]="!readyToSend()"
+      >
+        Enviar ficheiros
+      </button>
+    </div>
+  }
+</div>

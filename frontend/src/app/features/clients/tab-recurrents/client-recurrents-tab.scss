@@ -1,11 +1,7 @@
-// 1 consumidor (esta tab) - local, tal como em clients-list.scss e client-details-tab.scss.
-.skeleton-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
+// .skeleton-list migrou para _components.scss: tornou-se o segundo consumidor quando a
+// tab de documentos precisou do mesmo padrão.
 
-// Conta corrente densa: cada célula tem conteúdo em várias linhas (id+periodicidade,
+// Conta corrente densa:
 // total+decomposição+pílula, pago+barra, sub-lista de parcelas), por isso esta tabela sobrepõe
 // a altura fixa e o nowrap de .tblwrap .tbl (pensada para células de uma linha só).
 .tblwrap .tbl.rledger td {

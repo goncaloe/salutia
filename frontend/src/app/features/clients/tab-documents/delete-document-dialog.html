@@ -1,0 +1,23 @@
+<app-dialog-header>Apagar documento</app-dialog-header>
+
+<mat-dialog-content class="dialog__content">
+  <p class="dialog__lead">
+    Apagar «{{ data.document.filename }}» remove o ficheiro de forma definitiva. Esta ação não
+    pode ser revertida.
+  </p>
+
+  @if (saveError(); as err) {
+    <p class="err">{{ err }}</p>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions class="dialog__actions" align="end">
+  <button class="btn btn--ghost" type="button" mat-dialog-close>Cancelar</button>
+  <button class="btn btn--danger" type="button" (click)="deleteDocument()" [disabled]="saving()">
+    @if (saving()) {
+      A apagar...
+    } @else {
+      Apagar
+    }
+  </button>
+</mat-dialog-actions>

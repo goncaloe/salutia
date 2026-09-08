@@ -1,0 +1,109 @@
+<p class="sr" role="status">
+  @if (isLoading()) {
+    A carregar os documentos…
+  } @else if (error()) {
+    Não foi possível carregar os documentos.
+  } @else if (documents().length === 0) {
+    Este cliente não tem documentos.
+  } @else {
+    Documentos carregados.
+  }
+</p>
+
+<!-- O botão vive fora da cadeia de estados: no estado vazio tem de continuar visível,
+     ou nunca se conseguiria carregar o primeiro ficheiro. -->
+<section class="card">
+  <div class="card__h">
+    <h2>Documentos</h2>
+    <span class="right">
+      <button
+        class="btn btn--primary btn--sm"
+        type="button"
+        (click)="toggleUpload()"
+        [attr.aria-expanded]="isUploadOpen()"
+        aria-controls="document-upload-panel"
+      >
+        <app-icon name="upload" />
+        Enviar ficheiros
+      </button>
+    </span>
+  </div>
+
+  @if (isUploadOpen()) {
+    <app-document-upload-panel [clientId]="clientId" (closed)="onPanelClosed()" />
+  }
+
+  <div class="card__b card__b--flush">
+    @if (isLoading()) {
+      <div class="skeleton-list docs-skeleton">
+        @for (i of [1, 2, 3, 4, 5]; track i) {
+          <app-skeleton height="2.5rem" />
+        }
+      </div>
+    } @else if (error()) {
+      <div class="docs-error">
+        <div class="error-box">
+          Não foi possível carregar os documentos. Verifique a ligação e atualize a página. Se o
+          problema continuar, tente novamente mais tarde.
+        </div>
+      </div>
+    } @else if (documents().length === 0) {
+      <div class="empty">
+        <app-icon name="file" />
+        <b>Documentos</b>
+        Este cliente ainda não tem documentos. Use o botão acima para enviar o primeiro.
+      </div>
+    } @else {
+      <div class="tblwrap">
+        <table class="tbl docs">
+          <thead>
+            <tr>
+              <th>Nome do ficheiro</th>
+              <th>Descrição</th>
+              <th>Data Upload</th>
+              <th class="center-c">Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (d of documents(); track d.id) {
+              <tr>
+                <td>
+                  <div class="docname">{{ d.filename }}</div>
+                  <div class="muted docmeta">{{ d.sizeBytes | fileSize }}</div>
+                </td>
+                <td>{{ d.description || '-' }}</td>
+                <td>{{ d.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+                <td class="center-c">
+                  <a
+                    class="btn btn--ghost btn--icon btn--sm"
+                    [href]="contentUrl(d)"
+                    target="_blank"
+                    rel="noopener"
+                    [attr.aria-label]="'Abrir ' + d.filename"
+                  >
+                    <app-icon name="externalLink" />
+                  </a>
+                  <a
+                    class="btn btn--ghost btn--icon btn--sm"
+                    [href]="contentUrl(d, true)"
+                    [attr.aria-label]="'Descarregar ' + d.filename"
+                  >
+                    <app-icon name="download" />
+                  </a>
+                  <button
+                    class="btn btn--ghost btn--icon btn--sm btn--danger"
+                    type="button"
+                    (click)="confirmDelete(d)"
+                    [attr.aria-label]="'Apagar ' + d.filename"
+                  >
+                    <app-icon name="trash" />
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</section>

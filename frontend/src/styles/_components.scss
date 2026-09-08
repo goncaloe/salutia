@@ -54,6 +54,7 @@
   letter-spacing: 0.01em;
   cursor: pointer;
   white-space: nowrap;
+  text-decoration: none;
   box-shadow: var(--shadow-1);
   transition:
     background 0.12s,
@@ -477,6 +478,16 @@ select.inp {
     color: var(--accent-str);
     text-decoration: underline;
   }
+}
+
+// ---------- skeleton de lista ----------
+// 2+ consumidores (lista de clientes, tabs de detalhes, recorrentes e documentos) - global.
+// Migrou de clients-list.scss, client-details-tab.scss e client-recurrents-tab.scss, onde
+// estava duplicada como "local".
+.skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
 }
 
 // ---------- diálogos ----------

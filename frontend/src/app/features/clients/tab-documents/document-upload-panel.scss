@@ -1,0 +1,67 @@
+// 1 consumidor (esta tab) - local, tal como em clients-list.scss.
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: var(--space-12);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.upload__drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-20);
+  border: 2px dashed var(--border-str);
+  border-radius: var(--r-m);
+  color: var(--muted);
+}
+
+.upload__drop.is-dragging {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--fg);
+}
+
+.upload__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upload__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.upload__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+}
+
+.upload__name {
+  font-weight: 550;
+  word-break: break-word;
+}
+
+.upload__size {
+  font-size: var(--text-12);
+}
+
+.upload__desc {
+  flex: 1 1 200px;
+}
+
+.upload__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}

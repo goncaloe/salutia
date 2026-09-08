@@ -1,0 +1,25 @@
+// 1 consumidor (esta tab) - local, tal como em client-recurrents-tab.scss.
+// A .tbl global põe white-space: nowrap nas células; um nome de ficheiro longo esticaria a
+// tabela toda.
+.tblwrap .tbl.docs td {
+  white-space: normal;
+  word-break: break-word;
+}
+
+// O .card__b--flush (para a tabela) tira o padding; o skeleton e o erro ficam no mesmo
+// bloco flush e precisam dele de volta.
+.docs-skeleton {
+  padding: var(--space-12);
+}
+
+.docs-error {
+  padding: var(--space-12);
+}
+
+.docname {
+  font-weight: 550;
+}
+
+.docmeta {
+  margin-top: var(--space-2);
+}
