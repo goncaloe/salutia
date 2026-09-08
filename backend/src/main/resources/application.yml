@@ -17,12 +17,23 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  servlet:
+    multipart:
+      # O default do Spring Boot é 1 MB. O limite do contentor fica acima dos 10 MB da
+      # regra de negócio para que um ficheiro de 11 MB chegue ao service e receba a
+      # mensagem em português, e um de 500 MB seja cortado antes de ser bufferizado.
+      max-file-size: 12MB
+      max-request-size: 16MB
   flyway:
     enabled: true
     locations: classpath:db/migration
 
 server:
   port: ${SALUTIA_BACKEND_PORT:8080}
+  tomcat:
+    # Sem isto o Tomcat corta a ligação a meio de um upload rejeitado e o browser vê um
+    # erro de rede em vez do 413.
+    max-swallow-size: -1
 
 management:
   endpoints:
