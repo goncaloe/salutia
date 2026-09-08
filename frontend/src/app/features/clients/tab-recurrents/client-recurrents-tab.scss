@@ -73,10 +73,13 @@
 
 // ---------- sub-lista de parcelas embutida na célula ----------
 // As parcelas de um recorrente leem-se como um bloco só, por isso a lista tem contorno
-// próprio dentro da célula em vez de ficar solta contra o fundo da linha.
+// próprio dentro da célula em vez de ficar solta contra o fundo da linha. A caixa encolhe
+// até à parcela mais larga em vez de esticar pela célula toda, para não deixar uma faixa
+// vazia à direita do estado.
 .plist {
   display: flex;
   flex-direction: column;
+  width: fit-content;
   margin: 0;
   padding: var(--space-4) 0;
   list-style: none;
