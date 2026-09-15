@@ -1,9 +1,14 @@
 // 1 consumidor (esta tab) - local, tal como em client-recurrents-tab.scss.
 // A .tbl global põe white-space: nowrap nas células; um nome de ficheiro longo esticaria a
-// tabela toda.
+// tabela toda. A altura fixa e a ausência de padding vertical também vêm de lá, pensadas
+// para células de uma linha; a do nome tem duas (nome e tamanho), por isso esta tabela
+// respira como a dos recorrentes.
 .tblwrap .tbl.docs td {
+  height: auto;
   white-space: normal;
   word-break: break-word;
+  padding-top: var(--space-10);
+  padding-bottom: var(--space-10);
 }
 
 // O .card__b--flush (para a tabela) tira o padding; o skeleton e o erro ficam no mesmo
