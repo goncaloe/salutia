@@ -11,8 +11,8 @@ import { DeleteDocumentDialog } from './delete-document-dialog';
 import { DocumentUploadPanel } from './document-upload-panel';
 
 /**
- * Separador Documentos: a tabela dos ficheiros do cliente e a secção de envio que abre
- * por cima dela. Os bytes vivem em S3 (LocalStack em desenvolvimento); a listagem vem do
+ * Separador Documentos: a tabela dos ficheiros do cliente, num card, e a secção de envio
+ * que abre por cima dele. Os bytes vivem em S3 (LocalStack em desenvolvimento); a listagem vem do
  * Postgres e continua a desenhar mesmo que o armazenamento esteja indisponível.
  */
 @Component({

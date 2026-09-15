@@ -29,8 +29,8 @@ const EXTENSIONS = ACCEPT.split(',').filter((part) => part.startsWith('.'));
 let nextPendingId = 0;
 
 /**
- * Secção de envio da tab de documentos: lista de ficheiros pendentes com descrição por
- * linha, zona de largar e estado por linha. Componente próprio porque a tab já carrega a
+ * Secção de envio da tab de documentos, no seu próprio card por cima do da tabela: lista
+ * de ficheiros pendentes com descrição por linha, zona de largar e estado por linha. Componente próprio porque a tab já carrega a
  * cadeia de estados e a tabela - duas máquinas de estado num só componente OnPush deixa de
  * se ler (precedente: beneficiary-item sai de client-details-tab).
  */

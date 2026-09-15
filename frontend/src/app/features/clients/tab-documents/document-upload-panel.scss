@@ -1,11 +1,11 @@
 // 1 consumidor (esta tab) - local, tal como em clients-list.scss.
+// A moldura, o fundo e a sombra vêm da .card global: o painel é um bloco por direito
+// próprio por cima do card da tabela, não uma faixa lá dentro.
 .upload {
   display: flex;
   flex-direction: column;
   gap: var(--space-10);
   padding: var(--space-12);
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-2);
 }
 
 .upload__drop {
